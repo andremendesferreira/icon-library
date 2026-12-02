@@ -8,8 +8,9 @@
  *
  * So the server sets, for the language in ?lang=: <html lang>, the canonical
  * and og:url (pointing to that address), and the title and description from
- * the site's own dictionaries. The rest of the page is still translated by
- * the browser, as before.
+ * the site's own dictionaries, and translates the body text the same way the
+ * browser does (Bing reads this HTML without running the JavaScript). The
+ * browser still translates the page again on load, with the same result.
  */
 const fs = require("fs");
 const path = require("path");
@@ -45,8 +46,70 @@ async function dictionary(lang) {
 const escapeAttr = (text) =>
   String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-// The page HTML with the head adjusted for one language
-function localizeHome(html, lang, dict) {
+const escapeText = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// The same lookup as t() in public/js/i18n/i18n.js, without placeholders:
+// the language first, then English; a plural form (an object) or a missing
+// key leaves the HTML as it is
+function lookup(key, dict, en) {
+  const text = dict[key] ?? en[key];
+  return typeof text === "string" ? text : null;
+}
+
+// Name of a text page in a language, as pagina() in public/js/i18n/detect.js
+const textPage = (name, lang) => name + (lang === DEFAULT ? "" : `.${lang}`) + ".html";
+
+// Sets one attribute inside an opening tag (replaces it or adds it at the end)
+function setAttribute(tag, name, value) {
+  const escaped = escapeAttr(value);
+  const existing = new RegExp(`(\\s${name}=")[^"]*(")`);
+  if (existing.test(tag)) return tag.replace(existing, (all, before, after) => `${before}${escaped}${after}`);
+  return tag.replace(/\s*\/?>$/, (end) => ` ${name}="${escaped}"${end}`);
+}
+
+// The body translated as traduzirPagina() does in the browser, so a crawler
+// that does not run JavaScript (Bing, most of the time) reads the page in its
+// language and not English under a translated title:
+//   data-i18n       → text of elements with no child tags
+//   data-i18n-html  → inner HTML (dictionary text only, never visitor input)
+//   data-i18n-attr  → placeholder, title, aria-label…
+//   data-i18n-page  → link to the text page in that language
+function localizeBody(html, lang, dict, en) {
+  let out = html.replace(
+    /(<([a-zA-Z][\w-]*)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g,
+    (all, open, tagName, key, inner, close) => {
+      const text = lookup(key, dict, en);
+      return text === null ? all : `${open}${escapeText(text)}${close}`;
+    },
+  );
+  out = out.replace(
+    /(<([a-zA-Z][\w-]*)\b[^>]*\sdata-i18n-html="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g,
+    (all, open, tagName, key, inner, close) => {
+      const text = lookup(key, dict, en);
+      return text === null ? all : `${open}${text}${close}`;
+    },
+  );
+  out = out.replace(/<[a-zA-Z][\w-]*\b[^>]*\sdata-i18n-attr="([^"]+)"[^>]*>/g, (tag, pairs) => {
+    for (const pair of pairs.split(";")) {
+      const [name, key] = pair.split(":").map((s) => s.trim());
+      if (!/^[a-zA-Z][\w-]*$/.test(name ?? "") || !key) continue;
+      const text = lookup(key, dict, en);
+      if (text !== null) tag = setAttribute(tag, name, text);
+    }
+    return tag;
+  });
+  out = out.replace(/<a\b[^>]*\sdata-i18n-page="([^"]+)"[^>]*>/g, (tag, name) => {
+    const langs = /\sdata-i18n-langs="([^"]*)"/.exec(tag)?.[1];
+    const exists = !langs || langs.split(",").includes(lang);
+    const hash = /\shref="[^"#]*(#[^"]*)"/.exec(tag)?.[1] ?? "";
+    return setAttribute(tag, "href", textPage(name, exists ? lang : DEFAULT) + hash);
+  });
+  return out;
+}
+
+// The page HTML adjusted for one language: the head (lang, canonical, title,
+// description) and the body text. `en` fills keys the language lacks.
+function localizeHome(html, lang, dict, en = {}) {
   const title = dict["meta.title"];
   const description = dict["meta.description"];
   let out = html.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`);
@@ -67,6 +130,9 @@ function localizeHome(html, lang, dict) {
     out = out.replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${escapeAttr(description)}$2`);
     out = out.replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${escapeAttr(description)}$2`);
   }
+  // Only the <body>: the head has its own rules above
+  const start = out.indexOf("<body");
+  if (start !== -1) out = out.slice(0, start) + localizeBody(out.slice(start), lang, dict, en);
   return out;
 }
 

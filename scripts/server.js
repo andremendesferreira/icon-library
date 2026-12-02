@@ -164,8 +164,8 @@ function serveHomeInLanguage(req, res, lang) {
     try {
       let cached = homeCache.get(lang);
       if (!cached || cached.etag !== etag) {
-        const [html, dict] = await Promise.all([fs.promises.readFile(file, "utf8"), dictionary(lang)]);
-        const body = Buffer.from(withVersion(localizeHome(html, lang, dict)));
+        const [html, dict, en] = await Promise.all([fs.promises.readFile(file, "utf8"), dictionary(lang), dictionary(DEFAULT_LANG)]);
+        const body = Buffer.from(withVersion(localizeHome(html, lang, dict, en)));
         cached = { etag, body, gzip: zlib.gzipSync(body) };
         homeCache.set(lang, cached);
       }

@@ -175,6 +175,45 @@ test("idioma: /?lang=pt-BR sai com lang, canonical, título e descrição em por
   assert.equal((html.match(/hreflang=/g) ?? []).length, 9);
 });
 
+test("idioma: o corpo da página também sai traduzido (buscadores que não rodam JavaScript)", async () => {
+  const html = (await pedir("/?lang=pt-BR")).corpo.toString();
+  const pt = (await import("../public/js/i18n/pt-BR.js")).default;
+  const corpo = html.slice(html.indexOf("<body"));
+  // Texto (data-i18n), HTML do dicionário (data-i18n-html) e atributos (data-i18n-attr)
+  assert.match(corpo, new RegExp(`data-i18n="hero.title">${pt["hero.title"]}<`));
+  assert.match(corpo, new RegExp(`data-i18n="hero.subtitle">${pt["hero.subtitle"].replace(/[.()]/g, "\\$&")}<`));
+  assert.ok(!corpo.includes(">Find the right icon<"));
+  assert.ok(corpo.includes(pt["sources.noteHtml"]));
+  assert.match(corpo, new RegExp(`placeholder="${pt["search.placeholder"].replace(/[.()]/g, "\\$&")}"`));
+  // Links das páginas de texto no idioma; Artigos só existe em EN/PT
+  assert.match(corpo, /href="guide\.pt-BR\.html"[^>]*data-i18n-page="guide"/);
+  assert.match(corpo, /href="articles\.pt-BR\.html"[^>]*data-i18n-page="articles"/);
+  const ja = (await pedir("/?lang=ja")).corpo.toString();
+  assert.match(ja, /href="guide\.ja\.html"[^>]*data-i18n-page="guide"/);
+  assert.match(ja, /href="articles\.html"[^>]*data-i18n-page="articles"/);
+  // A página em inglês fica como está no arquivo
+  const en = (await pedir("/")).corpo.toString();
+  assert.match(en, />Find the right icon</);
+  assert.match(en, /href="guide\.html" data-i18n-page="guide"/);
+});
+
+test("idioma: localizeHome usa o inglês quando falta a chave e escapa o texto", async () => {
+  const { localizeHome } = (await import("../scripts/homeLang.js")).default;
+  const html = '<html lang="en"><head><title>x</title></head><body>' +
+    '<p data-i18n="a">A</p><p data-i18n="b">B</p><p data-i18n="plural">P</p>' +
+    '<span data-i18n="c">has <b>tag</b></span>' +
+    '<input data-i18n-attr="placeholder:a;title:b" placeholder="old" />' +
+    '<a href="about.html#x" data-i18n-page="about">About</a></body></html>';
+  const out = localizeHome(html, "de", { a: "<eins>", plural: { one: "x", other: "y" } }, { b: "two" });
+  assert.match(out, /<p data-i18n="a">&lt;eins&gt;<\/p>/);
+  assert.match(out, /<p data-i18n="b">two<\/p>/);
+  assert.match(out, /<p data-i18n="plural">P<\/p>/);
+  assert.match(out, /<span data-i18n="c">has <b>tag<\/b><\/span>/);
+  assert.match(out, /placeholder="&lt;eins&gt;"/);
+  assert.match(out, /title="two"/);
+  assert.match(out, /href="about\.de\.html#x"/);
+});
+
 test("idioma: cada hreflang da página aponta para um endereço que se declara canônico", async () => {
   const html = (await pedir("/")).corpo.toString();
   const versoes = [...html.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)];
