@@ -22,6 +22,7 @@ import { MineView } from "./views/MineView.js";
 import { MineController } from "./controllers/MineController.js";
 import { OrigemView } from "./views/OrigemView.js";
 import { FONTES, ORIGENS } from "./models/iconSets.js";
+import { congelarAnimacao } from "./models/animacao.js";
 
 // O idioma vem antes de tudo: as views já nascem com os textos traduzidos
 await carregarIdioma();
@@ -57,7 +58,8 @@ const catalogo = {
       )
       .slice(0, LIMITE_BUSCA);
   },
-  svg: (item) => iconModel.svgFinal(item),
+  // O editor lê só formas: um ícone animado entra no último quadro, parado
+  svg: (item) => congelarAnimacao(iconModel.svgFinal(item, { semAnimacao: true })),
 };
 
 // O editor é criado depois; a grade do scratchpad só o chama num clique

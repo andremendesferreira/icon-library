@@ -154,13 +154,13 @@
         <strong>Choisissez un jeu</strong> avec le bouton <em>Choisir</em>. La page s’ouvre sur Lucide, ou sur le dernier jeu choisi, et chaque jeu reste en cache tant que la page est ouverte. Cochez les cases à côté des noms pour combiner plusieurs jeux (Lucide et Bootstrap, par exemple) : la grille affiche une section par jeu, la recherche reste dans ces jeux et la page se souvient de la combinaison (<code>?set=lucide,bootstrap</code>).
       </li>
       <li>
-        <strong>Affinez</strong> avec <em>Toutes les catégories</em> (vous pouvez en cocher plusieurs) et le champ de recherche — la touche <kbd>/</kbd> y mène directement. La recherche porte sur le nom et les mots-clés des icônes, donc « delete » trouve aussi la corbeille, et les meilleurs résultats viennent en premier. Noms et mots-clés sont en anglais. Et la recherche apprend : un mot qui ne trouve toujours rien, dans n’importe quelle langue, passe une fois par jour par un processus automatique qui cherche des noms d’icônes anglais de même sens, et ceux qui trouvent des icônes fonctionnent pour tout le monde dès le lendemain. La recherche porte sur <em>Tous les jeux</em> à la fois, avec une section par jeu ; choisissez un jeu dans le sélecteur pour ne chercher que dans celui-ci, et effacer la recherche vous ramène au jeu où vous étiez. Quand rien ne correspond dans un seul jeu, la page propose d’effacer la recherche ou les catégories et d’essayer le même mot dans les autres jeux. Dans Bootstrap Icons, <em>Contour</em> et <em>Plein</em> n’affichent qu’une des deux versions de la plupart des icônes (<code>?style=outline</code> ou <code>?style=filled</code> dans l’adresse).
+        <strong>Affinez</strong> avec <em>Toutes les catégories</em> (vous pouvez en cocher plusieurs) et le champ de recherche — la touche <kbd>/</kbd> y mène directement. La recherche porte sur le nom et les mots-clés des icônes, donc « delete » trouve aussi la corbeille, et les meilleurs résultats viennent en premier. Noms et mots-clés sont en anglais. Et la recherche apprend : un mot qui ne trouve toujours rien, dans n’importe quelle langue, passe une fois par jour par un processus automatique qui cherche des noms d’icônes anglais de même sens, et ceux qui trouvent des icônes fonctionnent pour tout le monde dès le lendemain. La recherche porte sur <em>Tous les jeux</em> à la fois, avec une section par jeu ; choisissez un jeu dans le sélecteur pour ne chercher que dans celui-ci, et effacer la recherche vous ramène au jeu où vous étiez. Quand rien ne correspond dans un seul jeu, la page propose d’effacer la recherche ou les catégories et d’essayer le même mot dans les autres jeux. Dans Bootstrap Icons, <em>Contour</em> et <em>Plein</em> n’affichent qu’une des deux versions de la plupart des icônes (<code>?style=outline</code> ou <code>?style=filled</code> dans l’adresse). Tabler, Heroicons, Iconoir, Remix Icon et Line MD ont les mêmes boutons <em>Contour</em> et <em>Plein</em> ; à leur place, Phosphor affiche ses six graisses, en commençant par <em>Normal</em>, et Fluent Emoji les couleurs de peau (<code>?style=bold</code>, <code>?style=dark</code>).
       </li>
       <li>
         <strong>Réglez le style</strong> avec les commandes Taille, Trait et
         Couleur. Elles s’appliquent à tout ce que vous copiez, téléchargez ou
         envoyez au scratchpad, et l’aperçu suit le trait et la couleur. Seuls
-        Lucide, Tabler et Feather ont un trait ; les emojis gardent leurs propres couleurs. <em>Décoratif</em> ajoute <code>aria-hidden="true"</code>, pour que les lecteurs d’écran ignorent une icône placée à côté d’un texte. <em>Animation</em> (tourner, pulser, secouer, rebondir ou dessiner) est ajoutée au SVG copié en CSS : elle joue partout où vous le collez ; dans la grille, elle joue au survol, et reste immobile pour qui demande moins de mouvement. Le PNG et l’éditeur reçoivent l’icône immobile.
+        Lucide, Tabler, Feather, Heroicons, Iconoir et Line MD ont un trait ; les emojis gardent leurs propres couleurs. <em>Décoratif</em> ajoute <code>aria-hidden="true"</code>, pour que les lecteurs d’écran ignorent une icône placée à côté d’un texte. <em>Animation</em> (tourner, pulser, secouer, rebondir ou dessiner) est ajoutée au SVG copié en CSS : elle joue partout où vous le collez ; dans la grille, elle joue au survol, et reste immobile pour qui demande moins de mouvement. Le PNG et l’éditeur reçoivent l’icône immobile.
       </li>
       <li>
         <strong>Cliquez sur une icône</strong> pour copier son SVG (ou le caractère
@@ -183,7 +183,7 @@
       </li>
     </ol>
     <figure class="page__figure">
-      <img src="img/guide/controls.webp" width="1000" height="333" alt="Jeu d’icônes, catégories, recherche et réglages de style." loading="lazy" />
+      <img src="img/guide/controls.webp" width="1000" height="270" alt="Jeu d’icônes, catégories, recherche et réglages de style." loading="lazy" />
       <figcaption>Jeu d’icônes, catégories, recherche et réglages de style.</figcaption>
     </figure>
     <figure class="page__figure">
@@ -242,8 +242,8 @@
         <strong>Dessinez par-dessus une image :</strong> dans <em>Image de référence</em>, choisissez une image de votre ordinateur à afficher sous la grille, avec une opacité de 40 % à 100 %. Elle reste sur votre écran : elle n’entre jamais dans le SVG, le fichier .ile ou le serveur, et fermer l’éditeur la retire.
       </li>
       <li>
-        <strong>Combiner des icônes :</strong> <em>Icône par-dessus</em> cherche
-        dans Lucide, Tabler, Feather et Bootstrap et pose une autre icône sur l’actuelle,
+        <strong>Combiner des icônes :</strong> <em>Icône par-dessus</em> cherche dans tous
+        les jeux vectoriels et pose une autre icône sur l’actuelle,
         ajustée à la même grille et avec son propre style — une étoile pleine de
         Bootstrap peut se placer dans un cœur au contour de Lucide. Chaque icône a
         un titre dans la liste qui la sélectionne entière, pour la déplacer, la

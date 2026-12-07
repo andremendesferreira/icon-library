@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="https://iconlibrary.io"><img src="docs/img/screenshot-icons.webp" alt="The Icon Library page: the Lucide set, with size, stroke and color controls above the icon cards" width="820"></a>
+  <a href="https://iconlibrary.io"><img src="docs/img/screenshot-icons.webp" alt="The Icon Library page: a search for heart in every set at once, one section per set, with the size, stroke, color and animation controls" width="820"></a>
 </p>
 
 <p align="center">

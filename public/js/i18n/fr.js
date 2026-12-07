@@ -2,7 +2,7 @@
 export default {
   "meta.title": "Icônes et emojis gratuits à copier-coller | Icon Library",
   "meta.description":
-    "Icônes gratuites : Lucide, Tabler, Feather, Bootstrap Icons et tous les emojis. Cliquez pour copier-coller le SVG, exportez en PNG ou React, modifiez en ligne.",
+    "Icônes gratuites : 35 000 icônes SVG, logos de marques et emojis — Lucide, Tabler, Phosphor, Bootstrap et plus. Copiez-collez le SVG, animez-le ou modifiez-le.",
   "lang.label": "Langue",
   "theme.label": "Thème sombre",
   "theme.toDark": "Passer au thème sombre",
@@ -379,7 +379,7 @@ export default {
   "report.disabled": "Le formulaire n’est pas disponible pour le moment — ouvrez une issue sur GitHub.",
   "header.editHtml": "Le <strong>crayon</strong> ouvre l’éditeur : modifiez la forme, la couleur et combinez des icônes.",
   "home.title": "Des icônes gratuites pour les designers et les développeurs",
-  "home.p1": "Icon Library réunit plus de 10 000 icônes open source sur une seule page avec recherche : Lucide, Tabler, Feather, Bootstrap Icons, tous les emojis Unicode et Iconlibrary, le jeu de la communauté. Une recherche couvre tous les jeux, ou seulement ceux que vous cochez, et comprend des mots dans d’autres langues. Réglez la taille, l’épaisseur du trait et la couleur avant de copier, pour que l’icône arrive déjà stylée dans votre projet.",
+  "home.p1": "Icon Library réunit plus de 35 000 icônes open source sur une seule page avec recherche : Lucide, Tabler, Feather, Bootstrap Icons, Heroicons, Iconoir, Remix Icon, Phosphor, les logos de marques de Simple Icons, Fluent Emoji et tous les emojis Unicode, les animés Line MD et SVG Spinners, et Iconlibrary, le jeu de la communauté. Une recherche couvre tous les jeux, ou seulement ceux que vous cochez, et comprend des mots dans d’autres langues. Réglez la taille, l’épaisseur du trait, la couleur et même une animation avant de copier, pour que l’icône arrive déjà stylée dans votre projet.",
   "home.p2": "C’est un outil de travail, pas seulement un catalogue. Cliquez sur une icône pour copier-coller le SVG, ou utilisez le menu de la carte pour télécharger SVG et PNG ou un composant React. L’éditeur permet de déplacer les points, de dessiner à la plume, de superposer deux icônes, d’unir ou de soustraire des formes, d’ajouter remplissage et dégradé, et de dessiner sur une image de référence. Les projets s’enregistrent en fichiers .ile, et le scratchpad rassemble plusieurs icônes à copier d’un coup.",
   "home.p3": "Le SVG fonctionne partout : collez-le dans du HTML, utilisez-le dans des composants React, Vue ou Angular, ou importez-le dans Figma et d’autres outils de design. Les icônes vectorielles utilisent currentColor : elles suivent la couleur du texte et le thème, et chaque icône garde la licence de son projet d’origine (ISC ou MIT).",
   "home.howTitle": "Comment ça marche",
@@ -575,7 +575,7 @@ export default {
   "filter.outline": "Contour",
   "filter.filled": "Plein",
   "hero.title": "Trouvez la bonne icône",
-  "hero.subtitle": "Cherchez dans Lucide, Tabler, Feather, Bootstrap Icons et les emoji. Cliquez sur une icône pour copier son SVG.",
+  "hero.subtitle": "Cherchez dans Lucide, Tabler, Phosphor, Bootstrap Icons, des logos de marques et les emoji. Cliquez sur une icône pour copier son SVG.",
   "steps.label": "Comment l’utiliser en trois étapes",
   "steps.searchTitle": "Cherchez",
   "steps.searchText": "Tapez un nom ou un mot-clé en anglais : « trash » trouve aussi « delete ».",

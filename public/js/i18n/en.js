@@ -5,7 +5,7 @@
 export default {
   "meta.title": "Free SVG Icons & Emojis to Copy, Paste & Edit | Icon Library",
   "meta.description":
-    "Free icons: search Lucide, Tabler, Feather, Bootstrap Icons and all emojis. Click to copy and paste clean SVG, export PNG or React, and edit in your browser.",
+    "Free icons: search 35,000+ SVG icons, brand logos and emojis — Lucide, Tabler, Phosphor, Bootstrap and more. Copy and paste clean SVG, animate or edit it.",
   "lang.label": "Language",
   "theme.label": "Dark theme",
   "theme.toDark": "Switch to dark theme",
@@ -382,7 +382,7 @@ export default {
   "report.disabled": "The form is unavailable right now — please open an issue on GitHub.",
   "header.editHtml": "<strong>Pencil</strong> opens the editor: reshape, recolor and combine icons.",
   "home.title": "A free icon toolkit for designers and developers",
-  "home.p1": "Icon Library brings more than 10,000 open-source icons together on one searchable page: Lucide, Tabler, Feather, Bootstrap Icons, the full Unicode emoji set and Iconlibrary, a community set. One search covers every set, or only the ones you tick, and it understands words in other languages. Set the size, stroke width and color before copying, so each icon arrives in your project already styled.",
+  "home.p1": "Icon Library brings more than 35,000 open-source icons together on one searchable page: Lucide, Tabler, Feather, Bootstrap Icons, Heroicons, Iconoir, Remix Icon, Phosphor, brand logos from Simple Icons, Fluent Emoji and the full Unicode emoji set, the animated Line MD and SVG Spinners, and Iconlibrary, a community set. One search covers every set, or only the ones you tick, and it understands words in other languages. Set the size, stroke width, color and even an animation before copying, so each icon arrives in your project already styled.",
   "home.p2": "It is a working tool, not just a catalog. Click an icon to copy and paste clean SVG, or use the card menu for SVG and PNG files or a React component. The built-in editor lets you reshape points, draw with a pen, stack two icons, unite or subtract shapes, add fills and gradients, and trace over a reference image. Projects can be saved as .ile files, and the scratchpad collects several icons to copy at once.",
   "home.p3": "The SVG works anywhere: paste it into HTML, use it in React, Vue or Angular components, or bring it into Figma and other design tools. Vector icons use currentColor, so they follow your text color and theme, and every icon keeps the license of its original project (ISC or MIT).",
   "home.howTitle": "How it works",
@@ -578,7 +578,7 @@ export default {
   "filter.outline": "Outline",
   "filter.filled": "Filled",
   "hero.title": "Find the right icon",
-  "hero.subtitle": "Search Lucide, Tabler, Feather, Bootstrap Icons and emoji. Click an icon to copy its SVG.",
+  "hero.subtitle": "Search Lucide, Tabler, Phosphor, Bootstrap Icons, brand logos and emoji. Click an icon to copy its SVG.",
   "steps.label": "How to use it in three steps",
   "steps.searchTitle": "Search",
   "steps.searchText": "Type a name or a keyword in English: “trash” also finds “delete”.",

@@ -2,7 +2,7 @@
 export default {
   "meta.title": "無料の SVG アイコンと絵文字：コピー・編集 | Icon Library",
   "meta.description":
-    "無料のアイコンツール：Lucide、Tabler、Feather、Bootstrap Icons とすべての絵文字を検索。きれいな SVG をコピーし、PNG や React で書き出し、ブラウザで編集できます。",
+    "無料のアイコンツール：35,000 以上の SVG アイコン、ブランドロゴ、絵文字を検索（Lucide、Tabler、Phosphor、Bootstrap など）。SVG をコピー＆ペーストし、アニメーションや編集も。",
   "lang.label": "言語",
   "theme.label": "ダークテーマ",
   "theme.toDark": "ダークテーマに切り替え",
@@ -373,7 +373,7 @@ export default {
   "report.disabled": "現在フォームは利用できません。GitHub で issue を作成してください。",
   "header.editHtml": "<strong>鉛筆</strong>でエディターを開き、形や色を変えたりアイコンを組み合わせたりできます。",
   "home.title": "デザイナーと開発者のための無料アイコンツール",
-  "home.p1": "Icon Library は、1 万個以上のオープンソースアイコンを検索できる 1 ページにまとめています。Lucide、Tabler、Feather、Bootstrap Icons、すべての Unicode 絵文字、そしてコミュニティのセット Iconlibrary です。1 回の検索ですべてのセット、またはチェックしたセットだけを探せ、ほかの言語の単語も理解します。コピーする前にサイズ・線の太さ・色を調整すれば、アイコンはスタイル済みでプロジェクトに届きます。",
+  "home.p1": "Icon Library は、35,000 個以上のオープンソースアイコンを検索できる 1 ページにまとめています。Lucide、Tabler、Feather、Bootstrap Icons、Heroicons、Iconoir、Remix Icon、Phosphor、Simple Icons のブランドロゴ、Fluent Emoji とすべての Unicode 絵文字、アニメーションの Line MD と SVG Spinners、そしてコミュニティのセット Iconlibrary です。1 回の検索ですべてのセット、またはチェックしたセットだけを探せ、ほかの言語の単語も理解します。コピーする前にサイズ・線の太さ・色、さらにアニメーションまで調整すれば、アイコンはスタイル済みでプロジェクトに届きます。",
   "home.p2": "これは単なるカタログではなく、作業のためのツールです。アイコンをクリックすると SVG をコピー＆ペーストでき、カードのメニューから SVG・PNG ファイルや React コンポーネントも取得できます。エディターでは点の移動、ペンでの描画、2 つのアイコンの重ね合わせ、図形の合体や切り抜き、塗りとグラデーション、参照画像のトレースができます。プロジェクトは .ile ファイルに保存でき、Scratchpad で複数のアイコンをまとめてコピーできます。",
   "home.p3": "SVG はどこでも使えます。HTML に貼り付けたり、React・Vue・Angular のコンポーネントで使ったり、Figma などのデザインツールに取り込んだりできます。ベクターアイコンは currentColor を使うので文字色やテーマに追従し、各アイコンは元のプロジェクトのライセンス（ISC または MIT）を引き継ぎます。",
   "home.howTitle": "使い方",
@@ -569,7 +569,7 @@ export default {
   "filter.outline": "線",
   "filter.filled": "塗り",
   "hero.title": "ぴったりのアイコンを見つけよう",
-  "hero.subtitle": "Lucide、Tabler、Feather、Bootstrap Icons、絵文字から探せます。アイコンをクリックすると SVG をコピーします。",
+  "hero.subtitle": "Lucide、Tabler、Phosphor、Bootstrap Icons、ブランドロゴ、絵文字から探せます。アイコンをクリックすると SVG をコピーします。",
   "steps.label": "3 ステップの使い方",
   "steps.searchTitle": "探す",
   "steps.searchText": "名前やキーワードを英語で入力します。「trash」で「delete」も見つかります。",

@@ -154,12 +154,12 @@
         <strong>Elige un conjunto</strong> en el botón <em>Elegir</em>. La página se abre con Lucide, o con el último conjunto que elegiste, y cada conjunto queda en caché mientras la página esté abierta. Marca las casillas junto a los nombres para combinar varios conjuntos (Lucide y Bootstrap, por ejemplo): la cuadrícula muestra una sección para cada uno, la búsqueda se queda en ellos y la página recuerda la combinación (<code>?set=lucide,bootstrap</code>).
       </li>
       <li>
-        <strong>Acota</strong> con <em>Todas las categorías</em> (puedes marcar varias) y con el campo de búsqueda: la tecla <kbd>/</kbd> lleva directo a él. Busca en el nombre y en las palabras clave de los iconos, así que “delete” también encuentra la papelera, y los mejores resultados salen primero. Nombres y palabras clave están en inglés. Y la búsqueda aprende: una palabra que sigue sin encontrar nada, en cualquier idioma, pasa una vez al día por un proceso automático que busca nombres de iconos en inglés con el mismo significado, y los que encuentran iconos empiezan a funcionar para todos al día siguiente. La búsqueda mira en <em>Todos los conjuntos</em> a la vez, con una sección para cada uno; elige un conjunto en el selector para buscar solo en él, y al borrar la búsqueda vuelves al conjunto en el que estabas. Si no aparece nada en un solo conjunto, la página ofrece borrar la búsqueda o las categorías y probar la misma palabra en los otros conjuntos. En Bootstrap Icons, <em>Contorno</em> y <em>Relleno</em> muestran solo una de las dos versiones que tienen la mayoría de los iconos (<code>?style=outline</code> o <code>?style=filled</code> en la dirección).
+        <strong>Acota</strong> con <em>Todas las categorías</em> (puedes marcar varias) y con el campo de búsqueda: la tecla <kbd>/</kbd> lleva directo a él. Busca en el nombre y en las palabras clave de los iconos, así que “delete” también encuentra la papelera, y los mejores resultados salen primero. Nombres y palabras clave están en inglés. Y la búsqueda aprende: una palabra que sigue sin encontrar nada, en cualquier idioma, pasa una vez al día por un proceso automático que busca nombres de iconos en inglés con el mismo significado, y los que encuentran iconos empiezan a funcionar para todos al día siguiente. La búsqueda mira en <em>Todos los conjuntos</em> a la vez, con una sección para cada uno; elige un conjunto en el selector para buscar solo en él, y al borrar la búsqueda vuelves al conjunto en el que estabas. Si no aparece nada en un solo conjunto, la página ofrece borrar la búsqueda o las categorías y probar la misma palabra en los otros conjuntos. En Bootstrap Icons, <em>Contorno</em> y <em>Relleno</em> muestran solo una de las dos versiones que tienen la mayoría de los iconos (<code>?style=outline</code> o <code>?style=filled</code> en la dirección). Tabler, Heroicons, Iconoir, Remix Icon y Line MD tienen los mismos botones <em>Contorno</em> y <em>Relleno</em>; en su lugar, Phosphor muestra sus seis pesos, empezando en <em>Regular</em>, y Fluent Emoji los tonos de piel (<code>?style=bold</code>, <code>?style=dark</code>).
       </li>
       <li>
         <strong>Define el estilo</strong> en los controles Tamaño, Trazo y Color.
         Se aplican a todo lo que copias, descargas o envías al scratchpad, y la
-        vista previa sigue el trazo y el color. Solo Lucide, Tabler y Feather tienen trazo;
+        vista previa sigue el trazo y el color. Solo Lucide, Tabler, Feather, Heroicons, Iconoir y Line MD tienen trazo;
         los emojis conservan sus propios colores. <em>Decorativo</em> añade <code>aria-hidden="true"</code>, para que los lectores de pantalla omitan un icono que va junto a un texto. <em>Animación</em> (girar, latir, sacudir, rebotar o dibujar) va en el SVG copiado como CSS, así que se reproduce donde lo pegues; en la cuadrícula se reproduce al pasar el ratón, y queda quieta para quien pide reducir el movimiento. El PNG y el editor reciben el icono quieto.
       </li>
       <li>
@@ -183,7 +183,7 @@
       </li>
     </ol>
     <figure class="page__figure">
-      <img src="img/guide/controls.webp" width="1000" height="333" alt="Conjunto de iconos, categorías, búsqueda y controles de estilo." loading="lazy" />
+      <img src="img/guide/controls.webp" width="1000" height="270" alt="Conjunto de iconos, categorías, búsqueda y controles de estilo." loading="lazy" />
       <figcaption>Conjunto de iconos, categorías, búsqueda y controles de estilo.</figcaption>
     </figure>
     <figure class="page__figure">
@@ -240,8 +240,8 @@
         <strong>Dibuja encima de una imagen:</strong> en <em>Imagen de referencia</em>, elige una imagen de tu computadora para que aparezca bajo la cuadrícula, con opacidad del 40% al 100%. Se queda solo en tu pantalla: nunca va al SVG, al archivo .ile ni al servidor, y al cerrar el editor se quita.
       </li>
       <li>
-        <strong>Combinar iconos:</strong> <em>Icono encima</em> busca en Lucide, Tabler,
-        Feather y Bootstrap y coloca otro icono sobre el actual, ajustado a la
+        <strong>Combinar iconos:</strong> <em>Icono encima</em> busca en todos los
+        conjuntos vectoriales y coloca otro icono sobre el actual, ajustado a la
         misma cuadrícula y con su propio estilo: una estrella rellena de Bootstrap
         puede ir dentro de un corazón de contorno de Lucide. Cada icono tiene un
         título en la lista que lo selecciona entero, para moverlo, girarlo o

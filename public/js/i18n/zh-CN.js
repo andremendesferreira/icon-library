@@ -2,7 +2,7 @@
 export default {
   "meta.title": "免费 SVG 图标和表情符号：复制、编辑、导出 | Icon Library",
   "meta.description":
-    "免费图标工具：搜索 Lucide、Tabler、Feather、Bootstrap Icons 和所有表情符号。复制干净的 SVG，导出 PNG 或 React，并在浏览器中编辑图标。",
+    "免费图标工具：搜索 35,000 多个 SVG 图标、品牌标志和表情符号——Lucide、Tabler、Phosphor、Bootstrap 等。复制粘贴干净的 SVG，添加动画或在浏览器中编辑。",
   "lang.label": "语言",
   "theme.label": "深色主题",
   "theme.toDark": "切换到深色主题",
@@ -373,7 +373,7 @@ export default {
   "report.disabled": "表单暂时不可用——请在 GitHub 上提交 issue。",
   "header.editHtml": "<strong>铅笔</strong>打开编辑器：修改形状和颜色，组合图标。",
   "home.title": "面向设计师和开发者的免费图标工具",
-  "home.p1": "Icon Library 把一万多个开源图标集中在一个可搜索的页面上：Lucide、Tabler、Feather、Bootstrap Icons、全部 Unicode 表情符号，以及社区图标集 Iconlibrary。一次搜索可覆盖所有图标集，也可只搜你勾选的，并能理解其他语言的词。复制前先调整大小、描边粗细和颜色，图标进入项目时就已设置好样式。",
+  "home.p1": "Icon Library 把 35,000 多个开源图标集中在一个可搜索的页面上：Lucide、Tabler、Feather、Bootstrap Icons、Heroicons、Iconoir、Remix Icon、Phosphor、Simple Icons 的品牌标志、Fluent Emoji 和全部 Unicode 表情符号、动画图标集 Line MD 和 SVG Spinners，以及社区图标集 Iconlibrary。一次搜索可覆盖所有图标集，也可只搜你勾选的，并能理解其他语言的词。复制前先调整大小、描边粗细、颜色，甚至动画，图标进入项目时就已设置好样式。",
   "home.p2": "它是一个工作工具，而不只是图标目录。点击图标即可复制粘贴干净的 SVG，或通过卡片菜单下载 SVG、PNG 或获取 React 组件。内置编辑器可以移动节点、用钢笔绘制、叠加两个图标、合并或减去形状、添加填充和渐变，并可描摹参考图片。项目可保存为 .ile 文件，Scratchpad 可收集多个图标一次复制。",
   "home.p3": "SVG 可用于任何地方：粘贴到 HTML 中，用在 React、Vue 或 Angular 组件里，或导入 Figma 等设计工具。矢量图标使用 currentColor，会跟随文字颜色和主题，每个图标都保留其原始项目的许可证（ISC 或 MIT）。",
   "home.howTitle": "使用方法",
@@ -569,7 +569,7 @@ export default {
   "filter.outline": "线框",
   "filter.filled": "填充",
   "hero.title": "找到合适的图标",
-  "hero.subtitle": "搜索 Lucide、Tabler、Feather、Bootstrap Icons 和表情符号。点击图标即可复制 SVG。",
+  "hero.subtitle": "搜索 Lucide、Tabler、Phosphor、Bootstrap Icons、品牌标志和表情符号。点击图标即可复制 SVG。",
   "steps.label": "三步上手",
   "steps.searchTitle": "搜索",
   "steps.searchText": "输入英文名称或关键词：“trash”也能找到“delete”。",

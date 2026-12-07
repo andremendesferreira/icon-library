@@ -154,13 +154,13 @@
         <strong>Wähle ein Set</strong> über die Schaltfläche <em>Auswählen</em>. Die Seite öffnet mit Lucide oder dem zuletzt gewählten Set, und jedes Set bleibt im Cache, solange die Seite offen ist. Hake die Kästchen neben den Namen an, um mehrere Sets zu kombinieren (zum Beispiel Lucide und Bootstrap): Das Raster zeigt einen Abschnitt pro Set, die Suche bleibt in ihnen, und die Seite merkt sich die Kombination (<code>?set=lucide,bootstrap</code>).
       </li>
       <li>
-        <strong>Grenze ein</strong> mit <em>Alle Kategorien</em> (mehrere sind möglich) und dem Suchfeld – die Taste <kbd>/</kbd> springt direkt hinein. Gesucht wird in Namen und Schlagwörtern der Icons, „delete“ findet also auch den Papierkorb, und die besten Treffer stehen vorn. Namen und Schlagwörter sind englisch. Und die Suche lernt: Ein Wort, das in irgendeiner Sprache weiter nichts findet, geht einmal am Tag an einen automatischen Vorgang, der englische Icon-Namen mit derselben Bedeutung sucht; die, die Icons finden, funktionieren ab dem nächsten Tag für alle. Die Suche läuft in <em>Alle Sets</em> auf einmal, mit einem Abschnitt pro Set; wähle im Auswahlfeld ein Set, um nur darin zu suchen, und wer die Suche leert, landet wieder im vorherigen Set. Findet sich in einem einzelnen Set nichts, bietet die Seite an, Suche oder Kategorien zu leeren und dasselbe Wort in den anderen Sets zu suchen. Bei Bootstrap Icons zeigen <em>Kontur</em> und <em>Gefüllt</em> nur eine der zwei Versionen, die die meisten Icons haben (<code>?style=outline</code> oder <code>?style=filled</code> in der Adresse).
+        <strong>Grenze ein</strong> mit <em>Alle Kategorien</em> (mehrere sind möglich) und dem Suchfeld – die Taste <kbd>/</kbd> springt direkt hinein. Gesucht wird in Namen und Schlagwörtern der Icons, „delete“ findet also auch den Papierkorb, und die besten Treffer stehen vorn. Namen und Schlagwörter sind englisch. Und die Suche lernt: Ein Wort, das in irgendeiner Sprache weiter nichts findet, geht einmal am Tag an einen automatischen Vorgang, der englische Icon-Namen mit derselben Bedeutung sucht; die, die Icons finden, funktionieren ab dem nächsten Tag für alle. Die Suche läuft in <em>Alle Sets</em> auf einmal, mit einem Abschnitt pro Set; wähle im Auswahlfeld ein Set, um nur darin zu suchen, und wer die Suche leert, landet wieder im vorherigen Set. Findet sich in einem einzelnen Set nichts, bietet die Seite an, Suche oder Kategorien zu leeren und dasselbe Wort in den anderen Sets zu suchen. Bei Bootstrap Icons zeigen <em>Kontur</em> und <em>Gefüllt</em> nur eine der zwei Versionen, die die meisten Icons haben (<code>?style=outline</code> oder <code>?style=filled</code> in der Adresse). Tabler, Heroicons, Iconoir, Remix Icon und Line MD haben dieselben Schaltflächen <em>Kontur</em> und <em>Gefüllt</em>; an ihrer Stelle zeigt Phosphor seine sechs Strichstärken, beginnend mit <em>Normal</em>, und Fluent Emoji die Hauttöne (<code>?style=bold</code>, <code>?style=dark</code>).
       </li>
       <li>
         <strong>Lege den Stil fest</strong> mit Größe, Strich und Farbe. Sie
         gelten für alles, was du kopierst, herunterlädst oder ins Scratchpad
         schickst, und die Vorschau folgt Strich und Farbe. Einen Strich haben nur
-        Lucide, Tabler und Feather; Emojis behalten ihre eigenen Farben. <em>Dekorativ</em> fügt <code>aria-hidden="true"</code> hinzu, damit Screenreader ein Icon neben einem Text überspringen. <em>Animation</em> (Drehen, Pulsieren, Wackeln, Hüpfen oder Zeichnen) kommt als CSS ins kopierte SVG und läuft überall, wo du es einfügst; im Raster läuft sie beim Darüberfahren und bleibt still, wenn im System weniger Bewegung eingestellt ist. PNG und Editor erhalten das stille Icon.
+        Lucide, Tabler, Feather, Heroicons, Iconoir und Line MD; Emojis behalten ihre eigenen Farben. <em>Dekorativ</em> fügt <code>aria-hidden="true"</code> hinzu, damit Screenreader ein Icon neben einem Text überspringen. <em>Animation</em> (Drehen, Pulsieren, Wackeln, Hüpfen oder Zeichnen) kommt als CSS ins kopierte SVG und läuft überall, wo du es einfügst; im Raster läuft sie beim Darüberfahren und bleibt still, wenn im System weniger Bewegung eingestellt ist. PNG und Editor erhalten das stille Icon.
       </li>
       <li>
         <strong>Klicke auf ein Icon</strong>, um sein SVG (oder das
@@ -182,7 +182,7 @@
       </li>
     </ol>
     <figure class="page__figure">
-      <img src="img/guide/controls.webp" width="1000" height="333" alt="Icon-Set, Kategorien, Suche und Stil-Einstellungen." loading="lazy" />
+      <img src="img/guide/controls.webp" width="1000" height="270" alt="Icon-Set, Kategorien, Suche und Stil-Einstellungen." loading="lazy" />
       <figcaption>Icon-Set, Kategorien, Suche und Stil-Einstellungen.</figcaption>
     </figure>
     <figure class="page__figure">
@@ -242,8 +242,8 @@
         <strong>Über einem Bild zeichnen:</strong> Wähle unter <em>Vorlagenbild</em> ein Bild von deinem Computer, das unter dem Raster erscheint, mit einer Deckkraft von 40 % bis 100 %. Es bleibt nur auf deinem Bildschirm: Es kommt nie ins SVG, in die .ile-Datei oder auf den Server, und beim Schließen des Editors verschwindet es.
       </li>
       <li>
-        <strong>Icons kombinieren:</strong> <em>Icon darüber</em> durchsucht
-        Lucide, Tabler, Feather und Bootstrap und legt ein weiteres Icon über das aktuelle,
+        <strong>Icons kombinieren:</strong> <em>Icon darüber</em> durchsucht alle
+        Vektor-Sets und legt ein weiteres Icon über das aktuelle,
         angepasst an dasselbe Raster und mit seinem eigenen Stil — ein gefüllter
         Bootstrap-Stern kann in einem Lucide-Herz mit Umriss sitzen. Jedes Icon
         erhält in der Liste eine Überschrift, die es als Ganzes auswählt, um es zu

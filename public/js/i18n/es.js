@@ -2,7 +2,7 @@
 export default {
   "meta.title": "Iconos y Emojis Gratis para Copiar y Pegar | Icon Library",
   "meta.description":
-    "Iconos gratis: busca en Lucide, Tabler, Feather, Bootstrap Icons y todos los emojis. Haz clic para copiar y pegar el SVG, exporta PNG o React y edita.",
+    "Iconos gratis: busca 35.000 iconos SVG, logotipos de marcas y emojis: Lucide, Tabler, Phosphor, Bootstrap y más. Copia y pega el SVG, anímalo o edítalo.",
   "lang.label": "Idioma",
   "theme.label": "Tema oscuro",
   "theme.toDark": "Cambiar al tema oscuro",
@@ -379,7 +379,7 @@ export default {
   "report.disabled": "El formulario no está disponible ahora — abre un issue en GitHub.",
   "header.editHtml": "El <strong>lápiz</strong> abre el editor: cambia la forma, el color y combina iconos.",
   "home.title": "Iconos gratuitos para diseñadores y desarrolladores",
-  "home.p1": "Icon Library reúne más de 10.000 iconos de código abierto en una sola página con búsqueda: Lucide, Tabler, Feather, Bootstrap Icons, todos los emojis Unicode e Iconlibrary, el conjunto de la comunidad. Una búsqueda recorre todos los conjuntos, o solo los que marques, y entiende palabras en otros idiomas. Ajusta el tamaño, el grosor del trazo y el color antes de copiar, para que el icono llegue a tu proyecto ya con estilo.",
+  "home.p1": "Icon Library reúne más de 35.000 iconos de código abierto en una sola página con búsqueda: Lucide, Tabler, Feather, Bootstrap Icons, Heroicons, Iconoir, Remix Icon, Phosphor, logotipos de marcas de Simple Icons, Fluent Emoji y todos los emojis Unicode, los animados Line MD y SVG Spinners, e Iconlibrary, el conjunto de la comunidad. Una búsqueda recorre todos los conjuntos, o solo los que marques, y entiende palabras en otros idiomas. Ajusta el tamaño, el grosor del trazo, el color e incluso una animación antes de copiar, para que el icono llegue a tu proyecto ya con estilo.",
   "home.p2": "Es una herramienta de trabajo, no solo un catálogo. Haz clic en un icono para copiar y pegar el SVG, o usa el menú de la tarjeta para descargar SVG y PNG o un componente React. El editor permite mover puntos, dibujar con la pluma, superponer dos iconos, unir o restar formas, aplicar relleno y degradado, y dibujar sobre una imagen de referencia. Los proyectos se pueden guardar en archivos .ile, y el scratchpad reúne varios iconos para copiarlos de una vez.",
   "home.p3": "El SVG funciona en cualquier lugar: pégalo en HTML, úsalo en componentes de React, Vue o Angular, o llévalo a Figma y otras herramientas de diseño. Los iconos vectoriales usan currentColor, así que siguen el color del texto y el tema, y cada icono conserva la licencia de su proyecto original (ISC o MIT).",
   "home.howTitle": "Cómo funciona",
@@ -575,7 +575,7 @@ export default {
   "filter.outline": "Contorno",
   "filter.filled": "Relleno",
   "hero.title": "Encuentra el icono adecuado",
-  "hero.subtitle": "Busca en Lucide, Tabler, Feather, Bootstrap Icons y emoji. Haz clic en un icono para copiar su SVG.",
+  "hero.subtitle": "Busca en Lucide, Tabler, Phosphor, Bootstrap Icons, logotipos de marcas y emoji. Haz clic en un icono para copiar su SVG.",
   "steps.label": "Cómo usarlo en tres pasos",
   "steps.searchTitle": "Busca",
   "steps.searchText": "Escribe un nombre o una palabra clave en inglés: “trash” también encuentra “delete”.",
