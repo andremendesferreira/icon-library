@@ -1,0 +1,102 @@
+<!-- {"title":"Iconoir: ícones SVG de linha grátis para copiar ou editar | Icon Library","description":"Um guia prático do Iconoir: uns 1.400 ícones de linha com traço 1,5, as versões solid, licença MIT, React e CSS, e comparação com o Lucide e o Heroicons."} -->
+<h1 class="page__title">Ícones Iconoir</h1>
+<p class="page__lead">
+  O Iconoir é um conjunto de código aberto com uns 1.400 ícones de linha,
+  criado por Luca Burgio. As linhas são finas — traço de 1,5 numa grade de 24
+  pixels — e as formas são simples e um pouco arredondadas, então ele combina
+  com interfaces calmas, com bastante espaço em branco. Perto de 300 ícones
+  também têm uma versão preenchida (solid).
+</p>
+<!--ferramenta:iconoir-->
+
+<h2>Uma amostra do conjunto</h2>
+<!--grade-->
+<p>
+  Os últimos ícones da amostra são versões solid. No Icon Library elas têm o
+  nome do ícone de linha mais <em>solid</em> — <em>heart</em> e
+  <em>heart solid</em> — e os botões <em>Contorno</em> e <em>Preenchido</em>
+  separam os dois.
+</p>
+
+<h2>Linha e solid</h2>
+<p>
+  Os ícones de linha são desenhados com traço, então o controle
+  <em>Traço</em> muda a espessura: 1,5 é a original, 2 deixa igual ao Lucide e
+  ao Tabler, e 1 dá um visual bem leve em tamanhos grandes. As versões solid
+  são formas preenchidas, sem traço para mudar. Elas funcionam bem para um
+  estado selecionado: um <em>heart</em> de linha que vira <em>heart solid</em>
+  quando o item é favorito.
+</p>
+<p>
+  Nem todo ícone tem versão solid; as que existem são, na maioria, formas que
+  ficam boas preenchidas — sinos, marcadores, balões de conversa, setas em
+  círculos. Se você precisa de um visual preenchido para um ícone que só tem
+  linha, mantenha a linha naquele grupo inteiro de botões, para não misturar
+  dois estilos.
+</p>
+
+<h2>Licença</h2>
+<p>
+  O Iconoir usa a licença MIT: livre para projetos pessoais e comerciais, com
+  ou sem mudanças. Mantenha o aviso de licença ao redistribuir o pacote. Alguns
+  ícones são logotipos de empresas e aplicativos; a licença vale para o
+  desenho, e a marca continua sendo do dono (veja a
+  <a href="license.pt-BR.html">página de licenças</a>).
+</p>
+
+<h2>Usando num projeto</h2>
+<p>O SVG copiado funciona em qualquer página e segue a cor do texto:</p>
+<pre><code>&lt;a href="/configuracoes"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
+       stroke="currentColor" stroke-width="1.5"&gt;…&lt;/svg&gt;
+  Configurações
+&lt;/a&gt;</code></pre>
+<p>No React existe um pacote oficial, com cada ícone como componente:</p>
+<pre><code>npm install iconoir-react
+
+import { Bell } from "iconoir-react";
+
+&lt;Bell width={24} height={24} strokeWidth={1.5} aria-hidden="true" /&gt;</code></pre>
+<p>
+  O <code>IconoirProvider</code> define o tamanho e o traço de todos os ícones
+  dentro dele, para você não repetir. Há também pacotes para Vue e Flutter, e
+  um arquivo CSS com classes como <code>iconoir-home</code> para páginas sem
+  etapa de build. A lista completa está em
+  <a href="https://iconoir.com" rel="noopener">iconoir.com</a>.
+</p>
+
+<h2>Iconoir, Lucide ou Heroicons?</h2>
+<p>
+  Os três são ícones de linha numa grade de 24 pixels, então parecem parentes.
+  A diferença está principalmente na espessura: o Iconoir e o
+  <a href="heroicons.pt-BR.html">Heroicons</a> são desenhados com 1,5, o
+  <a href="lucide-icons.pt-BR.html">Lucide</a> com 2. O Iconoir tem umas quatro
+  vezes mais ícones que o Heroicons, com mais opções de ferramentas de design,
+  3D, aparelhos e clima, e não tem tamanhos pequenos redesenhados como o mini e
+  o micro do Heroicons. O Lucide continua sendo o maior dos três. Se for
+  misturar, use o mesmo traço em todos e olhe os ícones lado a lado antes de
+  publicar: as pontas das linhas e os detalhes dos cantos mudam um pouco de um
+  conjunto para outro.
+</p>
+
+<h2>Erros comuns</h2>
+<ul>
+  <li>
+    <strong>Traço 1,5 em tamanho pequeno.</strong> Abaixo de 20 pixels uma
+    linha fina pode ficar apagada em telas comuns; ali, suba o traço para 2.
+  </li>
+  <li>
+    <strong>Misturar linha e solid na mesma barra.</strong> Deixe o solid para
+    o item ativo, e o resto em linha.
+  </li>
+  <li>
+    <strong>Link ou botão só com ícone e sem nome.</strong> Dê ao controle um
+    <code>aria-label</code> (ou texto visível) e ponha
+    <code>aria-hidden="true"</code> no ícone, ou marque <em>Decorativo</em>
+    antes de copiar.
+  </li>
+</ul>
+<p>
+  Para mudar um ícone do Iconoir, ou pôr outro ícone por cima dele, abra-o com
+  o lápis no <a href="svg-editor.pt-BR.html">editor de SVG online</a>.
+</p>

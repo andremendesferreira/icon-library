@@ -1,0 +1,98 @@
+<!-- {"title":"Iconoir: Free SVG Line Icons, Copy or Edit | Icon Library","description":"A practical guide to Iconoir: about 1,400 line icons with a 1.5 stroke, the solid versions, MIT license, React and CSS, and how it compares to Lucide and Heroicons."} -->
+<h1 class="page__title">Iconoir icons</h1>
+<p class="page__lead">
+  Iconoir is an open-source set of about 1,400 line icons started by Luca
+  Burgio. The lines are thin — a 1.5 stroke on a 24-pixel grid — and the
+  shapes are simple and a little rounded, so it suits calm interfaces with a
+  lot of white space. Close to 300 of the icons also come in a solid version.
+</p>
+<!--ferramenta:iconoir-->
+
+<h2>A sample of the set</h2>
+<!--grade-->
+<p>
+  The last icons of the sample are solid versions. In Icon Library they are
+  named like the line icon plus <em>solid</em> — <em>heart</em> and
+  <em>heart solid</em> — and the <em>Outline</em> and <em>Filled</em> buttons
+  separate the two.
+</p>
+
+<h2>Line and solid</h2>
+<p>
+  The line icons are drawn with a stroke, so the <em>Stroke</em> control
+  changes them: 1.5 is the original weight, 2 makes them match Lucide and
+  Tabler, and 1 gives a very light look for large sizes. The solid versions
+  are filled shapes, without a stroke to change. They work well for a selected
+  state: a line <em>heart</em> that turns into <em>heart solid</em> when the
+  item is a favorite.
+</p>
+<p>
+  Not every icon has a solid version; the solid ones are mostly the shapes
+  that read well filled — bells, bookmarks, chat bubbles, arrows in circles.
+  If you need a filled look for an icon that only has a line, keep the line
+  version for that whole group of buttons, so they do not mix two styles.
+</p>
+
+<h2>License</h2>
+<p>
+  Iconoir uses the MIT license: free for personal and commercial projects,
+  with or without changes. Keep the license notice when you redistribute the
+  package. A few icons are logos of companies and apps; the license covers the
+  drawing, and the brand still belongs to its owner (see the
+  <a href="license.html">licenses page</a>).
+</p>
+
+<h2>Using it in a project</h2>
+<p>The copied SVG works in any page and follows the text color:</p>
+<pre><code>&lt;a href="/settings"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
+       stroke="currentColor" stroke-width="1.5"&gt;…&lt;/svg&gt;
+  Settings
+&lt;/a&gt;</code></pre>
+<p>In React there is an official package, with each icon as a component:</p>
+<pre><code>npm install iconoir-react
+
+import { Bell } from "iconoir-react";
+
+&lt;Bell width={24} height={24} strokeWidth={1.5} aria-hidden="true" /&gt;</code></pre>
+<p>
+  <code>IconoirProvider</code> sets the size and stroke for every icon below
+  it, so you do not repeat them. There are also packages for Vue and Flutter,
+  and a CSS file with classes such as <code>iconoir-home</code> for pages
+  without a build step. The full list is at
+  <a href="https://iconoir.com" rel="noopener">iconoir.com</a>.
+</p>
+
+<h2>Iconoir, Lucide or Heroicons?</h2>
+<p>
+  All three are line icons on a 24-pixel grid, so they look related. The
+  difference is mostly weight: Iconoir and <a href="heroicons.html">Heroicons</a>
+  are drawn at 1.5, <a href="lucide-icons.html">Lucide</a> at 2. Iconoir has
+  about four times as many icons as Heroicons, with more for design tools,
+  3D, devices and weather, and it has no small redrawn sizes like Heroicons'
+  mini and micro. Lucide is still the largest of the three. If you mix them,
+  set the same stroke for all, and look at the icons side by side before
+  shipping: line ends and corner details differ a little from set to set.
+</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>
+    <strong>A 1.5 stroke at a small size.</strong> Below 20 pixels a thin line
+    can look faint on ordinary screens; raise the stroke to 2 there.
+  </li>
+  <li>
+    <strong>Mixing line and solid in one toolbar.</strong> Keep solid for the
+    active item, and the rest in line.
+  </li>
+  <li>
+    <strong>An icon link or button with no name.</strong> Give the control an
+    <code>aria-label</code> (or visible text) and put
+    <code>aria-hidden="true"</code> on the icon, or check <em>Decorative</em>
+    before copying.
+  </li>
+</ul>
+<p>
+  To change an Iconoir icon, or put another icon on top of it, open it with
+  the pencil in the <a href="svg-editor.html">online SVG editor</a>.
+</p>

@@ -33,9 +33,9 @@ const ROTULO = { guide: "footer.guide", about: "footer.about", privacy: "footer.
 const NO_TOPO = ["guide", "about", "articles"];
 // Um guia para cada conjunto de ícones, por enquanto só nos idiomas que o autor
 // consegue revisar. O nome do conjunto também é o de pages/<pagina>/.
-const CONJUNTOS = ["lucide-icons", "tabler-icons", "feather-icons", "bootstrap-icons", "emoji-icons"];
+const CONJUNTOS = ["lucide-icons", "tabler-icons", "phosphor-icons", "heroicons", "iconoir", "remix-icon", "simple-icons", "fluent-emoji", "animated-icons", "feather-icons", "bootstrap-icons", "emoji-icons"];
 const IDIOMAS_CONJUNTOS = ["en", "pt-BR"];
-const NOME_CONJUNTO = { "lucide-icons": "Lucide", "tabler-icons": "Tabler Icons", "feather-icons": "Feather", "bootstrap-icons": "Bootstrap Icons", "emoji-icons": "Emoji" };
+const NOME_CONJUNTO = { "lucide-icons": "Lucide", "tabler-icons": "Tabler Icons", "phosphor-icons": "Phosphor", heroicons: "Heroicons", iconoir: "Iconoir", "remix-icon": "Remix Icon", "simple-icons": "Simple Icons", "fluent-emoji": "Fluent Emoji", "animated-icons": "Line MD + SVG Spinners", "feather-icons": "Feather", "bootstrap-icons": "Bootstrap Icons", "emoji-icons": "Emoji" };
 // Artigos: textos com a experiência do autor, nos mesmos idiomas dos guias
 const ARTIGOS = ["lgpd-icon", "local-llm-coding"];
 // A página que reúne os artigos (tipo blog), nos mesmos idiomas deles

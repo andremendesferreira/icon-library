@@ -1,0 +1,105 @@
+<!-- {"title":"Ícones Phosphor: 1.500 ícones SVG grátis em 6 pesos | Icon Library","description":"Um guia prático do Phosphor Icons: os seis pesos, quando usar o duotone, licença MIT, uso no React e comparação com o Lucide. Navegue e copie o SVG."} -->
+<h1 class="page__title">Ícones Phosphor</h1>
+<p class="page__lead">
+  O Phosphor é uma família de código aberto com cerca de 1.500 ícones, criada
+  por Helena Zhang e Tobias Fried. A marca dele é que cada ícone vem em seis
+  pesos — fino, leve, regular, negrito, preenchido e duotone —, desenhados à
+  mão, então um só conjunto serve a uma landing page delicada e a um painel
+  cheio de informação sem parecerem dois estilos diferentes.
+</p>
+<!--ferramenta:phosphor-->
+
+<h2>Uma amostra do conjunto</h2>
+<!--grade-->
+
+<h2>Seis pesos, não um traço</h2>
+<p>
+  No Lucide, no Tabler ou no Feather, um ícone é uma linha, e o quanto ele pesa
+  muda com o <code>stroke-width</code>. O Phosphor funciona ao contrário: cada
+  peso é um desenho próprio, entregue como formas preenchidas numa grade de
+  256×256. Por isso o controle <em>Traço</em> fica desligado no Phosphor, e os
+  pesos aparecem como botões acima da grade — o conjunto abre no
+  <em>Regular</em>, e o endereço guarda a sua escolha (<code>?style=bold</code>).
+</p>
+<p>
+  Desenhar cada peso à mão traz uma vantagem que um controle de traço não dá:
+  os detalhes pequenos continuam legíveis no <em>fino</em>, e o
+  <em>negrito</em> não fecha o miolo das formas. O preço é escolher entre seis
+  degraus fixos, e não qualquer valor no meio.
+</p>
+
+<h2>Escolhendo o peso</h2>
+<ul>
+  <li><strong>Regular</strong> é o padrão para interfaces: navegação, botões e listas.</li>
+  <li><strong>Fino e leve</strong> combinam com tamanhos grandes e layouts arejados — uma seção de destaque, uma tela vazia, um ícone quase ilustração em 64 px.</li>
+  <li><strong>Negrito</strong> aguenta 16 px e fundos carregados, onde uma linha fina some.</li>
+  <li><strong>Preenchido</strong> marca um estado ligado: a aba escolhida, um item curtido, a página atual.</li>
+  <li>
+    <strong>Duotone</strong> acrescenta uma forma de fundo suave, com 20% de
+    opacidade, na mesma cor. Dá um pouco de profundidade em listas de recursos
+    e cartões; sobre um fundo colorido, confira se a camada clara ainda aparece.
+  </li>
+</ul>
+<p>
+  Use um peso por contexto. Uma barra de ferramentas que mistura regular e
+  negrito parece desigual, mesmo que cada ícone sozinho esteja bom.
+</p>
+
+<h2>Licença</h2>
+<p>
+  O Phosphor usa a licença MIT: uso livre em projetos pessoais e comerciais, e
+  você pode modificar os ícones. Mantenha o aviso de licença ao redistribuir o
+  pacote. Alguns ícones mostram logotipos de empresas; a licença vale para o
+  desenho, não para a marca.
+</p>
+
+<h2>Usando num projeto</h2>
+<p>Para poucos ícones, o SVG copiado basta. Todos os pesos usam <code>currentColor</code>, então seguem a cor do texto:</p>
+<pre><code>&lt;a href="/" aria-label="Início"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 256 256" width="24" height="24" fill="currentColor"&gt;…&lt;/svg&gt;
+&lt;/a&gt;</code></pre>
+<p>No React, um componente por ícone, com o peso como propriedade:</p>
+<pre><code>npm install @phosphor-icons/react
+
+import { House } from "@phosphor-icons/react";
+
+&lt;House size={24} weight="duotone" /&gt;</code></pre>
+<p>
+  Há também pacotes para Vue, Svelte e Flutter, e um pacote web com fontes de
+  ícones; a lista atual está em
+  <a href="https://phosphoricons.com" rel="noopener">phosphoricons.com</a>.
+  Em frameworks que renderizam no servidor, veja no README do pacote o caminho
+  de importação próprio para componentes de servidor.
+</p>
+
+<h2>Phosphor ou Lucide?</h2>
+<p>
+  Os dois têm mais ou menos o mesmo número de ícones e um visual amigável
+  parecido. O <a href="lucide-icons.pt-BR.html">Lucide</a> é a escolha mais
+  simples quando uma espessura de linha basta e você quer ajustá-la à vontade,
+  ou quando vai editar os ícones: linhas são mais fáceis de remodelar do que
+  contornos preenchidos. O Phosphor encaixa melhor quando o design precisa de
+  mais de um peso — um ícone negrito num selo pequeno, um duotone numa lista de
+  recursos —, todos da mesma família.
+</p>
+
+<h2>Erros comuns</h2>
+<ul>
+  <li>
+    <strong>Procurar a espessura do traço.</strong> O Phosphor não tem traço
+    para mudar; escolha um peso mais forte ou mais leve.
+  </li>
+  <li>
+    <strong>Duotone sobre uma cor forte.</strong> A camada de 20% pode sumir ou
+    ficar borrada. Ali, use regular ou preenchido.
+  </li>
+  <li>
+    <strong>Botão só com ícone e sem nome.</strong> Ponha <code>aria-label</code>
+    no botão e <code>aria-hidden="true"</code> no SVG, ou marque
+    <em>Decorativo</em> antes de copiar.
+  </li>
+</ul>
+<p>
+  Para combinar um ícone do Phosphor com outro, ou mudar a forma dele, abra-o
+  com o lápis no <a href="svg-editor.pt-BR.html">editor de SVG online</a>.
+</p>

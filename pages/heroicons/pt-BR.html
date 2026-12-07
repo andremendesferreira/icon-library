@@ -1,0 +1,95 @@
+<!-- {"title":"Heroicons: ícones SVG grátis do Tailwind para copiar ou editar | Icon Library","description":"Um guia prático do Heroicons: contorno, solid, mini e micro, que tamanho usar em cada lugar, licença MIT, React e Tailwind CSS, e comparação com o Lucide."} -->
+<h1 class="page__title">Heroicons</h1>
+<p class="page__lead">
+  O Heroicons é um conjunto de uns 320 ícones da Tailwind Labs, os criadores
+  do Tailwind CSS. Ele é pequeno de propósito: cada ícone é desenhado quatro
+  vezes, para os quatro tamanhos que uma interface de fato usa, então um ícone
+  de 16 pixels numa tabela cheia fica tão nítido quanto um de 24 na navegação.
+</p>
+<!--ferramenta:heroicons-->
+
+<h2>Uma amostra do conjunto</h2>
+<!--grade-->
+
+<h2>Quatro estilos, quatro tamanhos</h2>
+<ul>
+  <li><strong>Contorno</strong> — 24×24, traço de 1,5 com pontas arredondadas. Para a navegação e as ações principais.</li>
+  <li><strong>Solid</strong> — 24×24, preenchido. Para o item ativo ou um destaque mais forte no mesmo tamanho.</li>
+  <li><strong>Mini</strong> — 20×20, preenchido. Feito para botões, campos de formulário e textos menores.</li>
+  <li><strong>Micro</strong> — 16×16, preenchido. Para espaços apertados: selos, etiquetas, tabelas densas.</li>
+</ul>
+<p>
+  As versões menores não são as grandes reduzidas: são redesenhadas na própria
+  grade, com detalhes mais simples, para continuarem nítidas no tamanho delas.
+  Use cada uma onde ela foi pensada — um ícone de contorno de 24 pixels
+  reduzido para 16 fica borrado ao lado de um micro.
+</p>
+<p>
+  No Icon Library as quatro versões ficam lado a lado: <em>home</em> é o
+  contorno, e <em>home solid</em>, <em>home mini</em> e <em>home micro</em>
+  são as outras. Os botões <em>Contorno</em> e <em>Preenchido</em> separam os
+  dois tipos. Só o contorno tem traço, então o controle <em>Traço</em> vale para
+  ele; use 1,5 para ficar igual aos desenhos originais.
+</p>
+
+<h2>Licença</h2>
+<p>
+  O Heroicons usa a licença MIT: você pode usá-lo em projetos pessoais e
+  comerciais e mudar os ícones. Mantenha o aviso de licença ao redistribuir o
+  pacote.
+</p>
+
+<h2>Usando num projeto</h2>
+<p>O SVG copiado funciona em qualquer página; ele usa <code>currentColor</code>, então segue a cor do texto:</p>
+<pre><code>&lt;button aria-label="Fechar"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
+       stroke="currentColor" stroke-width="1.5"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+<p>No React, o caminho da importação escolhe a versão:</p>
+<pre><code>npm install @heroicons/react
+
+import { BellIcon } from "@heroicons/react/24/outline";
+import { BellIcon as BellSolid } from "@heroicons/react/24/solid";
+import { BellIcon as BellMini } from "@heroicons/react/20/solid";
+
+&lt;BellIcon className="size-6 text-gray-500" aria-hidden="true" /&gt;</code></pre>
+<p>
+  Os ícones micro, de 16 pixels, ficam em <code>16/solid</code>, e há um pacote
+  para Vue com os mesmos caminhos (<code>@heroicons/vue</code>). Com o Tailwind
+  CSS, o tamanho e a cor vêm de classes como <code>size-5</code> e
+  <code>text-indigo-600</code>, porque os ícones não têm tamanho nem cor fixos.
+  A lista completa está em <a href="https://heroicons.com" rel="noopener">heroicons.com</a>.
+</p>
+
+<h2>Heroicons ou Lucide?</h2>
+<p>
+  O <a href="lucide-icons.pt-BR.html">Lucide</a> tem umas seis vezes mais
+  ícones, então é mais provável que tenha um objeto específico. O Heroicons
+  ganha no acabamento: as versões mini e micro são desenhadas para tamanhos
+  pequenos, e o conjunto combina com o visual do Tailwind UI. Uma combinação
+  comum é o Heroicons na estrutura da interface — menus, botões, alertas — e o
+  Lucide ou o <a href="tabler-icons.pt-BR.html">Tabler</a> para o ícone raro
+  que o Heroicons não tem. O Lucide desenha com traço 2 e o Heroicons com 1,5,
+  então use o mesmo valor de traço quando misturar os dois.
+</p>
+
+<h2>Erros comuns</h2>
+<ul>
+  <li>
+    <strong>Reduzir o contorno para 16 ou 20 pixels.</strong> Use a versão
+    micro ou mini, desenhada para esse tamanho.
+  </li>
+  <li>
+    <strong>Misturar contorno e solid sem motivo.</strong> Deixe o solid para
+    um estado ativo ou selecionado.
+  </li>
+  <li>
+    <strong>Botão só com ícone e sem nome.</strong> Dê ao botão um
+    <code>aria-label</code> e ponha <code>aria-hidden="true"</code> no ícone, ou
+    marque <em>Decorativo</em> antes de copiar.
+  </li>
+</ul>
+<p>
+  Para mudar um Heroicon, ou pôr outro ícone por cima dele, abra-o com o lápis
+  no <a href="svg-editor.pt-BR.html">editor de SVG online</a>.
+</p>

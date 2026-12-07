@@ -1,0 +1,113 @@
+<!-- {"title":"Remix Icon: ícones SVG grátis de linha e preenchidos | Icon Library","description":"Um guia prático do Remix Icon: mais de 3.000 ícones em pares de linha e preenchido, a licença Apache 2.0, a categoria de logotipos, React e a fonte de ícones, e comparação com o Lucide."} -->
+<h1 class="page__title">Remix Icon</h1>
+<p class="page__lead">
+  O Remix Icon é um conjunto de código aberto da Remix Design com mais de
+  3.000 ícones. Quase todo ícone vem em par: uma versão de <em>linha</em>
+  (line) e uma <em>preenchida</em> (fill), desenhadas na mesma grade de 24
+  pixels, então trocar um ícone entre o estado normal e o ativo nunca mexe em
+  nada na página. Ele combina com painéis, áreas administrativas e
+  aplicativos com muitas telas.
+</p>
+<!--ferramenta:remix-->
+
+<h2>Uma amostra do conjunto</h2>
+<!--grade-->
+<p>
+  Quase toda a amostra é <em>-line</em>; os últimos ícones são as versões
+  <em>-fill</em> de alguns deles. Os nomes seguem o pacote, então
+  <em>home-line</em> e <em>home-fill</em> são as duas metades de um par.
+</p>
+
+<h2>Pares de linha e preenchido</h2>
+<p>
+  Os pares são o motivo para escolher o Remix Icon. Uma barra de abas pode
+  mostrar <em>home-line</em>, <em>search-line</em> e <em>user-line</em>, e
+  trocar só a página atual pela versão <em>-fill</em>: mesmo tamanho, mesmo
+  contorno, só que cheio. Os botões <em>Contorno</em> e <em>Preenchido</em>
+  do Icon Library mostram uma metade ou a outra.
+</p>
+<p>
+  Ao contrário do Lucide ou do Tabler, o Remix desenha até os ícones de linha
+  como formas preenchidas: a "linha" é um contorno fino recortado de uma
+  forma, não um traço. Isso mantém o desenho exato em qualquer tamanho, mas
+  também quer dizer que o controle <em>Traço</em> não tem o que mudar aqui.
+  Tamanho e cor funcionam como sempre. Os ícones são organizados em pastas —
+  Arrows, Buildings, Business, Communication, Design, Development, Device,
+  Document, Editor, Finance, Health, Map, Media, System, Weather e outras — e
+  essas pastas são as categorias no Icon Library.
+</p>
+
+<h2>Licença</h2>
+<p>
+  O Remix Icon usa a Licença Apache 2.0. Você pode usar os ícones em trabalhos
+  pessoais e comerciais, mudá-los e incluí-los no seu produto. Se redistribuir
+  os próprios ícones — num pacote ou num kit de design, por exemplo — inclua
+  uma cópia da licença e diga quais arquivos você mudou.
+</p>
+<p>
+  A pasta <em>Logos</em> tem logotipos de empresas e produtos. A licença
+  Apache vale só para o desenho: cada logotipo continua sendo marca do dono,
+  usada conforme as regras dele, e mostrá-lo nunca indica que o dono apoia
+  você. Antes de pôr um logotipo numa página, leia as diretrizes de marca do
+  dono; a <a href="license.pt-BR.html">página de licenças</a> fala mais disso,
+  e o <a href="simple-icons.pt-BR.html">guia do Simple Icons</a> trata dos
+  logotipos em detalhe.
+</p>
+
+<h2>Usando num projeto</h2>
+<p>O SVG copiado funciona em qualquer página e segue a cor do texto:</p>
+<pre><code>&lt;button aria-label="Notificações"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
+       fill="currentColor"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+<p>No React, o pacote oficial tem um componente por ícone:</p>
+<pre><code>npm install @remixicon/react
+
+import { RiNotificationLine, RiNotificationFill } from "@remixicon/react";
+
+&lt;RiNotificationLine size={24} aria-hidden="true" /&gt;</code></pre>
+<p>
+  Há também uma fonte de ícones: carregue o <code>remixicon.css</code> do
+  pacote <code>remixicon</code> e escreva
+  <code>&lt;i class="ri-home-line"&gt;&lt;/i&gt;</code>. A fonte é prática em
+  protótipos rápidos, mas baixa todos os ícones; copiar só os SVGs que você
+  usa deixa a página leve. A lista completa está em
+  <a href="https://remixicon.com" rel="noopener">remixicon.com</a>.
+</p>
+
+<h2>Remix Icon ou Lucide?</h2>
+<p>
+  O <a href="lucide-icons.pt-BR.html">Lucide</a> é um conjunto de traço: um
+  estilo só, com um traço que você engrossa ou afina. O Remix dá, em vez
+  disso, dois estilos prontos de cada ícone, e mais ícones de negócios,
+  finanças, editores e aparelhos. Se a sua interface marca o item ativo
+  preenchendo o ícone, o Remix evita misturar conjuntos. Se você quer ajustar
+  a espessura da linha, ou prefere um visual mais leve, o Lucide ou o
+  <a href="iconoir.pt-BR.html">Iconoir</a> servem melhor.
+</p>
+
+<h2>Erros comuns</h2>
+<ul>
+  <li>
+    <strong>Linha e preenchido misturados ao acaso.</strong> Escolha um estilo
+    para o estado normal e use o outro só para o ativo.
+  </li>
+  <li>
+    <strong>Carregar a fonte inteira por cinco ícones.</strong> Copie esses
+    SVGs, ou use o pacote do React, que só inclui o que você importa.
+  </li>
+  <li>
+    <strong>Usar um logotipo como se fosse um ícone qualquer.</strong>
+    Logotipos seguem as regras dos donos: não mude a cor nem a forma, a não
+    ser que as diretrizes permitam.
+  </li>
+  <li>
+    <strong>Botão só com ícone e sem nome.</strong> Dê ao botão um
+    <code>aria-label</code> e ponha <code>aria-hidden="true"</code> no ícone,
+    ou marque <em>Decorativo</em> antes de copiar.
+  </li>
+</ul>
+<p>
+  Para mudar um ícone do Remix, ou combiná-lo com outro, abra-o com o lápis no
+  <a href="svg-editor.pt-BR.html">editor de SVG online</a>.
+</p>

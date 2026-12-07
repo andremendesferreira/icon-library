@@ -116,8 +116,8 @@ test("robots.txt e sitemap.xml com o endereço do site", async () => {
     assert.match(sitemap, /<loc>https:\/\/icons\.example\.com\/about\.ja\.html<\/loc>/);
     assert.match(sitemap, /<loc>https:\/\/icons\.example\.com\/license\.de\.html<\/loc>/);
     // Home em 8 idiomas, guia/sobre/privacidade/licenças em 8, guias dos
-    // conjuntos (4) e o artigo em inglês e português
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 1 + 7 + 32 + 10 + 2 + 2 + 2 + 2);
+    // conjuntos (12) e o artigo em inglês e português
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 1 + 7 + 32 + 24 + 2 + 2 + 2 + 2);
   } finally {
     delete process.env.SITE_URL;
   }

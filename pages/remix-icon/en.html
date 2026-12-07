@@ -1,0 +1,110 @@
+<!-- {"title":"Remix Icon: Free SVG Icons, Line and Fill, Copy or Edit | Icon Library","description":"A practical guide to Remix Icon: over 3,000 icons in line and fill pairs, the Apache 2.0 license, the logos category, React and the icon font, and how it compares to Lucide."} -->
+<h1 class="page__title">Remix Icon</h1>
+<p class="page__lead">
+  Remix Icon is an open-source set by Remix Design with more than 3,000
+  icons. Almost every icon comes in a pair: a <em>line</em> version and a
+  <em>fill</em> version, drawn on the same 24-pixel grid, so switching an icon
+  between its normal and its active state never moves anything on the page.
+  It is a good fit for dashboards, admin panels and apps with many screens.
+</p>
+<!--ferramenta:remix-->
+
+<h2>A sample of the set</h2>
+<!--grade-->
+<p>
+  Most of the sample is <em>-line</em>; the last icons are <em>-fill</em>
+  versions of a few of them. The names follow the package, so
+  <em>home-line</em> and <em>home-fill</em> are the two halves of one pair.
+</p>
+
+<h2>Line and fill pairs</h2>
+<p>
+  The pairs are the reason to pick Remix Icon. A tab bar can show
+  <em>home-line</em>, <em>search-line</em> and <em>user-line</em>, and swap
+  only the current page to its <em>-fill</em> version: same size, same
+  outline, just solid. The <em>Outline</em> and <em>Filled</em> buttons in
+  Icon Library show one half or the other.
+</p>
+<p>
+  Unlike Lucide or Tabler, Remix draws even its line icons as filled shapes:
+  the "line" is a thin outline cut out of a shape, not a stroke. That keeps
+  the drawing exact at any size, but it also means the <em>Stroke</em> control
+  has nothing to change here. Size and color work as usual. The icons are
+  organized in folders — Arrows, Buildings, Business, Communication, Design,
+  Development, Device, Document, Editor, Finance, Health, Map, Media, System,
+  Weather and others — and those folders are the categories in Icon Library.
+</p>
+
+<h2>License</h2>
+<p>
+  Remix Icon uses the Apache License 2.0. You can use the icons in personal
+  and commercial work, change them and ship them in your product. If you
+  redistribute the icons themselves — in a package or a design kit, for
+  example — include a copy of the license and say which files you changed.
+</p>
+<p>
+  The <em>Logos</em> folder holds logos of companies and products. The Apache
+  license covers the drawing only: each logo is still its owner's trademark,
+  used under the owner's rules, and showing it never means the owner endorses
+  you. Before putting a logo on a page, read the owner's brand guidelines; the
+  <a href="license.html">licenses page</a> has more on this, and the
+  <a href="simple-icons.html">Simple Icons guide</a> covers brand logos in
+  detail.
+</p>
+
+<h2>Using it in a project</h2>
+<p>The copied SVG works in any page and follows the text color:</p>
+<pre><code>&lt;button aria-label="Notifications"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
+       fill="currentColor"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+<p>In React, the official package has one component per icon:</p>
+<pre><code>npm install @remixicon/react
+
+import { RiNotificationLine, RiNotificationFill } from "@remixicon/react";
+
+&lt;RiNotificationLine size={24} aria-hidden="true" /&gt;</code></pre>
+<p>
+  There is also an icon font: load <code>remixicon.css</code> from the
+  <code>remixicon</code> package and write
+  <code>&lt;i class="ri-home-line"&gt;&lt;/i&gt;</code>. The font is handy for
+  quick prototypes, but it downloads every icon; copying only the SVGs you use
+  keeps the page light. The full list is at
+  <a href="https://remixicon.com" rel="noopener">remixicon.com</a>.
+</p>
+
+<h2>Remix Icon or Lucide?</h2>
+<p>
+  <a href="lucide-icons.html">Lucide</a> is a stroke set: one style, with a
+  stroke you can thicken or thin. Remix gives you two finished styles of every
+  icon instead, and more icons for business, finance, editors and devices. If
+  your interface marks the active item by filling its icon, Remix saves you
+  from mixing sets. If you want to tune the line weight, or prefer a lighter
+  look, Lucide or <a href="iconoir.html">Iconoir</a> fit better.
+</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>
+    <strong>Line and fill mixed at random.</strong> Choose one style for the
+    resting state and use the other only for the active one.
+  </li>
+  <li>
+    <strong>Loading the whole icon font for five icons.</strong> Copy those
+    SVGs instead, or use the React package, which only bundles what you import.
+  </li>
+  <li>
+    <strong>Using a logo as if it were any other icon.</strong> Logos follow
+    their owners' rules: don't recolor or reshape them unless the guidelines
+    allow it.
+  </li>
+  <li>
+    <strong>An icon button with no name.</strong> Give the button an
+    <code>aria-label</code> and put <code>aria-hidden="true"</code> on the
+    icon, or check <em>Decorative</em> before copying.
+  </li>
+</ul>
+<p>
+  To change a Remix icon, or combine it with another one, open it with the
+  pencil in the <a href="svg-editor.html">online SVG editor</a>.
+</p>

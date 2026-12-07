@@ -1,0 +1,126 @@
+<!-- {"title":"Ícones SVG animados grátis: Line MD e SVG Spinners | Icon Library","description":"Um guia dos ícones SVG animados: os ícones do Line MD que se desenham e os indicadores de carregamento do SVG Spinners, como a animação SMIL funciona sem JavaScript, movimento reduzido e carregamento acessível."} -->
+<h1 class="page__title">Ícones animados: Line MD e SVG Spinners</h1>
+<p class="page__lead">
+  Dois conjuntos do Icon Library se mexem sozinhos. O <strong>Line MD</strong>,
+  de Vjacheslav Trushkin, tem uns 1.200 ícones de linha que se desenham quando
+  aparecem, e alguns que continuam em movimento. O <strong>SVG
+  Spinners</strong>, de Utkarsh Verma, tem 46 indicadores de carregamento —
+  anéis, pontos, barras e pulsos. Os dois são arquivos SVG comuns com a
+  animação dentro: sem JavaScript, sem arquivo CSS, sem biblioteca para
+  instalar.
+</p>
+<!--ferramenta:linemd-->
+<p>Os spinners são um conjunto à parte: <a href="./?lang=pt-BR&amp;set=spinners">abrir o SVG Spinners</a>.</p>
+
+<h2>Uma amostra do conjunto</h2>
+<!--grade-->
+<p>
+  A amostra mostra cada ícone parado, no quadro de repouso, para esta página
+  não se mexer enquanto você lê. No Icon Library eles tocam quando você passa
+  o mouse ou chega neles pelo teclado. É assim que eles ficam em movimento:
+</p>
+<figure class="page__figure">
+  <img src="img/guide/animados.webp" width="1000" height="260" alt="Ícones do Line MD se desenhando e indicadores de carregamento do SVG Spinners." loading="lazy" />
+  <figcaption>Ícones do Line MD se desenhando, e indicadores de carregamento do SVG Spinners.</figcaption>
+</figure>
+
+<h2>Como a animação funciona</h2>
+<p>
+  O movimento está escrito no próprio SVG, com as tags de animação do SVG
+  (<code>&lt;animate&gt;</code>, <code>&lt;animateTransform&gt;</code> — o
+  formato se chama SMIL). O navegador toca a animação aonde o arquivo for:
+  colado direto no HTML, como <code>&lt;img&gt;</code> ou como fundo no CSS.
+  Copiar ou baixar o SVG do Icon Library mantém a animação.
+</p>
+<p>Os nomes no Line MD dizem como o ícone se mexe:</p>
+<ul>
+  <li><strong>Sem sufixo</strong> — se desenha uma vez e fica parado. Bom para uma confirmação ou um ícone que entra na página.</li>
+  <li><strong>-loop</strong> — continua se mexendo: <em>loading-loop</em>, <em>cog-loop</em>, <em>bell-alert-loop</em>.</li>
+  <li><strong>-twotone</strong> — o mesmo desenho com um fundo suave.</li>
+  <li><strong>-filled</strong> — uma versão preenchida; o botão <em>Preenchido</em> do Icon Library mostra só essas.</li>
+  <li><strong>-transition</strong> — transforma um ícone em outro, como <em>menu-to-close-transition</em> para um botão de menu.</li>
+</ul>
+<p>
+  O Line MD é desenhado com traço 2 numa grade de 24 pixels, como o Lucide,
+  então o controle <em>Traço</em> funciona nele e os ícones combinam com os do
+  Lucide. Os spinners são formas preenchidas: cor e tamanho valem, traço não.
+</p>
+<p>
+  Uma animação que roda uma vez toca quando o SVG carrega. Para tocar de novo
+  — depois de salvar um formulário, por exemplo — ponha o elemento de volta na
+  página (ou defina de novo o <code>src</code> da imagem).
+</p>
+
+<h2>Movimento reduzido</h2>
+<p>
+  Algumas pessoas configuram o sistema para reduzir o movimento, porque coisas
+  se mexendo na tela dão tontura ou tiram a concentração. O CSS respeita essa
+  configuração com <code>prefers-reduced-motion</code>, mas a animação SMIL
+  dentro de um SVG não obedece ao CSS. Para um ícone que só enfeita, dê a
+  essas pessoas uma versão parada:
+</p>
+<pre><code>&lt;picture&gt;
+  &lt;source srcset="sino-parado.svg" media="(prefers-reduced-motion: reduce)"&gt;
+  &lt;img src="bell-alert-loop.svg" alt="" width="24" height="24"&gt;
+&lt;/picture&gt;</code></pre>
+<p>
+  Para ter a versão parada, abra o ícone com o lápis no
+  <a href="svg-editor.pt-BR.html">editor de SVG</a> e copie de lá: o editor
+  guarda só formas simples, então o ícone chega no último quadro. O PNG
+  exportado também é um quadro parado. Para SVG colado no HTML, umas poucas
+  linhas de script podem chamar <code>svg.pauseAnimations()</code> quando
+  <code>matchMedia("(prefers-reduced-motion: reduce)")</code> for verdadeiro.
+</p>
+<p>
+  Se você só quer um pouco de movimento num ícone de outro conjunto, use o
+  controle <em>Animação</em> (girar, pulsar, balançar, quicar ou desenhar; veja
+  o <a href="guide.pt-BR.html#animated">Guia</a>). Ele é escrito como CSS
+  dentro do SVG, então fica parado sozinho para quem pede movimento reduzido.
+</p>
+
+<h2>Spinners e acessibilidade</h2>
+<p>
+  Um spinner diz "espere" só para quem consegue vê-lo. Ponha-o num elemento
+  com <code>role="status"</code> e um texto que o leitor de tela anuncie, e
+  esconda o desenho em si:
+</p>
+<pre><code>&lt;div role="status"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
+       fill="currentColor"&gt;…&lt;/svg&gt;
+  &lt;span class="visually-hidden"&gt;Carregando…&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<p>
+  Mostre um spinner só quando a espera é longa o bastante para ser notada —
+  por volta de meio segundo ou mais. Um spinner que pisca por um instante
+  parece mais lento do que nenhum.
+</p>
+
+<h2>Licença</h2>
+<p>
+  O Line MD e o SVG Spinners usam a licença MIT: livres para projetos pessoais
+  e comerciais, com ou sem mudanças. Mantenha o aviso de licença ao
+  redistribuir os arquivos.
+</p>
+
+<h2>Erros comuns</h2>
+<ul>
+  <li>
+    <strong>Coisas demais se mexendo ao mesmo tempo.</strong> Um ícone animado
+    chama o olhar; dez numa tela disputam entre si e com o conteúdo.
+  </li>
+  <li>
+    <strong>O mesmo spinner colado duas vezes no HTML.</strong> Alguns
+    spinners encadeiam os passos pelos <code>id</code>s dos elementos, e duas
+    cópias na mesma página os compartilham. Use <code>&lt;img&gt;</code> para
+    spinners repetidos, ou renomeie os ids da segunda cópia.
+  </li>
+  <li>
+    <strong>Um loop que nunca acaba.</strong> Um ícone <em>-loop</em> é para
+    algo que ainda está acontecendo de verdade; quando o trabalho termina,
+    troque pelo ícone parado.
+  </li>
+  <li>
+    <strong>Esquecer o movimento reduzido.</strong> Veja acima: o SMIL não para
+    sozinho.
+  </li>
+</ul>

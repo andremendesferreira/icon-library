@@ -1,0 +1,145 @@
+<!-- {"title":"Simple Icons: Brand Logos as SVG, and How to Use Them | Icon Library","description":"A guide to Simple Icons: about 3,400 brand logos as SVG, each with its official color, source and guidelines; the CC0 license, trademark rules and how to use a logo correctly."} -->
+<h1 class="page__title">Simple Icons: brand logos</h1>
+<p class="page__lead">
+  Simple Icons is a community collection of about 3,400 logos of companies,
+  products and open-source projects, each drawn as a single-color SVG on the
+  same 24-pixel grid. It is the set you reach for when a page needs to say
+  "GitHub", "Python" or "Mastodon": a footer with your profiles, a list of
+  tools you work with, a "works with" section. Because these are other
+  people's brands, this guide is as much about how to use a logo as where to
+  find one.
+</p>
+<!--ferramenta:simpleicons-->
+
+<h2>A sample of the set</h2>
+<!--grade-->
+<p>
+  These logos are trademarks of their owners. Showing them here, or in Icon
+  Library, does not mean that any of these owners endorses Icon Library or
+  you.
+</p>
+
+<h2>What comes with each logo</h2>
+<p>
+  Every logo in Simple Icons carries more than the drawing. In Icon Library,
+  the ⋯ menu on the card has <em>Origin and license</em>, which shows:
+</p>
+<ul>
+  <li><strong>The brand color</strong> — the main color the brand uses, as a hex code you can type in the color control.</li>
+  <li><strong>The logo source</strong> — where the drawing came from, usually the owner's own site or press kit.</li>
+  <li><strong>The brand guidelines</strong> — a link to the owner's rules, when they publish them (several hundred do).</li>
+  <li><strong>The owner's own terms</strong> — a few logos come with a license of their own, which then applies on top of everything else.</li>
+</ul>
+<p>
+  The logos are one color only, on purpose. Many brands have a full-color
+  version too; if your design needs it, take it from the owner's press or
+  brand page, not from a redrawing.
+</p>
+
+<h2>License, and why the license is not the whole story</h2>
+<p>
+  The Simple Icons drawings are released under CC0 1.0, a dedication to the
+  public domain: the collection asks for nothing in return. But a logo is not
+  only a drawing. It is a <strong>trademark</strong>, and trademark law is
+  separate from copyright: CC0 cannot give you any right to a brand, because
+  the people who drew the SVG never owned the brand in the first place.
+</p>
+<p>
+  In practice, that means a logo may be used to <em>refer</em> to the brand —
+  to say that your project runs on Linux, that you are on Mastodon, or that a
+  button signs in with GitHub — but not in a way that suggests the owner made,
+  sponsored or approves what you do. This is general information, not legal
+  advice; when a use matters to your business, read the owner's guidelines,
+  and ask a lawyer if you are unsure.
+</p>
+
+<h2>Using a logo correctly</h2>
+<ul>
+  <li>
+    <strong>Use it to point at the brand.</strong> A link to your profile, a
+    list of integrations, a "made with" note. Not as your own logo, not in
+    your product name, not on merchandise.
+  </li>
+  <li>
+    <strong>Don't change the drawing.</strong> Most guidelines forbid
+    stretching, rotating, cropping, adding effects or combining the logo with
+    other shapes. The Icon Library editor can open a logo, but reshaping one
+    you are going to publish usually breaks the owner's rules.
+  </li>
+  <li>
+    <strong>Mind the color.</strong> Many brands accept their brand color,
+    black or white, and nothing else. The brand color is in <em>Origin and
+    license</em>; if you need the logo to follow your text color, check that
+    the guidelines allow a single neutral color.
+  </li>
+  <li>
+    <strong>Give it room and a minimum size.</strong> Guidelines often ask for
+    clear space around the logo and set a smallest size.
+  </li>
+  <li>
+    <strong>Put the logos of several brands on equal terms.</strong> In a row
+    of logos, use the same size and color for all, so none looks like your
+    partner more than the others.
+  </li>
+</ul>
+
+<h2>Logos that disappear</h2>
+<p>
+  Simple Icons removes a logo when its owner asks, and some brands are not in
+  the collection at all for the same reason. Icon Library only shows logos
+  that are still in the current Simple Icons data, even though older copies
+  of removed logos still circulate in other packages. If a logo you used is no
+  longer here, take that as a sign to check the owner's current brand page
+  before you keep using it.
+</p>
+<p>
+  The same care applies to the logos in other sets — Bootstrap Icons, Tabler
+  Icons and the Logos folder of <a href="remix-icon.html">Remix Icon</a> — and
+  it is why Iconlibrary, the community set, does not accept logos. The
+  <a href="license.html">licenses page</a> has the full note.
+</p>
+
+<h2>Using it in a project</h2>
+<p>A logo link with an accessible name, following the text color:</p>
+<pre><code>&lt;a href="https://github.com/your-name" aria-label="GitHub"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
+       fill="currentColor"&gt;…&lt;/svg&gt;
+&lt;/a&gt;</code></pre>
+<p>
+  In JavaScript, the <code>simple-icons</code> package has every logo with its
+  data, and Simple Icons also serves logos by name from its own CDN:
+</p>
+<pre><code>npm install simple-icons
+
+import { siGithub } from "simple-icons";
+
+siGithub.title; // "GitHub"
+siGithub.hex;   // brand color, without the #
+siGithub.svg;   // the SVG markup</code></pre>
+<p>
+  Icon Library's public API serves the same logos by name too, as
+  <code>/icon/simpleicons/github.svg</code>; see
+  <a href="llms.txt">llms.txt</a> for the details. The full collection, with
+  search, is at <a href="https://simpleicons.org" rel="noopener">simpleicons.org</a>.
+</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>
+    <strong>Assuming CC0 covers the brand.</strong> It covers the drawing; the
+    brand stays with its owner.
+  </li>
+  <li>
+    <strong>Recoloring a logo to match your theme.</strong> Check the
+    guidelines first: many allow only their own colors, black and white.
+  </li>
+  <li>
+    <strong>A row of logo links with no names.</strong> Give each link an
+    <code>aria-label</code> with the brand name, so a screen reader does not
+    announce a list of empty links.
+  </li>
+  <li>
+    <strong>Using a logo to hint at a partnership.</strong> "Trusted by" or
+    "official partner" next to a logo needs the owner's permission.
+  </li>
+</ul>

@@ -1,0 +1,149 @@
+<!-- {"title":"Simple Icons: logotipos de marcas em SVG e como usá-los | Icon Library","description":"Um guia do Simple Icons: uns 3.400 logotipos de marcas em SVG, cada um com a cor oficial, a fonte e as diretrizes; a licença CC0, as regras de marca registrada e como usar um logotipo do jeito certo."} -->
+<h1 class="page__title">Simple Icons: logotipos de marcas</h1>
+<p class="page__lead">
+  O Simple Icons é uma coleção comunitária com uns 3.400 logotipos de
+  empresas, produtos e projetos de código aberto, cada um desenhado como um
+  SVG de uma cor só, na mesma grade de 24 pixels. É o conjunto que você busca
+  quando a página precisa dizer "GitHub", "Python" ou "Mastodon": um rodapé
+  com os seus perfis, uma lista das ferramentas com que você trabalha, uma
+  seção "funciona com". Como são marcas de outras pessoas, este guia fala
+  tanto de como usar um logotipo quanto de onde achar um.
+</p>
+<!--ferramenta:simpleicons-->
+
+<h2>Uma amostra do conjunto</h2>
+<!--grade-->
+<p>
+  Estes logotipos são marcas registradas dos donos. Mostrá-los aqui, ou no
+  Icon Library, não quer dizer que algum desses donos apoie o Icon Library ou
+  você.
+</p>
+
+<h2>O que vem com cada logotipo</h2>
+<p>
+  Cada logotipo do Simple Icons traz mais do que o desenho. No Icon Library, o
+  menu ⋯ do card tem <em>Origem e licença</em>, que mostra:
+</p>
+<ul>
+  <li><strong>A cor da marca</strong> — a cor principal que a marca usa, em código hexadecimal, para digitar no controle de cor.</li>
+  <li><strong>A fonte do logotipo</strong> — de onde veio o desenho, em geral o site ou o kit de imprensa do próprio dono.</li>
+  <li><strong>As diretrizes da marca</strong> — um link para as regras do dono, quando ele as publica (centenas publicam).</li>
+  <li><strong>Os termos do próprio dono</strong> — alguns logotipos vêm com uma licença própria, que vale por cima de todo o resto.</li>
+</ul>
+<p>
+  Os logotipos têm uma cor só, de propósito. Muitas marcas têm também uma
+  versão colorida; se o seu design precisa dela, pegue-a na página de
+  imprensa ou de marca do dono, não de um redesenho.
+</p>
+
+<h2>A licença, e por que ela não é tudo</h2>
+<p>
+  Os desenhos do Simple Icons são liberados sob CC0 1.0, uma dedicação ao
+  domínio público: a coleção não pede nada em troca. Mas um logotipo não é só
+  um desenho. Ele é uma <strong>marca registrada</strong>, e o direito de
+  marcas é separado do direito autoral: a CC0 não pode dar a você direito
+  nenhum sobre uma marca, porque quem desenhou o SVG nunca foi dono da marca.
+</p>
+<p>
+  Na prática, isso quer dizer que um logotipo pode ser usado para se
+  <em>referir</em> à marca — dizer que o seu projeto roda em Linux, que você
+  está no Mastodon ou que um botão entra com a conta do GitHub —, mas não de um
+  jeito que sugira que o dono fez, patrocina ou aprova o que você faz. Isto é
+  informação geral, não orientação jurídica; quando um uso importa para o seu
+  negócio, leia as diretrizes do dono e, se tiver dúvida, consulte um
+  advogado.
+</p>
+
+<h2>Usando um logotipo do jeito certo</h2>
+<ul>
+  <li>
+    <strong>Use-o para apontar para a marca.</strong> Um link para o seu
+    perfil, uma lista de integrações, um "feito com". Não como o seu próprio
+    logotipo, não no nome do seu produto, não em produtos para vender.
+  </li>
+  <li>
+    <strong>Não mude o desenho.</strong> A maioria das diretrizes proíbe
+    esticar, girar, cortar, pôr efeitos ou juntar o logotipo com outras
+    formas. O editor do Icon Library abre um logotipo, mas mexer na forma de um
+    que você vai publicar costuma quebrar as regras do dono.
+  </li>
+  <li>
+    <strong>Cuidado com a cor.</strong> Muitas marcas aceitam a cor da marca,
+    preto ou branco, e nada mais. A cor da marca está em <em>Origem e
+    licença</em>; se você precisa que o logotipo siga a cor do texto, confira
+    se as diretrizes permitem uma cor neutra única.
+  </li>
+  <li>
+    <strong>Dê espaço e respeite o tamanho mínimo.</strong> As diretrizes
+    costumam pedir uma área livre em volta do logotipo e definem um tamanho
+    mínimo.
+  </li>
+  <li>
+    <strong>Trate as marcas de forma igual.</strong> Numa fileira de
+    logotipos, use o mesmo tamanho e a mesma cor para todos, para nenhum
+    parecer mais seu parceiro do que os outros.
+  </li>
+</ul>
+
+<h2>Logotipos que somem</h2>
+<p>
+  O Simple Icons retira um logotipo quando o dono pede, e algumas marcas nem
+  estão na coleção pelo mesmo motivo. O Icon Library só mostra os logotipos
+  que ainda estão nos dados atuais do Simple Icons, mesmo que cópias antigas
+  dos retirados ainda circulem em outros pacotes. Se um logotipo que você usou
+  não está mais aqui, tome isso como sinal para conferir a página de marca
+  atual do dono antes de continuar usando.
+</p>
+<p>
+  O mesmo cuidado vale para os logotipos de outros conjuntos — o Bootstrap
+  Icons, o Tabler Icons e a pasta Logos do
+  <a href="remix-icon.pt-BR.html">Remix Icon</a> — e é por isso que a
+  Iconlibrary, o conjunto da comunidade, não aceita logotipos. A
+  <a href="license.pt-BR.html">página de licenças</a> tem o aviso completo.
+</p>
+
+<h2>Usando num projeto</h2>
+<p>Um link com logotipo e nome acessível, seguindo a cor do texto:</p>
+<pre><code>&lt;a href="https://github.com/seu-nome" aria-label="GitHub"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
+       fill="currentColor"&gt;…&lt;/svg&gt;
+&lt;/a&gt;</code></pre>
+<p>
+  Em JavaScript, o pacote <code>simple-icons</code> tem todos os logotipos com
+  os dados, e o Simple Icons também serve logotipos pelo nome no próprio CDN:
+</p>
+<pre><code>npm install simple-icons
+
+import { siGithub } from "simple-icons";
+
+siGithub.title; // "GitHub"
+siGithub.hex;   // cor da marca, sem o #
+siGithub.svg;   // o código SVG</code></pre>
+<p>
+  A API pública do Icon Library também serve os mesmos logotipos pelo nome,
+  como <code>/icon/simpleicons/github.svg</code>; veja os detalhes no
+  <a href="llms.txt">llms.txt</a> (em inglês). A coleção completa, com busca,
+  está em <a href="https://simpleicons.org" rel="noopener">simpleicons.org</a>.
+</p>
+
+<h2>Erros comuns</h2>
+<ul>
+  <li>
+    <strong>Achar que a CC0 cobre a marca.</strong> Ela cobre o desenho; a
+    marca continua com o dono.
+  </li>
+  <li>
+    <strong>Mudar a cor de um logotipo para combinar com o tema.</strong>
+    Confira antes as diretrizes: muitas só permitem as cores da marca, preto e
+    branco.
+  </li>
+  <li>
+    <strong>Uma fileira de links com logotipo e sem nome.</strong> Dê a cada
+    link um <code>aria-label</code> com o nome da marca, para o leitor de tela
+    não anunciar uma lista de links vazios.
+  </li>
+  <li>
+    <strong>Usar um logotipo para sugerir parceria.</strong> "Confiam em nós"
+    ou "parceiro oficial" ao lado de um logotipo exige a permissão do dono.
+  </li>
+</ul>

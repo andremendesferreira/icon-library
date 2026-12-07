@@ -1,0 +1,104 @@
+<!-- {"title":"Phosphor Icons: 1,500 Free SVG Icons in 6 Weights | Icon Library","description":"A practical guide to Phosphor Icons: the six weights, when to use duotone, MIT license, using them in React, and how they compare to Lucide. Browse and copy the SVG."} -->
+<h1 class="page__title">Phosphor Icons</h1>
+<p class="page__lead">
+  Phosphor is an open-source family of about 1,500 icons by Helena Zhang and
+  Tobias Fried. Its signature is that every icon comes in six weights — thin,
+  light, regular, bold, fill and duotone — drawn by hand, so one set can serve
+  a delicate landing page and a dense dashboard without looking like two
+  different styles.
+</p>
+<!--ferramenta:phosphor-->
+
+<h2>A sample of the set</h2>
+<!--grade-->
+
+<h2>Six weights, not one stroke</h2>
+<p>
+  In Lucide, Tabler or Feather an icon is a line, and you change how heavy it
+  looks with <code>stroke-width</code>. Phosphor works the other way: each
+  weight is its own drawing, shipped as filled shapes on a 256×256 grid. That
+  is why the <em>Stroke</em> control in Icon Library is off for Phosphor and
+  the weights appear instead as buttons above the grid — the set opens on
+  <em>Regular</em>, and the address keeps your choice (<code>?style=bold</code>).
+</p>
+<p>
+  Drawing each weight by hand has a benefit a stroke slider cannot give: small
+  details stay legible in <em>thin</em>, and <em>bold</em> does not close up
+  the inside of the shapes. The cost is that you pick from six fixed steps
+  instead of any value in between.
+</p>
+
+<h2>Choosing a weight</h2>
+<ul>
+  <li><strong>Regular</strong> is the default for interfaces: navigation, buttons and lists.</li>
+  <li><strong>Thin and light</strong> suit large sizes and airy layouts — a hero section, an empty state, an illustration-like icon at 64 px.</li>
+  <li><strong>Bold</strong> holds up at 16 px and on busy backgrounds, where a thin line disappears.</li>
+  <li><strong>Fill</strong> marks a state that is on: the selected tab, a liked item, the current page.</li>
+  <li>
+    <strong>Duotone</strong> adds a soft background shape at 20% opacity in the
+    same color. It gives icons a little depth in feature lists and cards; on a
+    colored background, check that the faint layer still reads.
+  </li>
+</ul>
+<p>
+  Keep one weight per context. A toolbar that mixes regular and bold icons
+  looks uneven, even when every icon on its own is fine.
+</p>
+
+<h2>License</h2>
+<p>
+  Phosphor uses the MIT license: free for personal and commercial projects,
+  and you may modify the icons. Keep the license notice when you redistribute
+  the package. A few icons depict company logos; the license covers the
+  drawing, not the brand.
+</p>
+
+<h2>Using it in a project</h2>
+<p>For a handful of icons, the copied SVG is enough. Every weight uses <code>currentColor</code>, so it follows the text color:</p>
+<pre><code>&lt;a href="/" aria-label="Home"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 256 256" width="24" height="24" fill="currentColor"&gt;…&lt;/svg&gt;
+&lt;/a&gt;</code></pre>
+<p>In React, one component per icon, with the weight as a property:</p>
+<pre><code>npm install @phosphor-icons/react
+
+import { House } from "@phosphor-icons/react";
+
+&lt;House size={24} weight="duotone" /&gt;</code></pre>
+<p>
+  There are also packages for Vue, Svelte and Flutter, and a web package with
+  icon fonts; the current list is at
+  <a href="https://phosphoricons.com" rel="noopener">phosphoricons.com</a>.
+  In frameworks that render on the server, check the package’s README for the
+  import path meant for server components.
+</p>
+
+<h2>Phosphor or Lucide?</h2>
+<p>
+  Both have about the same number of icons and a similar friendly look.
+  <a href="lucide-icons.html">Lucide</a> is the simpler choice when one line
+  weight is enough and you want to tune it freely, or when you edit icons:
+  lines are easier to reshape than filled outlines. Phosphor is the better
+  fit when the design needs more than one weight — a bold icon for a small
+  badge, a duotone one for a feature list — all from the same family.
+</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>
+    <strong>Looking for a stroke width.</strong> Phosphor has none to change;
+    pick a heavier or lighter weight instead.
+  </li>
+  <li>
+    <strong>A duotone icon on a strong color.</strong> The 20% layer can vanish
+    or turn muddy. Use regular or fill there.
+  </li>
+  <li>
+    <strong>An icon button with no name.</strong> Put <code>aria-label</code> on
+    the button and <code>aria-hidden="true"</code> on the SVG, or check
+    <em>Decorative</em> before copying.
+  </li>
+</ul>
+<p>
+  To combine a Phosphor icon with another one, or change its shape, open it
+  with the pencil in the <a href="svg-editor.html">online SVG editor</a>.
+</p>

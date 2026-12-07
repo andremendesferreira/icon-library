@@ -1,0 +1,95 @@
+<!-- {"title":"Heroicons: Free SVG Icons from Tailwind, Copy or Edit | Icon Library","description":"A practical guide to Heroicons: outline, solid, mini and micro, which size to use where, MIT license, React and Tailwind CSS, and how they compare to Lucide."} -->
+<h1 class="page__title">Heroicons</h1>
+<p class="page__lead">
+  Heroicons is a set of about 320 icons by Tailwind Labs, the makers of
+  Tailwind CSS. It is small on purpose: each icon is drawn four times, for the
+  four sizes an interface actually uses, so a 16-pixel icon in a dense table
+  is as sharp as a 24-pixel one in the navigation.
+</p>
+<!--ferramenta:heroicons-->
+
+<h2>A sample of the set</h2>
+<!--grade-->
+
+<h2>Four styles, four sizes</h2>
+<ul>
+  <li><strong>Outline</strong> — 24×24, a 1.5 stroke with rounded ends. For navigation and primary actions.</li>
+  <li><strong>Solid</strong> — 24×24, filled. For the active item or a stronger accent at the same size.</li>
+  <li><strong>Mini</strong> — 20×20, filled. Made for buttons, form fields and smaller text.</li>
+  <li><strong>Micro</strong> — 16×16, filled. For tight spots: badges, tags, dense tables.</li>
+</ul>
+<p>
+  The smaller versions are not the big ones scaled down: they are redrawn on
+  their own grid, with simpler details, so they stay crisp at their size. Use
+  each where it was meant to be used — a 24-pixel outline icon shrunk to 16
+  pixels looks blurry next to a micro one.
+</p>
+<p>
+  In Icon Library the four versions sit side by side: <em>home</em> is the
+  outline, and <em>home solid</em>, <em>home mini</em> and <em>home micro</em>
+  are the others. The <em>Outline</em> and <em>Filled</em> buttons separate
+  the two kinds. Only the outline has a stroke, so the <em>Stroke</em> control
+  works on it; set it to 1.5 to match the original drawings.
+</p>
+
+<h2>License</h2>
+<p>
+  Heroicons uses the MIT license: you can use it in personal and commercial
+  projects and change the icons. Keep the license notice when you redistribute
+  the package.
+</p>
+
+<h2>Using it in a project</h2>
+<p>The copied SVG works in any page; it uses <code>currentColor</code>, so it follows the text color:</p>
+<pre><code>&lt;button aria-label="Close"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
+       stroke="currentColor" stroke-width="1.5"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+<p>In React, the path of the import picks the version:</p>
+<pre><code>npm install @heroicons/react
+
+import { BellIcon } from "@heroicons/react/24/outline";
+import { BellIcon as BellSolid } from "@heroicons/react/24/solid";
+import { BellIcon as BellMini } from "@heroicons/react/20/solid";
+
+&lt;BellIcon className="size-6 text-gray-500" aria-hidden="true" /&gt;</code></pre>
+<p>
+  The 16-pixel micro icons are under <code>16/solid</code>, and there is a Vue
+  package with the same paths (<code>@heroicons/vue</code>). With Tailwind CSS
+  the size and color come from classes such as <code>size-5</code> and
+  <code>text-indigo-600</code>, because the icons have no fixed size or color
+  of their own. See <a href="https://heroicons.com" rel="noopener">heroicons.com</a>
+  for the full list.
+</p>
+
+<h2>Heroicons or Lucide?</h2>
+<p>
+  <a href="lucide-icons.html">Lucide</a> has about six times as many icons, so
+  it is more likely to have a specific object. Heroicons wins on finish: the
+  mini and micro versions are drawn for small sizes, and the set matches the
+  look of Tailwind UI. A common setup is Heroicons for the interface chrome —
+  menus, buttons, alerts — and Lucide or <a href="tabler-icons.html">Tabler</a>
+  for the rare icon Heroicons does not have. Lucide draws with a 2 stroke and
+  Heroicons with 1.5, so set the stroke to the same value when you mix them.
+</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>
+    <strong>Scaling the outline down to 16 or 20 pixels.</strong> Use the micro
+    or mini version, which is drawn for that size.
+  </li>
+  <li>
+    <strong>Mixing outline and solid without a reason.</strong> Keep solid for
+    an active or selected state.
+  </li>
+  <li>
+    <strong>An icon button with no name.</strong> Give the button an
+    <code>aria-label</code> and put <code>aria-hidden="true"</code> on the
+    icon, or check <em>Decorative</em> before copying.
+  </li>
+</ul>
+<p>
+  To change a Heroicon, or put another icon on top of it, open it with the
+  pencil in the <a href="svg-editor.html">online SVG editor</a>.
+</p>

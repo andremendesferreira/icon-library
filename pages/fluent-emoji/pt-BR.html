@@ -1,0 +1,111 @@
+<!-- {"title":"Fluent Emoji: os emojis coloridos da Microsoft em SVG grátis | Icon Library","description":"Um guia do Fluent Emoji: uns 1.600 emojis coloridos da Microsoft em SVG, o mesmo desenho em qualquer sistema, tons de pele, a licença MIT e quando usá-los no lugar dos caracteres de emoji."} -->
+<h1 class="page__title">Fluent Emoji</h1>
+<p class="page__lead">
+  O Fluent Emoji é o desenho de emojis da Microsoft, liberado como código
+  aberto: uns 1.600 emojis coloridos, com tons de pele para pessoas e mãos. O
+  Icon Library tem o estilo <em>Flat</em> (plano), em SVG. A vantagem de
+  usá-los como imagem é que eles ficam iguais em todo lugar — um caractere de
+  emoji é desenhado por cada sistema do seu jeito, enquanto um SVG do Fluent
+  Emoji é o mesmo desenho no Windows, no macOS, no Android, no iPhone e no
+  Linux.
+</p>
+<!--ferramenta:fluentemoji-->
+
+<h2>Uma amostra do conjunto</h2>
+<!--grade-->
+<p>
+  Os seis últimos são o mesmo emoji em cada tom de pele: o amarelo padrão,
+  depois clara, média-clara, média, média-escura e escura.
+</p>
+
+<h2>Cor, e os controles que não valem</h2>
+<p>
+  Estes emojis têm as próprias cores, então o controle de <em>Cor</em> fica
+  desligado neste conjunto, e o de <em>Traço</em> também: não há linhas para
+  engrossar. O tamanho funciona como sempre, e como são vetores eles ficam
+  nítidos em qualquer tamanho — um selo de status de 16 pixels ou uma
+  ilustração de 256 pixels numa página vazia.
+</p>
+<p>
+  Os tons de pele ficam no filtro de estilo. O conjunto abre em
+  <em>Padrão</em>, que tem todos os emojis; escolha outro tom e a grade mostra
+  os emojis que existem nele — pessoas, mãos e gestos. Para achar um emoji
+  rápido, você pode colar o próprio caractere na busca: 👍 acha
+  <em>thumbs up</em>.
+</p>
+
+<h2>Fluent Emoji ou caracteres de emoji?</h2>
+<p>
+  O <a href="emoji-icons.pt-BR.html">guia de emojis</a> trata dos emojis como
+  caracteres: texto que você cola numa conversa, numa mensagem de commit ou
+  num documento. Eles não pesam quase nada e o sistema de quem lê os desenha,
+  o que também é o ponto fraco deles no design — o mesmo 🚀 é uma figura
+  diferente em cada celular, e um sistema antigo pode mostrar um quadrado
+  vazio.
+</p>
+<p>
+  Os Fluent Emoji, em vez disso, são imagens. Use-os quando o visual precisa
+  ser fixo: a ilustração de um estado vazio, uma landing page, uma tela de
+  boas-vindas, slides, ou um aplicativo cujo estilo não deve mudar com o
+  celular de quem usa. Use caracteres quando o emoji faz parte de um texto que
+  as pessoas digitam e copiam.
+</p>
+
+<h2>Licença</h2>
+<p>
+  A Microsoft liberou o Fluent Emoji sob a licença MIT: você pode usá-los em
+  projetos pessoais e comerciais e mudá-los; mantenha o aviso de licença ao
+  redistribuir os arquivos. A licença vale para os desenhos. O nome Fluent e a
+  marca Microsoft continuam sendo da Microsoft, então use os emojis no seu
+  trabalho sem apresentar o seu produto como sendo da Microsoft.
+</p>
+
+<h2>Usando num projeto</h2>
+<p>
+  Como imagem, com o nome do emoji como texto alternativo, ou como SVG no
+  código, com um papel e um rótulo:
+</p>
+<pre><code>&lt;img src="rocket.svg" width="32" height="32" alt="Foguete"&gt;
+
+&lt;svg role="img" aria-label="Foguete" viewBox="0 0 32 32" width="32" height="32"&gt;…&lt;/svg&gt;</code></pre>
+<p>
+  Se o emoji só enfeita um texto que já diz a mesma coisa, use
+  <code>alt=""</code> (ou marque <em>Decorativo</em> antes de copiar) para ele
+  não ser lido duas vezes. No meio de uma frase, ajuste o tamanho ao texto com
+  <code>height: 1.2em</code> e <code>vertical-align: -0.2em</code>, para ele
+  ficar na linha como um caractere ficaria.
+</p>
+<p>
+  A Microsoft também publica os outros estilos do Fluent — 3D, Color e High
+  Contrast — no
+  <a href="https://github.com/microsoft/fluentui-emoji" rel="noopener">repositório fluentui-emoji</a>,
+  sob a mesma licença.
+</p>
+
+<h2>Erros comuns</h2>
+<ul>
+  <li>
+    <strong>Usar a imagem de um emoji como texto.</strong> Uma figura não pode
+    ser buscada, copiada nem lida como caractere; mantenha caracteres no
+    conteúdo que as pessoas digitam.
+  </li>
+  <li>
+    <strong>Sem texto alternativo.</strong> Dê a cada emoji com significado um
+    <code>alt</code> ou <code>aria-label</code> com o nome dele, e marque os
+    decorativos como tal.
+  </li>
+  <li>
+    <strong>Misturar estilos de emoji.</strong> Fluent Emoji ao lado de
+    caracteres de emoji da Apple ou do Google parece dois desenhos; numa mesma
+    tela, fique com um.
+  </li>
+  <li>
+    <strong>Escolher um tom de pele para todo mundo.</strong> Num aplicativo em
+    que as pessoas representam a si mesmas, deixe-as escolher o tom, como os
+    celulares fazem.
+  </li>
+</ul>
+<p>
+  Para mudar um detalhe de um emoji, ou combiná-lo com um ícone, abra-o com o
+  lápis no <a href="svg-editor.pt-BR.html">editor de SVG online</a>.
+</p>

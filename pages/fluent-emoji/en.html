@@ -1,0 +1,104 @@
+<!-- {"title":"Fluent Emoji: Microsoft's Color Emoji as Free SVG | Icon Library","description":"A guide to Fluent Emoji: about 1,600 color emoji by Microsoft as SVG, the same drawing on every system, skin tones, the MIT license, and when to use them instead of emoji characters."} -->
+<h1 class="page__title">Fluent Emoji</h1>
+<p class="page__lead">
+  Fluent Emoji is Microsoft's emoji design, released as open source: about
+  1,600 color emoji, with skin tones for people and hands. Icon Library has
+  the <em>Flat</em> style, as SVG. The point of using them as pictures is
+  that they look the same everywhere — an emoji character is drawn by each
+  system in its own way, while a Fluent Emoji SVG is the same drawing on
+  Windows, macOS, Android, iPhone and Linux.
+</p>
+<!--ferramenta:fluentemoji-->
+
+<h2>A sample of the set</h2>
+<!--grade-->
+<p>
+  The last six are the same emoji in each skin tone: the default yellow, then
+  light, medium-light, medium, medium-dark and dark.
+</p>
+
+<h2>Color, and the controls that don't apply</h2>
+<p>
+  These emoji have their own colors, so the <em>Color</em> control is off for
+  this set, and so is <em>Stroke</em>: there are no lines to thicken. Size
+  works as usual, and because they are vectors they stay sharp at any size —
+  a 16-pixel status badge or a 256-pixel illustration on an empty page.
+</p>
+<p>
+  The skin tones are in the style filter. The set opens on <em>Default</em>,
+  which has every emoji; pick another tone and the grid shows the emoji that
+  come in it — people, hands and gestures. To find an emoji fast, you can
+  paste the character itself into the search: 👍 finds <em>thumbs up</em>.
+</p>
+
+<h2>Fluent Emoji or emoji characters?</h2>
+<p>
+  The <a href="emoji-icons.html">emoji guide</a> covers emoji as characters:
+  text you can paste into a chat, a commit message or a document. They weigh
+  almost nothing and the reader's system draws them, which is also their
+  weakness for design work — the same 🚀 is a different picture on each
+  phone, and an old system may show an empty box instead.
+</p>
+<p>
+  Fluent Emoji are images instead. Use them when the look must be fixed: an
+  illustration for an empty state, a landing page, an onboarding screen,
+  slides, or an app whose own style should not change with the user's
+  phone. Use characters when the emoji is part of text people type and copy.
+</p>
+
+<h2>License</h2>
+<p>
+  Microsoft released Fluent Emoji under the MIT license: you can use them in
+  personal and commercial projects and change them; keep the license notice
+  when you redistribute the files. The license covers the drawings. The name
+  Fluent and the Microsoft brand still belong to Microsoft, so use the emoji
+  in your work without presenting your product as Microsoft's.
+</p>
+
+<h2>Using it in a project</h2>
+<p>
+  As an image, with the emoji's name as its text alternative, or as inline
+  SVG with a role and a label:
+</p>
+<pre><code>&lt;img src="rocket.svg" width="32" height="32" alt="Rocket"&gt;
+
+&lt;svg role="img" aria-label="Rocket" viewBox="0 0 32 32" width="32" height="32"&gt;…&lt;/svg&gt;</code></pre>
+<p>
+  If the emoji only decorates text that already says the same thing, use
+  <code>alt=""</code> (or check <em>Decorative</em> before copying) so it is
+  not read twice. Inside a sentence, size it to the text with
+  <code>height: 1.2em</code> and <code>vertical-align: -0.2em</code>, so it
+  sits on the line like a character would.
+</p>
+<p>
+  Microsoft also publishes the other Fluent styles — 3D, Color and High
+  Contrast — in the
+  <a href="https://github.com/microsoft/fluentui-emoji" rel="noopener">fluentui-emoji repository</a>,
+  under the same license.
+</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>
+    <strong>Using an emoji image as text.</strong> A picture cannot be
+    searched, copied or read as a character; keep characters in content
+    people type.
+  </li>
+  <li>
+    <strong>No text alternative.</strong> Give each meaningful emoji an
+    <code>alt</code> or <code>aria-label</code> with its name, and mark the
+    decorative ones as such.
+  </li>
+  <li>
+    <strong>Mixing emoji styles.</strong> Fluent Emoji next to Apple or Google
+    emoji characters looks like two designs; on one screen, stick to one.
+  </li>
+  <li>
+    <strong>Picking one skin tone for everyone.</strong> In an app where
+    people represent themselves, let them choose the tone, as phones do.
+  </li>
+</ul>
+<p>
+  To change a detail of an emoji, or combine it with an icon, open it with the
+  pencil in the <a href="svg-editor.html">online SVG editor</a>.
+</p>

@@ -1,0 +1,126 @@
+<!-- {"title":"Animated SVG Icons: Line MD and SVG Spinners, Free | Icon Library","description":"A guide to animated SVG icons: Line MD icons that draw themselves and SVG Spinners loading indicators, how SMIL animation works without JavaScript, reduced motion and accessible loading states."} -->
+<h1 class="page__title">Animated icons: Line MD and SVG Spinners</h1>
+<p class="page__lead">
+  Two sets in Icon Library move on their own. <strong>Line MD</strong>, by
+  Vjacheslav Trushkin, has about 1,200 line icons that draw themselves when
+  they appear, and some that keep moving. <strong>SVG Spinners</strong>, by
+  Utkarsh Verma, has 46 loading indicators — rings, dots, bars and pulses. Both
+  are plain SVG files with the animation inside: no JavaScript, no CSS file, no
+  library to install.
+</p>
+<!--ferramenta:linemd-->
+<p>The spinners are a separate set: <a href="./?set=spinners">open SVG Spinners</a>.</p>
+
+<h2>A sample of the set</h2>
+<!--grade-->
+<p>
+  The sample shows each icon standing still, at its resting frame, so this
+  page does not move while you read. In Icon Library they play when you point
+  at them or reach them with the keyboard. This is how they look in motion:
+</p>
+<figure class="page__figure">
+  <img src="img/guide/animados.webp" width="1000" height="260" alt="Line MD icons drawing themselves and SVG Spinners loading indicators." loading="lazy" />
+  <figcaption>Line MD icons drawing themselves, and SVG Spinners loading indicators.</figcaption>
+</figure>
+
+<h2>How the animation works</h2>
+<p>
+  The movement is written in the SVG itself, with SVG's own animation tags
+  (<code>&lt;animate&gt;</code>, <code>&lt;animateTransform&gt;</code> — the
+  format is called SMIL). The browser plays it wherever the file goes: pasted
+  inline into the HTML, as an <code>&lt;img&gt;</code>, or as a CSS
+  background. Copying or downloading the SVG from Icon Library keeps the
+  animation.
+</p>
+<p>The names in Line MD tell you how an icon moves:</p>
+<ul>
+  <li><strong>No suffix</strong> — draws itself once, then stays still. Good for a confirmation or an icon entering the page.</li>
+  <li><strong>-loop</strong> — keeps moving: <em>loading-loop</em>, <em>cog-loop</em>, <em>bell-alert-loop</em>.</li>
+  <li><strong>-twotone</strong> — the same drawing with a soft background fill.</li>
+  <li><strong>-filled</strong> — a filled version; the <em>Filled</em> button in Icon Library shows only those.</li>
+  <li><strong>-transition</strong> — turns one icon into another, such as <em>menu-to-close-transition</em> for a menu button.</li>
+</ul>
+<p>
+  Line MD is drawn with a 2 stroke on a 24-pixel grid, like Lucide, so the
+  <em>Stroke</em> control works on it and the icons sit well next to Lucide
+  icons. The spinners are filled shapes: color and size apply, stroke does not.
+</p>
+<p>
+  An animation that runs once plays when the SVG loads. To play it again —
+  after a form is saved, for example — put the element back in the page (or
+  set the <code>src</code> of the image again).
+</p>
+
+<h2>Reduced motion</h2>
+<p>
+  Some people set their system to reduce motion, because movement on screen
+  makes them dizzy or distracts them. CSS can respect that setting with
+  <code>prefers-reduced-motion</code>, but SMIL animation inside an SVG does
+  not listen to CSS. For an icon that only decorates, give those people a
+  still version:
+</p>
+<pre><code>&lt;picture&gt;
+  &lt;source srcset="bell-still.svg" media="(prefers-reduced-motion: reduce)"&gt;
+  &lt;img src="bell-alert-loop.svg" alt="" width="24" height="24"&gt;
+&lt;/picture&gt;</code></pre>
+<p>
+  To get the still version, open the icon with the pencil in the
+  <a href="svg-editor.html">SVG editor</a> and copy it from there: the editor
+  keeps only plain shapes, so the icon arrives at its last frame. PNG exports
+  are still frames too. For inline SVG, a few lines of script can call
+  <code>svg.pauseAnimations()</code> when
+  <code>matchMedia("(prefers-reduced-motion: reduce)")</code> matches.
+</p>
+<p>
+  If you only want a little movement on an icon from another set, use the
+  <em>Animation</em> control instead (spin, pulse, wiggle, bounce or draw; see
+  the <a href="guide.html#animated">Guide</a>). It is written as CSS inside the
+  SVG, so it stays still by itself for people who ask for reduced motion.
+</p>
+
+<h2>Spinners and accessibility</h2>
+<p>
+  A spinner says "wait" only to people who can see it. Put it in an element
+  with <code>role="status"</code> and a text that a screen reader announces,
+  and hide the drawing itself:
+</p>
+<pre><code>&lt;div role="status"&gt;
+  &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
+       fill="currentColor"&gt;…&lt;/svg&gt;
+  &lt;span class="visually-hidden"&gt;Loading…&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<p>
+  Show a spinner only when the wait is long enough to notice — around half a
+  second or more. A spinner that flashes for an instant feels slower than no
+  spinner at all.
+</p>
+
+<h2>License</h2>
+<p>
+  Line MD and SVG Spinners both use the MIT license: free for personal and
+  commercial projects, with or without changes. Keep the license notice when
+  you redistribute the files.
+</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>
+    <strong>Too many moving things at once.</strong> One animated icon draws
+    the eye; ten on one screen compete with each other and with the content.
+  </li>
+  <li>
+    <strong>The same spinner pasted inline twice.</strong> Some spinners chain
+    their steps through element <code>id</code>s, and two copies in one page
+    share them. Use <code>&lt;img&gt;</code> for repeated spinners, or rename
+    the ids in the second copy.
+  </li>
+  <li>
+    <strong>A loop that never ends.</strong> A <em>-loop</em> icon is for
+    something that is really still happening; once the work is done, swap it
+    for the still icon.
+  </li>
+  <li>
+    <strong>Forgetting reduced motion.</strong> See above: SMIL does not stop
+    by itself.
+  </li>
+</ul>
