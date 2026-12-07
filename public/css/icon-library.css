@@ -6356,3 +6356,14 @@ html.volta .summary {
 .variant-filter--muitas label + label span {
   border-left: 1px solid var(--cor-borda-forte);
 }
+
+/* Seletor de conjunto com muitos conjuntos (13+): o painel rola por dentro,
+   em vez de cortar os de cima e os de baixo */
+.icon-set__panel {
+  max-height: min(480px, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.icon-set__panel > * {
+  flex-shrink: 0;
+}
