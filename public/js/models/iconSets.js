@@ -16,6 +16,8 @@ export const VERSOES = {
   heroicons: "1.2.3", // @iconify-json/heroicons (Heroicons 2.2.0)
   iconoir: "1.2.12", // @iconify-json/iconoir (Iconoir 7.12.1)
   remix: "1.2.10", // @iconify-json/ri (Remix Icon 4.8.0)
+  linemd: "1.2.16", // @iconify-json/line-md (Line MD 3.0.5): animados
+  spinners: "1.2.4", // @iconify-json/svg-spinners: animados
 };
 
 // Quem fez cada conjunto e sob que licença: mostrado em "Origem e licença" no
@@ -29,6 +31,8 @@ export const ORIGENS = {
   heroicons: { autor: "Refactoring UI Inc. (Tailwind Labs)", licenca: "MIT", site: "https://heroicons.com", textoLicenca: "https://github.com/tailwindlabs/heroicons/blob/master/LICENSE" },
   iconoir: { autor: "Luca Burgio", licenca: "MIT", site: "https://iconoir.com", textoLicenca: "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE" },
   remix: { autor: "Remix Design", licenca: "Apache-2.0", site: "https://remixicon.com", textoLicenca: "https://github.com/Remix-Design/RemixIcon/blob/master/License" },
+  linemd: { autor: "Vjacheslav Trushkin", licenca: "MIT", site: "https://github.com/cyberalien/line-md", textoLicenca: "https://github.com/cyberalien/line-md/blob/main/license.txt" },
+  spinners: { autor: "Utkarsh Verma", licenca: "MIT", site: "https://github.com/n3r4zzurr0/svg-spinners", textoLicenca: "https://github.com/n3r4zzurr0/svg-spinners/blob/main/LICENSE" },
   iconlibrary: { autor: null, licenca: "MIT", site: "https://iconlibrary.io", textoLicenca: "https://github.com/andremendesferreira/icon-library/blob/main/LICENSE" },
 };
 
@@ -54,6 +58,9 @@ function doIconify(dados, classificar) {
     itens.push({
       nome: jeito.nome,
       tipo: "svg",
+      // Animação SMIL no SVG: a grade a toca só com o mouse em cima, e o
+      // editor, o scratchpad e o PNG recebem o último quadro (animacao.js)
+      animado: /<(?:animate|set|animateTransform|animateMotion)[\s/>]/.test(icone.body),
       variante: jeito.variante,
       tags: jeito.tags ?? [],
       grupo: jeito.grupo,
@@ -313,6 +320,32 @@ export const FONTES = {
           grupo: categoriaDe(categorias, "remix", base),
         };
       }),
+  },
+  // Line MD (MIT): ícones de linha animados, que se desenham. Variantes
+  // twotone (com fundo suave), filled e loop (animação contínua)
+  linemd: {
+    rotulo: "Line MD",
+    temTraco: true,
+    temCor: true,
+    temVariantes: true,
+    rotuloGrupo: "letters.all",
+    url: iconify("line-md", VERSOES.linemd),
+    montar: (dados) =>
+      doIconify(dados, (nome, icone) => ({
+        nome: nome.replace(/-/g, " "),
+        variante: /-filled(-|$)/.test(nome) ? "preenchido" : "contorno",
+        traco: /stroke="currentColor"/.test(icone.body),
+        grupo: porLetra(nome),
+      })),
+  },
+  // SVG Spinners (MIT): indicadores de carregamento animados
+  spinners: {
+    rotulo: "SVG Spinners",
+    temCor: true,
+    rotuloGrupo: "letters.all",
+    url: iconify("svg-spinners", VERSOES.spinners),
+    montar: (dados) =>
+      doIconify(dados, (nome) => ({ nome: nome.replace(/-/g, " "), grupo: porLetra(nome) })),
   },
   // Fonte da comunidade: ícones enviados por apoiadores e aprovados (MIT).
   // Sem banco no servidor, a lista vem vazia.

@@ -133,7 +133,7 @@ test("filtrar: contorno ou preenchido só nos conjuntos com as duas versões", (
 
 test("Bootstrap e Tabler têm contorno e preenchido para filtrar", () => {
   // A leitura do sprite do Bootstrap (montar) usa o DOMParser do navegador: conferida no navegador
-  assert.deepEqual(Object.keys(FONTES).filter((chave) => FONTES[chave].temVariantes), ["tabler", "bootstrap", "heroicons", "iconoir", "remix"]);
+  assert.deepEqual(Object.keys(FONTES).filter((chave) => FONTES[chave].temVariantes), ["tabler", "bootstrap", "heroicons", "iconoir", "remix", "linemd"]);
 });
 
 // Conjuntos do Iconify (icons.json com o corpo de cada SVG)
@@ -166,6 +166,19 @@ test("Iconoir e Remix Icon: contorno/preenchido pelo sufixo e categorias pelo no
   assert.match(iconoir[2].svg, /fill="currentColor"/);
   const remix = FONTES.remix.montar([{ width: 24, height: 24, icons: { "home-line": { body: CHEIO }, "home-fill": { body: CHEIO } } }, { remix: { home: ["buildings"] } }]);
   assert.deepEqual(remix.map((i) => [i.nome, i.variante, i.grupo]), [["home line", "contorno", "buildings"], ["home fill", "preenchido", "buildings"]]);
+});
+
+test("Line MD e SVG Spinners: marcados como animados; o filled é a variante preenchida", async () => {
+  const { temAnimacao, congelarAnimacao } = await import("../public/js/models/animacao.js");
+  const anima = '<path stroke="currentColor" stroke-width="2" stroke-dasharray="18" d="M4 4h16"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="18;0"/></path>';
+  const itens = FONTES.linemd.montar({ width: 24, height: 24, icons: { home: { body: anima }, "home-filled": { body: CHEIO } } });
+  assert.deepEqual(itens.map((i) => [i.nome, i.variante, i.animado, i.grupo]), [["home", "contorno", true, "H"], ["home filled", "preenchido", false, "H"]]);
+  assert.match(itens[0].svg, /^<svg[^>]*stroke-width="2"/);
+  assert.ok(!/<path[^>]*stroke-width/.test(itens[0].svg), "o traço fica ajustável");
+  assert.equal(FONTES.spinners.montar({ icons: { "90-ring": { body: '<path d="M1 1"><animateTransform attributeName="transform" type="rotate" dur="1s" values="0 12 12;360 12 12" repeatCount="indefinite"/></path>' } } })[0].animado, true);
+  assert.ok(temAnimacao(anima) && !temAnimacao(CHEIO));
+  // Sem DOMParser (Node), volta como está; o congelamento é conferido no navegador
+  assert.equal(congelarAnimacao(anima, null), anima);
 });
 
 test("Origem e licença: todo conjunto tem autor (ou o do ícone), licença e links https", async () => {

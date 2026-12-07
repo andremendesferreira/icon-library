@@ -442,7 +442,7 @@ export default {
   "footer.about": "Acerca de",
   "footer.privacy": "Privacidad",
   "footer.credits":
-    "Los iconos pertenecen a sus autores: Lucide (ISC), Tabler Icons (MIT), Feather (MIT), Bootstrap Icons (MIT), Heroicons (MIT), Iconoir (MIT), Remix Icon (Apache-2.0), datos de emoji de unicode-emoji-json (MIT).",
+    "Los iconos pertenecen a sus autores: Lucide (ISC), Tabler Icons (MIT), Feather (MIT), Bootstrap Icons (MIT), Heroicons (MIT), Iconoir (MIT), Remix Icon (Apache-2.0), Line MD (MIT), SVG Spinners (MIT), datos de emoji de unicode-emoji-json (MIT).",
   "page.back": "← Volver a los iconos",
   "editor.align": "Alinear",
   "editor.alignLeft": "Alinear a la izquierda",
@@ -516,6 +516,7 @@ export default {
   "menu.svelte": "Copiar como componente Svelte",
   "menu.dataUri": "Copiar como data URI",
   "menu.css": "Copiar como clase CSS",
+  "toast.animatedFrozen": "Icono animado: entra quieto, en su último fotograma. Para conservar la animación, copia o descarga el SVG desde la tarjeta.",
   "menu.origin": "Origen y licencia",
   "origin.title": "Origen y licencia",
   "origin.set": "Conjunto",

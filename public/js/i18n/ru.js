@@ -456,7 +456,7 @@ export default {
   "footer.about": "О сайте",
   "footer.privacy": "Конфиденциальность",
   "footer.credits":
-    "Иконки принадлежат их авторам: Lucide (ISC), Tabler Icons (MIT), Feather (MIT), Bootstrap Icons (MIT), Heroicons (MIT), Iconoir (MIT), Remix Icon (Apache-2.0), данные эмодзи из unicode-emoji-json (MIT).",
+    "Иконки принадлежат их авторам: Lucide (ISC), Tabler Icons (MIT), Feather (MIT), Bootstrap Icons (MIT), Heroicons (MIT), Iconoir (MIT), Remix Icon (Apache-2.0), Line MD (MIT), SVG Spinners (MIT), данные эмодзи из unicode-emoji-json (MIT).",
   "page.back": "← Назад к иконкам",
   "editor.align": "Выравнивание",
   "editor.alignLeft": "По левому краю",
@@ -530,6 +530,7 @@ export default {
   "menu.svelte": "Копировать как компонент Svelte",
   "menu.dataUri": "Копировать как data URI",
   "menu.css": "Копировать как CSS-класс",
+  "toast.animatedFrozen": "Анимированная иконка: она попадает сюда неподвижной, в последнем кадре. Чтобы сохранить анимацию, скопируйте или скачайте SVG из карточки.",
   "menu.origin": "Источник и лицензия",
   "origin.title": "Источник и лицензия",
   "origin.set": "Набор",

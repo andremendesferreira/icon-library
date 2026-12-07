@@ -1,4 +1,5 @@
 import { comIdsUnicos, escapar } from "./html.js";
+import { congelarAnimacao } from "../models/animacao.js";
 import { lista, numero, t } from "../i18n/i18n.js";
 
 const porId = (id) => document.getElementById(id);
@@ -19,6 +20,11 @@ const ICONE_MENU =
 
 // Tudo o que toca o DOM: desenha a página e avisa o controller das ações do
 // usuário. Não guarda dados nem decide o que fazer com eles.
+// Ícones animados na grade: aparecem parados (o quadro de models/animacao.js,
+// sempre visível) e trocam pelo SVG animado com o mouse em cima ou o foco,
+// que toca do começo. Quem pediu ao sistema menos movimento os vê parados.
+const menosMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export class IconView {
   container = porId("emoji-container");
   loader = porId("loader");
@@ -458,14 +464,14 @@ export class IconView {
     const credito = item.autor ? `\n${t("card.by", { author: item.autor })}` : "";
     const icone =
       item.tipo === "svg"
-        ? `<span class="svg-icon">${comIdsUnicos(item.svg)}</span>`
+        ? `<span class="svg-icon">${comIdsUnicos(item.animado ? congelarAnimacao(item.svg) : item.svg)}</span>`
         : `<span class="emoji-char">${item.char}</span>`;
     // Ícones vetoriais abrem no editor; emoji é texto, não tem o que editar
     const editar =
       item.tipo === "svg"
         ? `<button type="button" class="emoji-card__action emoji-card__edit" title="${escapar(t("card.edit"))}" aria-label="${escapar(t("card.editLabel", { name: item.nome }))}">${ICONE_LAPIS}</button>`
         : "";
-    return `<div class="emoji-card${item.suportado ? "" : " emoji-card--no-glyph"}" data-i="${indice}" title="${escapar(titulo + credito)}">
+    return `<div class="emoji-card${item.suportado ? "" : " emoji-card--no-glyph"}${item.animado ? " emoji-card--animado" : ""}" data-i="${indice}" title="${escapar(titulo + credito)}">
         <div class="emoji-card__actions emoji-card__actions--start">${editar}</div>
         <div class="emoji-card__actions">
           <button type="button" class="emoji-card__action emoji-card__add" title="${escapar(t("card.add"))}" aria-label="${escapar(t("card.addLabel", { name: item.nome }))}">${ICONE_MAIS}</button>
@@ -494,6 +500,25 @@ export class IconView {
   // Um ouvinte para a grade inteira, em vez de três por card
   ligarGrade() {
     this.ligarBuscaFixa();
+    // Ícones animados tocam com o mouse em cima ou com o foco do teclado
+    const trocar = (evento, tocar) => {
+      const card = evento.target?.closest?.(".emoji-card--animado");
+      // relatedTarget fora da página: o SVG que acabou de ser trocado
+      if (!card || card.contains(evento.relatedTarget) || (evento.relatedTarget && !evento.relatedTarget.isConnected)) return;
+      const item = this.itensGrade[Number(card.dataset.i)];
+      const lugar = card.querySelector(".svg-icon");
+      if (!item || !lugar) return;
+      // A troca do SVG embaixo do ponteiro dispara novos over/out: só muda
+      // quando o estado muda de verdade
+      if (tocar === (card.dataset.tocando === "1")) return;
+      if (tocar && menosMovimento()) return;
+      card.dataset.tocando = tocar ? "1" : "";
+      lugar.innerHTML = comIdsUnicos(tocar ? item.svg : congelarAnimacao(item.svg));
+    };
+    this.container.addEventListener("pointerover", (evento) => trocar(evento, true));
+    this.container.addEventListener("pointerout", (evento) => trocar(evento, false));
+    this.container.addEventListener("focusin", (evento) => trocar(evento, true));
+    this.container.addEventListener("focusout", (evento) => trocar(evento, false));
     const itemDe = (alvo) => {
       const card = alvo.closest(".emoji-card");
       return card ? this.itensGrade[Number(card.dataset.i)] : null;

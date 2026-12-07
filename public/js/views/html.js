@@ -25,7 +25,7 @@ export function escapar(texto) {
 // dois ícones com "il-grad-1" pintariam com o degradê do primeiro, e um
 // degradê dentro de algo escondido (display: none) some dos demais. Cada
 // cópia ganha um prefixo próprio, nos ids e nas referências a eles
-// (url(#…), href="#…"). Sem id, o texto volta igual.
+// (url(#…), href="#…", begin/end de animações). Sem id, o texto volta igual.
 let copias = 0;
 export function comIdsUnicos(texto) {
   const svg = String(texto ?? "");
@@ -35,7 +35,11 @@ export function comIdsUnicos(texto) {
   return svg
     .replace(/(\sid=")([^"]+)"/g, (_, antes, id) => `${antes}${prefixo}${id}"`)
     .replace(/url\(\s*#([^)\s]+)\s*\)/g, (trecho, id) => (ids.has(id) ? `url(#${prefixo}${id})` : trecho))
-    .replace(/(href=")#([^"]+)"/g, (trecho, antes, id) => (ids.has(id) ? `${antes}#${prefixo}${id}"` : trecho));
+    .replace(/(href=")#([^"]+)"/g, (trecho, antes, id) => (ids.has(id) ? `${antes}#${prefixo}${id}"` : trecho))
+    // Animações encadeadas (SVG Spinners): begin="0;outra.end-0.5s"
+    .replace(/(\s(?:begin|end)=")([^"]*)"/g, (trecho, antes, lista) =>
+      `${antes}${lista.replace(/(^|;\s*)([A-Za-z_][\w-]*)\./g, (parte, sep, id) => (ids.has(id) ? `${sep}${prefixo}${id}.` : parte))}"`,
+    );
 }
 
 // SVG em texto → nó pronto para a página, lido pelo parser XML (innerHTML

@@ -436,7 +436,7 @@ export default {
   "footer.about": "关于",
   "footer.privacy": "隐私",
   "footer.credits":
-    "图标归其作者所有：Lucide（ISC）、Tabler Icons（MIT）、Feather（MIT）、Bootstrap Icons（MIT）、Heroicons（MIT）、Iconoir（MIT）、Remix Icon（Apache-2.0），表情数据来自 unicode-emoji-json（MIT）。",
+    "图标归其作者所有：Lucide（ISC）、Tabler Icons（MIT）、Feather（MIT）、Bootstrap Icons（MIT）、Heroicons（MIT）、Iconoir（MIT）、Remix Icon（Apache-2.0）、Line MD（MIT）、SVG Spinners（MIT），表情数据来自 unicode-emoji-json（MIT）。",
   "page.back": "← 返回图标",
   "editor.align": "对齐",
   "editor.alignLeft": "左对齐",
@@ -510,6 +510,7 @@ export default {
   "menu.svelte": "复制为 Svelte 组件",
   "menu.dataUri": "复制为 data URI",
   "menu.css": "复制为 CSS 类",
+  "toast.animatedFrozen": "动画图标：会以最后一帧的静止状态加入。要保留动画，请从卡片复制或下载 SVG。",
   "menu.origin": "来源与许可",
   "origin.title": "来源与许可",
   "origin.set": "图标集",

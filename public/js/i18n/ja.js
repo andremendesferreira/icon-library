@@ -436,7 +436,7 @@ export default {
   "footer.about": "概要",
   "footer.privacy": "プライバシー",
   "footer.credits":
-    "アイコンの権利は各作者に帰属します：Lucide（ISC）、Tabler Icons（MIT）、Feather（MIT）、Bootstrap Icons（MIT）、Heroicons（MIT）、Iconoir（MIT）、Remix Icon（Apache-2.0）、絵文字データは unicode-emoji-json（MIT）。",
+    "アイコンの権利は各作者に帰属します：Lucide（ISC）、Tabler Icons（MIT）、Feather（MIT）、Bootstrap Icons（MIT）、Heroicons（MIT）、Iconoir（MIT）、Remix Icon（Apache-2.0）、Line MD（MIT）、SVG Spinners（MIT）、絵文字データは unicode-emoji-json（MIT）。",
   "page.back": "← アイコン一覧へ戻る",
   "editor.align": "整列",
   "editor.alignLeft": "左揃え",
@@ -510,6 +510,7 @@ export default {
   "menu.svelte": "Svelte コンポーネントとしてコピー",
   "menu.dataUri": "data URI としてコピー",
   "menu.css": "CSS クラスとしてコピー",
+  "toast.animatedFrozen": "アニメーションアイコン：最後のフレームで静止した状態で入ります。アニメーションを残すには、カードから SVG をコピーまたはダウンロードしてください。",
   "menu.origin": "出典とライセンス",
   "origin.title": "出典とライセンス",
   "origin.set": "セット",

@@ -3,6 +3,7 @@ import { copiarTexto } from "./clipboard.js";
 import { idiomaAtual, lista, t, tErro } from "../i18n/i18n.js";
 import { baixarPngDeEmoji, baixarPngDeSvg, baixarSvg } from "./download.js";
 import { SEPARADOR, TODOS } from "../models/IconModel.js";
+import { congelarAnimacao } from "../models/animacao.js";
 
 // Cor de "currentColor" num PNG solto, onde não há texto para herdar a cor
 const COR_PNG = "#2c3e50";
@@ -269,11 +270,11 @@ export class IconController {
     this.view.renderGrid(grupos, {
       aoClicar: (item) => this.copiarPrincipal(item),
       aoClicarDireito: (item) => this.copiarAlternativa(item),
-      aoAdicionar: (item) => this.aoAdicionar(item, this.model.svgFinal(item)),
+      aoAdicionar: (item) => this.aoAdicionar(item, this.parado(item, this.model.svgFinal(item))),
       aoMenu: (acao, item) => this.executarMenu(acao, item),
       // O editor abre com a cor do texto (currentColor), não com a cor
       // escolhida na página: a cor se escolhe lá dentro, por forma
-      aoEditar: (item) => this.aoEditar(item, this.model.svgFinal(item, { semCor: true })),
+      aoEditar: (item) => this.aoEditar(item, this.parado(item, this.model.svgFinal(item, { semCor: true }))),
       // Conjunto sem nenhum ícone (Iconlibrary no começo): mensagem própria
       vazio: this.model.itens.length ? null : this.model.fonteExibida?.vazio,
       semResultado: this.semResultado(),
@@ -357,6 +358,14 @@ export class IconController {
   }
 
   // Opções do menu "⋯" de um card
+  // Ícone animado indo para o editor ou o scratchpad: o último quadro,
+  // parado (models/animacao.js), com um aviso; a cópia do card mantém a animação
+  parado(item, svg) {
+    if (!item.animado) return svg;
+    this.view.mostrarToast(t("toast.animatedFrozen"));
+    return congelarAnimacao(svg);
+  }
+
   async executarMenu(acao, item) {
     if (acao === "origem") {
       this.mostrarOrigem?.(item);
@@ -376,7 +385,7 @@ export class IconController {
       const baixando =
         item.tipo === "emoji"
           ? baixarPngDeEmoji(item.char, tamanho, arquivo)
-          : baixarPngDeSvg(svg, tamanho, cor || COR_PNG, arquivo);
+          : baixarPngDeSvg(congelarAnimacao(svg), tamanho, cor || COR_PNG, arquivo);
       baixando.then(
         () => this.view.mostrarToast(t("toast.downloadingPng", { file: `${arquivo}.png`, size: tamanho })),
         () => this.view.mostrarToast(t("toast.pngFailed")),
