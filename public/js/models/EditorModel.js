@@ -85,6 +85,46 @@ function limparNos(no) {
   }
 }
 
+// Atributos de um <g> que podem descer para os filhos sem mudar o desenho:
+// os herdados (o filho que já tem o seu fica com o dele) e o transform (que
+// vem antes do transform do filho). Um <g> com qualquer outro (opacity,
+// clip-path, mask, filter, style, class, id…) fica como está: ali o grupo
+// muda o resultado, e desfazê-lo mudaria o desenho.
+const DESCEM_DO_GRUPO = new Set([
+  "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-linecap",
+  "stroke-linejoin", "stroke-miterlimit", "stroke-dasharray", "stroke-dashoffset",
+  "stroke-opacity", "clip-rule", "color", "transform",
+]);
+// Filhos que não desenham nada: só mudam de lugar, sem receber atributos
+const NAO_DESENHAM = new Set([
+  "defs", "linearGradient", "radialGradient", "clipPath", "mask", "pattern",
+  "marker", "symbol", "title", "desc",
+]);
+
+// Desfaz os <g> simples, de dentro para fora. Muitos ícones (os do Iconify,
+// como o Fluent Emoji) vêm com tudo dentro de um <g fill="none">; sem isso o
+// grupo inteiro virava um elemento só de código, e nada dava para editar.
+function achatarGrupos(pai) {
+  for (const no of [...pai.children]) {
+    if (no.localName !== "g") continue;
+    achatarGrupos(no);
+    const attrs = [...no.attributes];
+    if (attrs.some((at) => !DESCEM_DO_GRUPO.has(at.name))) continue;
+    for (const filho of [...no.childNodes]) {
+      if (filho.nodeType === 1 && !NAO_DESENHAM.has(filho.localName)) {
+        for (const at of attrs) {
+          if (at.name === "transform") {
+            const proprio = filho.getAttribute("transform");
+            filho.setAttribute("transform", proprio ? `${at.value} ${proprio}` : at.value);
+          } else if (!filho.hasAttribute(at.name)) filho.setAttribute(at.name, at.value);
+        }
+      }
+      pai.insertBefore(filho, no);
+    }
+    no.remove();
+  }
+}
+
 // Texto SVG → documento do editor. Usa o DOMParser do navegador.
 // Elementos fora de FORMAS (g, text, use…) são mantidos como estão, em
 // "html", e só podem ser mudados pelo código.
@@ -118,6 +158,7 @@ export function lerSvg(texto) {
     for (const at of [...no.attributes])
       if (/^on/i.test(at.name) || (/(^|:)href$/i.test(at.name) && !/^\s*#/.test(at.value)))
         no.removeAttribute(at.name);
+  achatarGrupos(raiz);
   const attrsDe = (no) =>
     Object.fromEntries([...no.attributes].map((at) => [at.name, at.value]));
   return {
