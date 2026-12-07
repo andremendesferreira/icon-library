@@ -21,6 +21,7 @@ export const VERSOES = {
   phosphor: "1.2.2", // @iconify-json/ph (Phosphor 2.1.1; tags de @phosphor-icons/core)
   simpleicons: "1.2.106", // @iconify-json/simple-icons (Simple Icons 16.40.0)
   simpleiconsDados: "16.40.0", // simple-icons: marca, cor, fonte, diretrizes, licença
+  fluentemoji: "1.2.6", // @iconify-json/fluent-emoji-flat (Fluent Emoji, Microsoft)
 };
 
 // Filtro de variante de um conjunto: valor (item.variante), o texto do botão
@@ -30,6 +31,9 @@ export const VARIANTES_PADRAO = [
   { valor: "contorno", rotulo: "filter.outline", url: "outline" },
   { valor: "preenchido", rotulo: "filter.filled", url: "filled" },
 ];
+// Tons de pele do Fluent Emoji, pela ordem do Unicode (o padrão primeiro)
+const TONS_DE_PELE = ["default", "light", "medium-light", "medium", "medium-dark", "dark"];
+const SUFIXO_DE_TOM = /-(light|medium-light|medium|medium-dark|dark)$/;
 const PESOS_PHOSPHOR = ["regular", "thin", "light", "bold", "fill", "duotone"];
 
 // Quem fez cada conjunto e sob que licença: mostrado em "Origem e licença" no
@@ -44,6 +48,7 @@ export const ORIGENS = {
   iconoir: { autor: "Luca Burgio", licenca: "MIT", site: "https://iconoir.com", textoLicenca: "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE" },
   remix: { autor: "Remix Design", licenca: "Apache-2.0", site: "https://remixicon.com", textoLicenca: "https://github.com/Remix-Design/RemixIcon/blob/master/License" },
   linemd: { autor: "Vjacheslav Trushkin", licenca: "MIT", site: "https://github.com/cyberalien/line-md", textoLicenca: "https://github.com/cyberalien/line-md/blob/main/license.txt" },
+  fluentemoji: { autor: "Microsoft Corporation", licenca: "MIT", site: "https://github.com/microsoft/fluentui-emoji", textoLicenca: "https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE" },
   simpleicons: { autor: "Simple Icons Collaborators", licenca: "CC0-1.0", site: "https://simpleicons.org", textoLicenca: "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md" },
   phosphor: { autor: "Phosphor Icons (Helena Zhang, Tobias Fried)", licenca: "MIT", site: "https://phosphoricons.com", textoLicenca: "https://github.com/phosphor-icons/core/blob/main/LICENSE" },
   spinners: { autor: "Utkarsh Verma", licenca: "MIT", site: "https://github.com/n3r4zzurr0/svg-spinners", textoLicenca: "https://github.com/n3r4zzurr0/svg-spinners/blob/main/LICENSE" },
@@ -411,6 +416,46 @@ export const FONTES = {
             licenca: m.license?.type ?? null,
             licencaUrl: m.license ? (m.license.url ?? `https://spdx.org/licenses/${m.license.type}.html`) : null,
           },
+        };
+      });
+    },
+  },
+  // Fluent Emoji (MIT, Microsoft): emojis coloridos em SVG, o mesmo desenho em
+  // qualquer sistema. Coloridos: o controle de cor não vale. Os tons de pele
+  // são variantes (abre no tom padrão); categorias e o caractere de cada um
+  // vêm do metadata.json e do chars.json do pacote
+  fluentemoji: {
+    rotulo: "Fluent Emoji",
+    temVariantes: true,
+    variantes: TONS_DE_PELE.map((tom) => ({ valor: tom, rotulo: `filter.tone.${tom}`, url: tom })),
+    varianteInicial: "default",
+    rotuloGrupo: "categories.all",
+    rotuloGrupoAlternativo: "letters.all",
+    url: [
+      iconify("fluent-emoji-flat", VERSOES.fluentemoji),
+      { endereco: `https://unpkg.com/@iconify-json/fluent-emoji-flat@${VERSOES.fluentemoji}/metadata.json`, opcional: true },
+      { endereco: `https://unpkg.com/@iconify-json/fluent-emoji-flat@${VERSOES.fluentemoji}/chars.json`, opcional: true, extra: true },
+    ],
+    montar: ([dados, metadados, caracteres]) => {
+      const categoria = new Map();
+      for (const [nome, lista] of Object.entries(metadados?.categories ?? {}))
+        for (const icone of lista) categoria.set(icone, nome.toLowerCase());
+      const caractere = new Map();
+      for (const [codigo, nome] of Object.entries(caracteres ?? {})) {
+        try {
+          caractere.set(nome, String.fromCodePoint(...codigo.split("-").map((h) => parseInt(h, 16))));
+        } catch {}
+      }
+      return doIconify(dados, (nome) => {
+        const tom = SUFIXO_DE_TOM.exec(nome)?.[1] ?? "default";
+        const base = tom === "default" ? nome : nome.slice(0, -(tom.length + 1));
+        const char = caractere.get(nome);
+        return {
+          nome: nome.replace(/-/g, " "),
+          variante: tom,
+          // Colar o emoji na busca acha o desenho
+          tags: char ? [char] : [],
+          grupo: categoria.get(nome) ?? categoria.get(base) ?? (metadados ? "others" : porLetra(nome)),
         };
       });
     },

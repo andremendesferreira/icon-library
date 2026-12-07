@@ -133,7 +133,7 @@ test("filtrar: contorno ou preenchido só nos conjuntos com as duas versões", (
 
 test("Bootstrap e Tabler têm contorno e preenchido para filtrar", () => {
   // A leitura do sprite do Bootstrap (montar) usa o DOMParser do navegador: conferida no navegador
-  assert.deepEqual(Object.keys(FONTES).filter((chave) => FONTES[chave].temVariantes), ["tabler", "bootstrap", "heroicons", "iconoir", "remix", "phosphor", "linemd"]);
+  assert.deepEqual(Object.keys(FONTES).filter((chave) => FONTES[chave].temVariantes), ["tabler", "bootstrap", "heroicons", "iconoir", "remix", "phosphor", "fluentemoji", "linemd"]);
 });
 
 // Conjuntos do Iconify (icons.json com o corpo de cada SVG)
@@ -210,6 +210,20 @@ test("Simple Icons: só logos que ainda estão nos dados, com marca, cor, fonte,
   assert.ok(itens[1].tags.includes("node"));
   assert.equal(slugDaMarca("Node.js"), "nodedotjs");
   assert.equal(slugDaMarca("Café & Co+"), "cafeandcoplus");
+});
+
+test("Fluent Emoji: colorido, tons de pele como variantes, categoria e o caractere como palavra-chave", () => {
+  const corpo = '<g fill="none"><path fill="#ffb02e" d="M1 1"/></g>';
+  const icons = { "waving-hand": { body: corpo }, "waving-hand-medium-dark": { body: corpo }, "red-heart": { body: corpo } };
+  const itens = FONTES.fluentemoji.montar([{ width: 32, height: 32, icons }, { categories: { "People & Body": ["waving-hand"], Symbols: ["red-heart"] } }, { "1f44b": "waving-hand", "1f44b-1f3fe": "waving-hand-medium-dark" }]);
+  assert.deepEqual(itens.map((i) => [i.nome, i.variante, i.grupo, i.tags[0]]), [
+    ["waving hand", "default", "people & body", "👋"],
+    ["waving hand medium dark", "medium-dark", "people & body", "👋🏾"],
+    ["red heart", "default", "symbols", undefined],
+  ]);
+  assert.match(itens[0].svg, /viewBox="0 0 32 32"[^>]*><g fill="none"><path fill="#ffb02e"/);
+  assert.equal(FONTES.fluentemoji.temCor, undefined, "colorido: sem controle de cor");
+  assert.equal(FONTES.fluentemoji.varianteInicial, "default");
 });
 
 test("Origem e licença: todo conjunto tem autor (ou o do ícone), licença e links https", async () => {

@@ -198,7 +198,9 @@ export class IconController {
     if (busca) parametros.set("q", busca);
     // O conjunto escolhido, não o exibido: este ainda pode estar carregando
     const estilo = this.model.variantesDe(this.model.fonteAtual).find((v) => v.valor === this.view.variante)?.url;
-    if (estilo) parametros.set("style", estilo);
+    // A variante com que o conjunto já abre (regular, tom padrão) não precisa ir
+    const inicial = this.model.fontes[this.model.fonteAtual]?.varianteInicial;
+    if (estilo && this.view.variante !== inicial) parametros.set("style", estilo);
     // A vírgula de ?set=lucide,bootstrap fica legível no endereço
     const consulta = parametros.toString().replace(/%2C/gi, SEPARADOR);
     // replaceState: digitar não enche o histórico do navegador. O "#…"
@@ -241,6 +243,8 @@ export class IconController {
       const atual = view.variante;
       const inicial = model.fontes[chave]?.varianteInicial ?? "todos";
       view.mostrarFiltroVariante(variantes, pedida ?? (variantes.some((v) => v.valor === atual) ? atual : inicial));
+      // O endereço foi escrito antes de o conjunto chegar, sem o ?style= pedido
+      if (pedida) this.salvarNoEndereco();
       view.habilitarEstilo(model.personalizavel);
       view.renderGrupos(model.contarGrupos());
       view.renderResumo(model.resumo());
