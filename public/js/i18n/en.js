@@ -554,6 +554,7 @@ export default {
   "style.animDraw": "Draw",
   "style.decorativeTitle": "Adds aria-hidden=\"true\": screen readers skip the icon. Use it when a text label sits next to the icon.",
   "footer.license": "Licenses",
+  "footer.ai": "AI and API",
   "page.search": "Search icons…",
   "scratchpad.icons": "Icons in the scratchpad",
   "scratchpad.upload": "Upload SVG",

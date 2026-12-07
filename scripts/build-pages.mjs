@@ -367,6 +367,7 @@ ${conteudo}
 ${PAGINAS.filter((p) => p !== pagina && !NO_TOPO.includes(p))
   .map((p) => `      <a href="${arquivo(p, idioma)}">${escapar(t(idioma, ROTULO[p]))}</a>`)
   .join("\n")}
+      <a href="llms.txt">${escapar(t(idioma, "footer.ai"))}</a>
       <span class="site-footer__quebra"></span>
       <a href="${icones}#report">${ICONE_RODAPE.bug}${escapar(t(idioma, "footer.report"))}</a>
       <a href="https://github.com/andremendesferreira/icon-library/discussions" target="_blank" rel="noopener">${ICONE_RODAPE.lightbulb}${escapar(t(idioma, "footer.ideas"))}</a>

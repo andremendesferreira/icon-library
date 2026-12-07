@@ -551,6 +551,7 @@ export default {
   "style.animDraw": "Zeichnen",
   "style.decorativeTitle": "Fügt aria-hidden=\"true\" hinzu: Screenreader überspringen das Icon. Nutze es, wenn ein Text neben dem Icon steht.",
   "footer.license": "Lizenzen",
+  "footer.ai": "KI und API",
   "page.search": "Icons suchen…",
   "scratchpad.icons": "Icons im Scratchpad",
   "scratchpad.upload": "SVG hochladen",

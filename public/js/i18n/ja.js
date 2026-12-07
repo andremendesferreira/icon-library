@@ -545,6 +545,7 @@ export default {
   "style.animDraw": "描画",
   "style.decorativeTitle": "aria-hidden=\"true\" を追加し、スクリーンリーダーがアイコンを読み飛ばします。アイコンの横に文字があるときに使います。",
   "footer.license": "ライセンス",
+  "footer.ai": "AI と API",
   "page.search": "アイコンを検索…",
   "scratchpad.icons": "Scratchpad のアイコン",
   "scratchpad.upload": "SVG を追加",

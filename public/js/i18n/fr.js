@@ -551,6 +551,7 @@ export default {
   "style.animDraw": "Dessiner",
   "style.decorativeTitle": "Ajoute aria-hidden=\"true\" : les lecteurs d’écran ignorent l’icône. À utiliser quand un texte accompagne l’icône.",
   "footer.license": "Licences",
+  "footer.ai": "IA et API",
   "page.search": "Rechercher des icônes…",
   "scratchpad.icons": "Icônes du scratchpad",
   "scratchpad.upload": "Importer un SVG",

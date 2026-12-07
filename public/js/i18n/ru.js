@@ -565,6 +565,7 @@ export default {
   "style.animDraw": "Рисование",
   "style.decorativeTitle": "Добавляет aria-hidden=\"true\": программы чтения с экрана пропускают иконку. Используйте, когда рядом с иконкой есть текст.",
   "footer.license": "Лицензии",
+  "footer.ai": "ИИ и API",
   "page.search": "Искать иконки…",
   "scratchpad.icons": "Иконки в Scratchpad",
   "scratchpad.upload": "Загрузить SVG",

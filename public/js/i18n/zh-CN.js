@@ -545,6 +545,7 @@ export default {
   "style.animDraw": "描绘",
   "style.decorativeTitle": "添加 aria-hidden=\"true\"：屏幕阅读器会跳过该图标。图标旁边有文字说明时使用。",
   "footer.license": "许可证",
+  "footer.ai": "AI 与 API",
   "page.search": "搜索图标…",
   "scratchpad.icons": "Scratchpad 中的图标",
   "scratchpad.upload": "上传 SVG",

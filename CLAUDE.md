@@ -107,7 +107,7 @@ Text must reach 4.5:1 (WCAG AA) in both themes. Secondary text uses `var(--il-mu
 
 ## Footer
 
-Links use the same color and SVG icons (`.site-footer__icon`, Bootstrap Icons), in `public/index.html` and `scripts/build-pages.mjs`. The footer has only Privacy and Licenses (plus "Icons" on text pages) and the community links; `.site-footer__quebra` splits the two. Guide, About, Articles and the coffee live in the header.
+Links use the same color and SVG icons (`.site-footer__icon`, Bootstrap Icons), in `public/index.html` and `scripts/build-pages.mjs`. The footer has only Privacy, Licenses and *AI and API* (`llms.txt`, for crawlers that only enter through the root), plus "Icons" on text pages, and the community links; `.site-footer__quebra` splits the two. Guide, About, Articles and the coffee live in the header.
 
 ## Header
 
