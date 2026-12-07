@@ -538,7 +538,8 @@ export class IconView {
       <button type="button" role="menuitem" data-acao="vue">${escapar(t("menu.vue"))}</button>
       <button type="button" role="menuitem" data-acao="svelte">${escapar(t("menu.svelte"))}</button>
       <button type="button" role="menuitem" data-acao="dataUri">${escapar(t("menu.dataUri"))}</button>
-      <button type="button" role="menuitem" data-acao="css">${escapar(t("menu.css"))}</button>`;
+      <button type="button" role="menuitem" data-acao="css">${escapar(t("menu.css"))}</button>
+      <button type="button" role="menuitem" data-acao="origem" class="card-menu__origem">${escapar(t("menu.origin"))}</button>`;
     document.body.appendChild(this.menu);
     this.menu.addEventListener("click", (evento) => {
       evento.stopPropagation();

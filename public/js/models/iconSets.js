@@ -11,7 +11,64 @@ export const VERSOES = {
   tabler: "3.52.0", // @tabler/icons
   feather: "4.29.2", // feather-icons
   bootstrap: "1.13.2", // bootstrap-icons
+  // Os próximos vêm do pacote @iconify-json/<conjunto>: um icons.json com o
+  // conjunto inteiro (o corpo de cada SVG e o tamanho da grade)
+  heroicons: "1.2.3", // @iconify-json/heroicons (Heroicons 2.2.0)
+  iconoir: "1.2.12", // @iconify-json/iconoir (Iconoir 7.12.1)
+  remix: "1.2.10", // @iconify-json/ri (Remix Icon 4.8.0)
 };
+
+// Quem fez cada conjunto e sob que licença: mostrado em "Origem e licença" no
+// menu de cada card e na página de Licenças
+export const ORIGENS = {
+  emoji: { autor: "Unicode Consortium · unicode-emoji-json (Muan)", licenca: "MIT", site: "https://github.com/muan/unicode-emoji-json", textoLicenca: "https://github.com/muan/unicode-emoji-json/blob/main/LICENSE" },
+  lucide: { autor: "Lucide Contributors", licenca: "ISC", site: "https://lucide.dev", textoLicenca: "https://lucide.dev/license" },
+  tabler: { autor: "Paweł Kuna", licenca: "MIT", site: "https://tabler.io/icons", textoLicenca: "https://github.com/tabler/tabler-icons/blob/main/LICENSE" },
+  feather: { autor: "Cole Bemis", licenca: "MIT", site: "https://feathericons.com", textoLicenca: "https://github.com/feathericons/feather/blob/main/LICENSE" },
+  bootstrap: { autor: "The Bootstrap Authors", licenca: "MIT", site: "https://icons.getbootstrap.com", textoLicenca: "https://github.com/twbs/icons/blob/main/LICENSE" },
+  heroicons: { autor: "Refactoring UI Inc. (Tailwind Labs)", licenca: "MIT", site: "https://heroicons.com", textoLicenca: "https://github.com/tailwindlabs/heroicons/blob/master/LICENSE" },
+  iconoir: { autor: "Luca Burgio", licenca: "MIT", site: "https://iconoir.com", textoLicenca: "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE" },
+  remix: { autor: "Remix Design", licenca: "Apache-2.0", site: "https://remixicon.com", textoLicenca: "https://github.com/Remix-Design/RemixIcon/blob/master/License" },
+  iconlibrary: { autor: null, licenca: "MIT", site: "https://iconlibrary.io", textoLicenca: "https://github.com/andremendesferreira/icon-library/blob/main/LICENSE" },
+};
+
+const iconify = (pacote, versao) => `https://unpkg.com/@iconify-json/${pacote}@${versao}/icons.json`;
+
+// Ícone de traço do Iconify: cada forma traz o próprio stroke-width (1,5 no
+// Heroicons e no Iconoir). Sem ele, a espessura vem da tag de fora, que o
+// controle "Traço" da página ajusta como no Lucide.
+const semTracoProprio = (corpo) => corpo.replace(/\sstroke-width="[^"]*"/g, "");
+
+// Itens de um icons.json do Iconify. classificar(nome, icone) diz o nome
+// mostrado, a variante e se é de traço; null pula o ícone.
+function doIconify(dados, classificar) {
+  const largura = dados?.width ?? 24;
+  const altura = dados?.height ?? 24;
+  const itens = [];
+  for (const [nome, icone] of Object.entries(dados?.icons ?? {})) {
+    if (icone.hidden) continue;
+    const jeito = classificar(nome, icone);
+    if (!jeito) continue;
+    const w = icone.width ?? largura;
+    const h = icone.height ?? altura;
+    itens.push({
+      nome: jeito.nome,
+      tipo: "svg",
+      variante: jeito.variante,
+      tags: jeito.tags ?? [],
+      grupo: jeito.grupo,
+      svg:
+        jeito.traco && w === 24 && h === 24
+          ? envelopeTraco(semTracoProprio(icone.body))
+          : envelopePreenchido(icone.body, `0 0 ${w} ${h}`),
+    });
+  }
+  return itens;
+}
+
+// Categoria vinda de json/icons-categories.json, pelo nome-base do ícone
+const categoriaDe = (categorias, conjunto, base) =>
+  categorias?.[conjunto]?.[base]?.[0] || (categorias ? "others" : porLetra(base));
 
 const porLetra = (nome) => {
   const letra = nome.trim()[0]?.toUpperCase() || "#";
@@ -183,6 +240,79 @@ export const FONTES = {
           simbolo.getAttribute("viewBox") || "0 0 24 24",
         ),
       })),
+  },
+  // Heroicons (MIT, do Tailwind): contorno de traço em 24 e preenchido em
+  // 24 (solid), 20 (mini) e 16 (micro)
+  heroicons: {
+    rotulo: "Heroicons",
+    temTraco: true,
+    temCor: true,
+    temVariantes: true,
+    rotuloGrupo: "categories.all",
+    rotuloGrupoAlternativo: "letters.all",
+    url: [
+      iconify("heroicons", VERSOES.heroicons),
+      { endereco: "json/icons-categories.json", opcional: true },
+    ],
+    montar: ([dados, categorias]) =>
+      doIconify(dados, (nome, icone) => {
+        const solido = /^(.*?)-(?:(\d+)-)?solid$/.exec(nome);
+        const base = solido ? solido[1] : nome;
+        const grupo = categoriaDe(categorias, "heroicons", base);
+        if (!solido) return { nome: base.replace(/-/g, " "), variante: "contorno", traco: true, grupo };
+        const tamanho = icone.width ?? dados.width;
+        const sufixo = tamanho === 20 ? "mini" : tamanho === 16 ? "micro" : "solid";
+        return { nome: `${base.replace(/-/g, " ")} ${sufixo}`, variante: "preenchido", grupo };
+      }),
+  },
+  // Iconoir (MIT): traço na grade 24, como o Lucide, e uma parte preenchida
+  iconoir: {
+    rotulo: "Iconoir",
+    temTraco: true,
+    temCor: true,
+    temVariantes: true,
+    rotuloGrupo: "categories.all",
+    rotuloGrupoAlternativo: "letters.all",
+    url: [
+      iconify("iconoir", VERSOES.iconoir),
+      { endereco: "json/icons-categories.json", opcional: true },
+    ],
+    montar: ([dados, categorias]) =>
+      doIconify(dados, (nome, icone) => {
+        const solido = nome.endsWith("-solid");
+        const base = solido ? nome.slice(0, -6) : nome;
+        const grupo = categoriaDe(categorias, "iconoir", base);
+        // Uns poucos ícones "regulares" não têm traço nenhum: vão como estão
+        const traco = !solido && /stroke="currentColor"/.test(icone.body);
+        return {
+          nome: solido ? `${base.replace(/-/g, " ")} solid` : base.replace(/-/g, " "),
+          variante: solido ? "preenchido" : "contorno",
+          traco,
+          grupo,
+        };
+      }),
+  },
+  // Remix Icon (Apache-2.0): pares -line (contorno) e -fill (preenchido),
+  // desenhados como preenchimento; as categorias são as pastas do pacote
+  remix: {
+    rotulo: "Remix Icon",
+    temCor: true,
+    temVariantes: true,
+    rotuloGrupo: "categories.all",
+    rotuloGrupoAlternativo: "letters.all",
+    url: [
+      iconify("ri", VERSOES.remix),
+      { endereco: "json/icons-categories.json", opcional: true },
+    ],
+    montar: ([dados, categorias]) =>
+      doIconify(dados, (nome) => {
+        const base = nome.replace(/-(line|fill)$/, "");
+        return {
+          nome: nome.replace(/-/g, " "),
+          variante: nome.endsWith("-fill") ? "preenchido" : "contorno",
+          grupo: categoriaDe(categorias, "remix", base),
+        };
+      }),
   },
   // Fonte da comunidade: ícones enviados por apoiadores e aprovados (MIT).
   // Sem banco no servidor, a lista vem vazia.

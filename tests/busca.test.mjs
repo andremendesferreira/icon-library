@@ -133,7 +133,50 @@ test("filtrar: contorno ou preenchido só nos conjuntos com as duas versões", (
 
 test("Bootstrap e Tabler têm contorno e preenchido para filtrar", () => {
   // A leitura do sprite do Bootstrap (montar) usa o DOMParser do navegador: conferida no navegador
-  assert.deepEqual(Object.keys(FONTES).filter((chave) => FONTES[chave].temVariantes), ["tabler", "bootstrap"]);
+  assert.deepEqual(Object.keys(FONTES).filter((chave) => FONTES[chave].temVariantes), ["tabler", "bootstrap", "heroicons", "iconoir", "remix"]);
+});
+
+// Conjuntos do Iconify (icons.json com o corpo de cada SVG)
+const TRACO = '<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 12h20"/>';
+const CHEIO = '<path fill="currentColor" d="M2 2h20v20z"/>';
+
+test("Heroicons: contorno de traço ajustável, solid, mini (20) e micro (16)", () => {
+  const dados = { width: 24, height: 24, icons: { home: { body: TRACO }, "home-solid": { body: CHEIO }, "home-20-solid": { body: CHEIO, width: 20, height: 20 }, "home-16-solid": { body: CHEIO, width: 16, height: 16 }, velho: { body: CHEIO, hidden: true } } };
+  const itens = FONTES.heroicons.montar([dados, { heroicons: { home: ["home"] } }]);
+  assert.deepEqual(itens.map((i) => [i.nome, i.variante, i.grupo]), [
+    ["home", "contorno", "home"],
+    ["home solid", "preenchido", "home"],
+    ["home mini", "preenchido", "home"],
+    ["home micro", "preenchido", "home"],
+  ]);
+  // O traço sai das formas e fica na tag de fora, onde o controle "Traço" o ajusta
+  assert.match(itens[0].svg, /^<svg[^>]*stroke-width="2"[^>]*><path fill="none" stroke="currentColor"[^>]*d="M2 12h20"\/><\/svg>$/);
+  assert.ok(!/<path[^>]*stroke-width/.test(itens[0].svg));
+  assert.match(itens[2].svg, /viewBox="0 0 20 20"/);
+  assert.ok(!itens.some((i) => i.nome === "velho"), "ícones escondidos (hidden) ficam de fora");
+  // Sem as categorias (opcionais): grupos pela letra
+  assert.equal(FONTES.heroicons.montar([dados, undefined])[0].grupo, "H");
+});
+
+test("Iconoir e Remix Icon: contorno/preenchido pelo sufixo e categorias pelo nome-base", () => {
+  const iconoir = FONTES.iconoir.montar([{ width: 24, height: 24, icons: { home: { body: TRACO }, "home-solid": { body: CHEIO }, eject: { body: CHEIO } } }, { iconoir: { home: ["home"] } }]);
+  assert.deepEqual(iconoir.map((i) => [i.nome, i.variante, i.grupo]), [["home", "contorno", "home"], ["home solid", "preenchido", "home"], ["eject", "contorno", "others"]]);
+  assert.match(iconoir[0].svg, /stroke-width="2"/);
+  // Um "regular" sem traço vai como desenho preenchido, sem perder a forma
+  assert.match(iconoir[2].svg, /fill="currentColor"/);
+  const remix = FONTES.remix.montar([{ width: 24, height: 24, icons: { "home-line": { body: CHEIO }, "home-fill": { body: CHEIO } } }, { remix: { home: ["buildings"] } }]);
+  assert.deepEqual(remix.map((i) => [i.nome, i.variante, i.grupo]), [["home line", "contorno", "buildings"], ["home fill", "preenchido", "buildings"]]);
+});
+
+test("Origem e licença: todo conjunto tem autor (ou o do ícone), licença e links https", async () => {
+  const { ORIGENS } = await import("../public/js/models/iconSets.js");
+  for (const chave of Object.keys(FONTES)) {
+    const origem = ORIGENS[chave];
+    assert.ok(origem, `sem origem: ${chave}`);
+    assert.ok(origem.licenca, `sem licença: ${chave}`);
+    assert.match(origem.site, /^https:\/\//, chave);
+    assert.match(origem.textoLicenca, /^https:\/\//, chave);
+  }
 });
 
 test("Tabler: contorno, preenchido com sufixo, categoria em minúsculas e palavras-chave", () => {

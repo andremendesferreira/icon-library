@@ -192,6 +192,22 @@ function criarClassificador(catLucide) {
     (m) => m[1],
   );
 
+  // Iconify sets (keep versions equal to public/js/models/iconSets.js).
+  // Heroicons and Iconoir have no categories of their own: their base names
+  // (without -solid / -20-solid) go through the same classifier. Remix Icon
+  // has real ones: the folders of the remixicon package.
+  const iconify = async (pkg, version) =>
+    Object.keys((await (await fetch(`https://unpkg.com/@iconify-json/${pkg}@${version}/icons.json`)).json()).icons);
+  const heroicons = [...new Set((await iconify("heroicons", "1.2.3")).map((n) => n.replace(/-(\d+-)?solid$/, "")))];
+  const iconoir = [...new Set((await iconify("iconoir", "1.2.12")).map((n) => n.replace(/-solid$/, "")))];
+  const remixMeta = await (await fetch("https://unpkg.com/remixicon@4.8.0/?meta")).json();
+  const remix = {};
+  for (const { path: file } of remixMeta.files ?? []) {
+    const m = /^\/icons\/([^/]+)\/(.+)\.svg$/.exec(file);
+    if (m) remix[m[2].replace(/-(line|fill)$/, "")] = [m[1].toLowerCase()];
+  }
+  console.log(`\nRemix Icon: ${Object.keys(remix).length} base names in ${new Set(Object.values(remix).flat()).size} folders`);
+
   const classificar = criarClassificador(catLucide);
 
   const processar = (nomes, rotulo) => {
@@ -223,6 +239,8 @@ function criarClassificador(catLucide) {
 
   const f = processar(feather, "Feather");
   const b = processar(bootstrap, "Bootstrap");
+  const h = processar(heroicons, "Heroicons");
+  const i = processar(iconoir, "Iconoir");
 
   const saida = {
     _meta: {
@@ -234,13 +252,18 @@ function criarClassificador(catLucide) {
         '"approximate" comes from keyword rules in the generator — an inference, not ' +
         'official library data. Icons matching no strategy get "others", counted as ' +
         '"uncategorized" in the coverage.',
-      coverage: { feather: f.contagem, bootstrap: b.contagem },
+      coverage: { feather: f.contagem, bootstrap: b.contagem, heroicons: h.contagem, iconoir: i.contagem },
+      remix: "Remix Icon categories are the folders of the remixicon package (official).",
     },
     feather: f.mapa,
     bootstrap: b.mapa,
+    heroicons: h.mapa,
+    iconoir: i.mapa,
+    remix,
   };
 
-  fs.writeFileSync(SAIDA, JSON.stringify(saida, null, 1));
+  // Compact: the file is downloaded by the page (Feather, Bootstrap, Heroicons, Iconoir, Remix)
+  fs.writeFileSync(SAIDA, JSON.stringify(saida));
   const kb = Math.round(fs.statSync(SAIDA).size / 1024);
   console.log(`\nEscrito: ${path.relative(process.cwd(), SAIDA)} (${kb} KB)`);
 })().catch((e) => {

@@ -19,12 +19,14 @@ export class IconController {
   // aoAdicionar(item, svg): botão "+" de um card (envia o ícone ao scratchpad)
   // aoEditar(item, svg): lápis de um card (abre o editor)
   // escolherTamanhoPng(sugerido): pergunta o tamanho do PNG (null = desistiu)
-  constructor(model, view, { aoAdicionar, aoEditar, escolherTamanhoPng }) {
+  constructor(model, view, { aoAdicionar, aoEditar, escolherTamanhoPng, mostrarOrigem }) {
     this.model = model;
     this.view = view;
     this.aoAdicionar = aoAdicionar;
     this.aoEditar = aoEditar;
     this.escolherTamanhoPng = escolherTamanhoPng;
+    // Janela "Origem e licença" do item (views/OrigemView.js)
+    this.mostrarOrigem = mostrarOrigem;
   }
 
   iniciar() {
@@ -356,6 +358,10 @@ export class IconController {
 
   // Opções do menu "⋯" de um card
   async executarMenu(acao, item) {
+    if (acao === "origem") {
+      this.mostrarOrigem?.(item);
+      return;
+    }
     const svg = this.model.svgFinal(item);
     const arquivo = nomeDeArquivo(item.nome);
     const { cor } = this.model.estilo;

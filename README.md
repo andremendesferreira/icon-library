@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Browse, customize and copy icons — free.</strong><br>
-  Lucide · Tabler · Feather · Bootstrap Icons · Emoji, with an SVG editor in the browser.
+  Lucide · Tabler · Feather · Bootstrap Icons · Heroicons · Iconoir · Remix Icon · Emoji, with an SVG editor in the browser.
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 
 ## English
 
-A page for browsing, filtering and copying icons from five sets — **Emoji (Unicode)**, **Lucide**, **Tabler Icons**, **Feather** and **Bootstrap Icons** — to use in menus and interfaces. Click an icon to copy its SVG; right-click to copy the alternative. The pencil on each card opens an **SVG editor** to reshape, recolor and combine icons, and supporters can publish what they make to **Iconlibrary**, the community set.
+A page for browsing, filtering and copying icons from eight sets — **Emoji (Unicode)**, **Lucide**, **Tabler Icons**, **Feather**, **Bootstrap Icons**, **Heroicons**, **Iconoir** and **Remix Icon** — to use in menus and interfaces. Each card's ⋯ menu has **Origin and license**: the set, its author, its license and, for logos, the reminder that the brand belongs to its owner. Click an icon to copy its SVG; right-click to copy the alternative. The pencil on each card opens an **SVG editor** to reshape, recolor and combine icons, and supporters can publish what they make to **Iconlibrary**, the community set.
 
 No framework, no build step and two runtime dependencies on the server (the PostgreSQL driver, for the coffee, Iconlibrary and bug reports, and an SVG→PNG renderer for moderation previews): plain HTML, CSS and JavaScript (ES modules, organized as MVC), served by a small Node.js server.
 
@@ -391,7 +391,7 @@ Icons belong to their authors and are used under their licenses: [Lucide](https:
 
 ## Português
 
-Uma página para navegar, filtrar e copiar ícones de cinco conjuntos — **Emoji (Unicode)**, **Lucide**, **Tabler Icons**, **Feather** e **Bootstrap Icons** — para usar em menus e interfaces. Clique num ícone para copiar o SVG; clique com o botão direito para copiar a alternativa. O lápis de cada card abre um **editor de SVG** para mudar o desenho, as cores e combinar ícones, e os apoiadores podem publicar o que criam na **Iconlibrary**, o conjunto da comunidade.
+Uma página para navegar, filtrar e copiar ícones de oito conjuntos — **Emoji (Unicode)**, **Lucide**, **Tabler Icons**, **Feather**, **Bootstrap Icons**, **Heroicons**, **Iconoir** e **Remix Icon** — para usar em menus e interfaces. O menu ⋯ de cada card tem **Origem e licença**: o conjunto, o autor, a licença e, nos logotipos, o lembrete de que a marca é do dono. Clique num ícone para copiar o SVG; clique com o botão direito para copiar a alternativa. O lápis de cada card abre um **editor de SVG** para mudar o desenho, as cores e combinar ícones, e os apoiadores podem publicar o que criam na **Iconlibrary**, o conjunto da comunidade.
 
 Sem framework, sem build e com duas dependências no servidor (o driver do PostgreSQL, para o café, a Iconlibrary e os relatos de bug, e um renderizador de SVG para PNG, para as prévias da moderação): HTML, CSS e JavaScript puros (módulos ES, organizados em MVC), servidos por um pequeno servidor Node.js.
 

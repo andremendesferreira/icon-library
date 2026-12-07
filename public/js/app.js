@@ -20,6 +20,8 @@ import { ReportController } from "./controllers/ReportController.js";
 import { PngView } from "./views/PngView.js";
 import { MineView } from "./views/MineView.js";
 import { MineController } from "./controllers/MineController.js";
+import { OrigemView } from "./views/OrigemView.js";
+import { FONTES, ORIGENS } from "./models/iconSets.js";
 
 // O idioma vem antes de tudo: as views já nascem com os textos traduzidos
 await carregarIdioma();
@@ -107,10 +109,13 @@ new MineController(new MineView(), {
 // "Reportar bug" no rodapé
 new ReportController(new ReportView(), { avisar }).iniciar();
 
+// "Origem e licença" de cada ícone (menu ⋯ do card)
+const origemView = new OrigemView();
 const iconController = new IconController(iconModel, iconView, {
   aoAdicionar: (item, svg) => scratchpad.adicionar(item, svg),
   aoEditar: (item, svg) => editor.abrir(item, svg),
   escolherTamanhoPng,
+  mostrarOrigem: (item) => origemView.abrir(item, FONTES[item.conjunto], ORIGENS[item.conjunto]),
 });
 iconController.iniciar();
 // Sinônimos do idioma ("lixeira" acha trash): chegam depois da página; uma

@@ -6281,3 +6281,47 @@ html.volta .summary {
 .emoji-copiar button {
   background: var(--cor-superficie);
 }
+
+/* ── Origem e licença (menu ⋯ do card) ───────────────────────────────────── */
+.origin__data {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin: 16px 0;
+  font-size: var(--fs-texto);
+}
+.origin__data dt {
+  color: var(--il-muted);
+}
+.origin__data dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.origin__data a {
+  color: var(--il-blue-dark);
+}
+.origin__brand {
+  border-left: 3px solid var(--cor-borda-forte);
+  padding-left: 12px;
+}
+.card-menu__origem {
+  border-top: 1px solid var(--cor-borda);
+}
+@media (max-width: 420px) {
+  .origin__data {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .origin__data dd {
+    margin-bottom: 8px;
+  }
+}
+.origin__nota {
+  margin: 12px 0 0;
+  font-size: var(--fs-texto);
+  line-height: 1.5;
+  color: var(--il-muted);
+}
+.origin__nota a {
+  color: var(--il-blue-dark);
+}
