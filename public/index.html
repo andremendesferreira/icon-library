@@ -315,6 +315,19 @@
         <input type="checkbox" id="style-decorative" />
         <span data-i18n="style.decorative">Decorative</span>
       </label>
+      <!-- Animação em CSS embutida no SVG copiado (svgTools.comAnimacao); na
+           grade, toca com o mouse em cima -->
+      <label class="customize__field" title="Added to the copied SVG as CSS. In the grid it plays on hover. Stays still for people who ask for reduced motion." data-i18n-attr="title:style.animationTitle">
+        <span data-i18n="style.animation">Animation</span>
+        <select id="style-animation" class="customize__select">
+          <option value="" data-i18n="style.animNone">None</option>
+          <option value="girar" data-i18n="style.animSpin">Spin</option>
+          <option value="pulsar" data-i18n="style.animPulse">Pulse</option>
+          <option value="balancar" data-i18n="style.animWiggle">Wiggle</option>
+          <option value="quicar" data-i18n="style.animBounce">Bounce</option>
+          <option value="desenhar" data-i18n="style.animDraw">Draw</option>
+        </select>
+      </label>
       <button type="button" id="style-reset" class="customize__reset" data-i18n="style.reset">Reset</button>
     </div>
     <div class="variant-filter" id="variant-filter" role="radiogroup" aria-label="Icon style" data-i18n-attr="aria-label:filter.variant" hidden>

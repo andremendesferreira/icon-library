@@ -274,7 +274,7 @@ export class IconController {
       aoMenu: (acao, item) => this.executarMenu(acao, item),
       // O editor abre com a cor do texto (currentColor), não com a cor
       // escolhida na página: a cor se escolhe lá dentro, por forma
-      aoEditar: (item) => this.aoEditar(item, this.parado(item, this.model.svgFinal(item, { semCor: true }))),
+      aoEditar: (item) => this.aoEditar(item, this.parado(item, this.model.svgFinal(item, { semCor: true, semAnimacao: true }))),
       // Conjunto sem nenhum ícone (Iconlibrary no começo): mensagem própria
       vazio: this.model.itens.length ? null : this.model.fonteExibida?.vazio,
       semResultado: this.semResultado(),
@@ -385,7 +385,7 @@ export class IconController {
       const baixando =
         item.tipo === "emoji"
           ? baixarPngDeEmoji(item.char, tamanho, arquivo)
-          : baixarPngDeSvg(congelarAnimacao(svg), tamanho, cor || COR_PNG, arquivo);
+          : baixarPngDeSvg(congelarAnimacao(this.model.svgFinal(item, { semAnimacao: true })), tamanho, cor || COR_PNG, arquivo);
       baixando.then(
         () => this.view.mostrarToast(t("toast.downloadingPng", { file: `${arquivo}.png`, size: tamanho })),
         () => this.view.mostrarToast(t("toast.pngFailed")),

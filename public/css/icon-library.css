@@ -6325,3 +6325,19 @@ html.volta .summary {
 .origin__nota a {
   color: var(--il-blue-dark);
 }
+
+/* ── Animação (controle de estilo) ───────────────────────────────────────── */
+.customize__select {
+  font: inherit;
+  font-size: var(--fs-texto);
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.customize__select:focus-visible {
+  outline: 2px solid var(--il-blue);
+  outline-offset: 2px;
+}

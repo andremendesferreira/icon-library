@@ -1,5 +1,6 @@
 import { comIdsUnicos, escapar } from "./html.js";
 import { congelarAnimacao } from "../models/animacao.js";
+import { comAnimacao } from "../models/svgTools.js";
 import { lista, numero, t } from "../i18n/i18n.js";
 
 const porId = (id) => document.getElementById(id);
@@ -49,6 +50,7 @@ export class IconView {
   corValor = porId("style-color-value");
   estiloRestaurar = porId("style-reset");
   decorativo = porId("style-decorative");
+  animacao = porId("style-animation");
   toastTimer = null;
 
   // Itens da grade atual, na ordem dos cards (data-i aponta para cá)
@@ -138,6 +140,7 @@ export class IconView {
     );
     this.cor.addEventListener("input", () => acao({ cor: this.cor.value }));
     this.decorativo.addEventListener("change", () => acao({ decorativo: this.decorativo.checked }));
+    this.animacao.addEventListener("change", () => acao({ animacao: this.animacao.value || null }));
   }
 
   aoRestaurarEstilo(acao) {
@@ -250,8 +253,9 @@ export class IconView {
   }
 
   // ── Personalização (tamanho, traço, cor) ───────────────────────────────────
-  mostrarEstilo({ tamanho, traco, cor, decorativo }) {
+  mostrarEstilo({ tamanho, traco, cor, decorativo, animacao }) {
     this.decorativo.checked = Boolean(decorativo);
+    this.animacao.value = animacao ?? "";
     this.tamanho.value = tamanho;
     this.tamanhoValor.textContent = `${tamanho}px`;
     this.traco.value = traco;
@@ -502,18 +506,23 @@ export class IconView {
     this.ligarBuscaFixa();
     // Ícones animados tocam com o mouse em cima ou com o foco do teclado
     const trocar = (evento, tocar) => {
-      const card = evento.target?.closest?.(".emoji-card--animado");
+      const card = evento.target?.closest?.(".emoji-card");
       // relatedTarget fora da página: o SVG que acabou de ser trocado
       if (!card || card.contains(evento.relatedTarget) || (evento.relatedTarget && !evento.relatedTarget.isConnected)) return;
       const item = this.itensGrade[Number(card.dataset.i)];
       const lugar = card.querySelector(".svg-icon");
       if (!item || !lugar) return;
+      // Sem animação própria nem escolhida, nada a tocar
+      const escolhida = this.animacao.value;
+      if (!item.animado && !escolhida && card.dataset.tocando !== "1") return;
       // A troca do SVG embaixo do ponteiro dispara novos over/out: só muda
       // quando o estado muda de verdade
       if (tocar === (card.dataset.tocando === "1")) return;
       if (tocar && menosMovimento()) return;
       card.dataset.tocando = tocar ? "1" : "";
-      lugar.innerHTML = comIdsUnicos(tocar ? item.svg : congelarAnimacao(item.svg));
+      const parado = item.animado ? congelarAnimacao(item.svg) : item.svg;
+      const tocando = item.animado ? item.svg : comAnimacao(item.svg, escolhida);
+      lugar.innerHTML = comIdsUnicos(tocar ? tocando : parado);
     };
     this.container.addEventListener("pointerover", (evento) => trocar(evento, true));
     this.container.addEventListener("pointerout", (evento) => trocar(evento, false));

@@ -162,8 +162,12 @@ export class IconModel {
   // SVG do item com o estilo escolhido: o que vai para a cópia, o download
   // e o scratchpad
   // semCor: mantém currentColor (o que vai para o editor)
-  svgFinal(item, { semCor = false } = {}) {
-    return aplicarEstilo(svgDoItem(item), semCor ? { ...this.estilo, cor: null } : this.estilo);
+  // semAnimacao: sem a animação em CSS (editor e PNG, que são quadros parados)
+  svgFinal(item, { semCor = false, semAnimacao = false } = {}) {
+    const estilo = { ...this.estilo };
+    if (semCor) estilo.cor = null;
+    if (semAnimacao) estilo.animacao = null;
+    return aplicarEstilo(svgDoItem(item), estilo);
   }
 
   emCache(chave) {
