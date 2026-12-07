@@ -18,7 +18,17 @@ export const VERSOES = {
   remix: "1.2.10", // @iconify-json/ri (Remix Icon 4.8.0)
   linemd: "1.2.16", // @iconify-json/line-md (Line MD 3.0.5): animados
   spinners: "1.2.4", // @iconify-json/svg-spinners: animados
+  phosphor: "1.2.2", // @iconify-json/ph (Phosphor 2.1.1; tags de @phosphor-icons/core)
 };
+
+// Filtro de variante de um conjunto: valor (item.variante), o texto do botão
+// (chave do i18n) e o nome no endereço (?style=). Bootstrap, Tabler e os
+// demais usam contorno/preenchido; o Phosphor, os seis pesos.
+export const VARIANTES_PADRAO = [
+  { valor: "contorno", rotulo: "filter.outline", url: "outline" },
+  { valor: "preenchido", rotulo: "filter.filled", url: "filled" },
+];
+const PESOS_PHOSPHOR = ["regular", "thin", "light", "bold", "fill", "duotone"];
 
 // Quem fez cada conjunto e sob que licença: mostrado em "Origem e licença" no
 // menu de cada card e na página de Licenças
@@ -32,6 +42,7 @@ export const ORIGENS = {
   iconoir: { autor: "Luca Burgio", licenca: "MIT", site: "https://iconoir.com", textoLicenca: "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE" },
   remix: { autor: "Remix Design", licenca: "Apache-2.0", site: "https://remixicon.com", textoLicenca: "https://github.com/Remix-Design/RemixIcon/blob/master/License" },
   linemd: { autor: "Vjacheslav Trushkin", licenca: "MIT", site: "https://github.com/cyberalien/line-md", textoLicenca: "https://github.com/cyberalien/line-md/blob/main/license.txt" },
+  phosphor: { autor: "Phosphor Icons (Helena Zhang, Tobias Fried)", licenca: "MIT", site: "https://phosphoricons.com", textoLicenca: "https://github.com/phosphor-icons/core/blob/main/LICENSE" },
   spinners: { autor: "Utkarsh Verma", licenca: "MIT", site: "https://github.com/n3r4zzurr0/svg-spinners", textoLicenca: "https://github.com/n3r4zzurr0/svg-spinners/blob/main/LICENSE" },
   iconlibrary: { autor: null, licenca: "MIT", site: "https://iconlibrary.io", textoLicenca: "https://github.com/andremendesferreira/icon-library/blob/main/LICENSE" },
 };
@@ -318,6 +329,35 @@ export const FONTES = {
           nome: nome.replace(/-/g, " "),
           variante: nome.endsWith("-fill") ? "preenchido" : "contorno",
           grupo: categoriaDe(categorias, "remix", base),
+        };
+      }),
+  },
+  // Phosphor (MIT): cada ícone em seis pesos (regular, thin, light, bold,
+  // fill, duotone), desenhados como preenchimento. Abre no peso regular;
+  // o filtro troca o peso. Tags e categorias vêm de json/ (npm run tags e
+  // npm run generate, lidos de @phosphor-icons/core)
+  phosphor: {
+    rotulo: "Phosphor",
+    temCor: true,
+    temVariantes: true,
+    variantes: PESOS_PHOSPHOR.map((peso) => ({ valor: peso, rotulo: `filter.weight.${peso}`, url: peso })),
+    varianteInicial: "regular",
+    rotuloGrupo: "categories.all",
+    rotuloGrupoAlternativo: "letters.all",
+    url: [
+      iconify("ph", VERSOES.phosphor),
+      { endereco: "json/icons-categories.json", opcional: true },
+      TAGS_LOCAIS,
+    ],
+    montar: ([dados, categorias, tags]) =>
+      doIconify(dados, (nome) => {
+        const peso = /-(thin|light|bold|fill|duotone)$/.exec(nome)?.[1] ?? "regular";
+        const base = peso === "regular" ? nome : nome.slice(0, -(peso.length + 1));
+        return {
+          nome: peso === "regular" ? base.replace(/-/g, " ") : `${base.replace(/-/g, " ")} ${peso}`,
+          variante: peso,
+          tags: tags?.phosphor?.[base] ?? [],
+          grupo: categoriaDe(categorias, "phosphor", base),
         };
       }),
   },

@@ -73,12 +73,13 @@ Icon packages, pinned to the versions the site uses (one SVG per icon, named in 
 - Heroicons (MIT): https://unpkg.com/heroicons@2.2.0/24/outline/<name>.svg (also /24/solid/, /20/solid/ and /16/solid/) — e.g. home
 - Iconoir (MIT): https://unpkg.com/iconoir@7.12.2/icons/regular/<name>.svg (also /icons/solid/) — e.g. home
 - Remix Icon (Apache-2.0): https://unpkg.com/@iconify-json/ri@1.2.10/icons.json has every icon (`icons["home-line"].body`, 24×24 grid); names end in -line or -fill
+- Phosphor (MIT): https://unpkg.com/@phosphor-icons/core@2.1.1/assets/regular/<name>.svg (also thin, light, bold, fill and duotone folders, with the weight in the file name: house-bold.svg) — e.g. house
 - Line MD (MIT, animated): https://unpkg.com/@iconify-json/line-md@1.2.16/icons.json (SMIL animations inside the SVG; most draw themselves once, names ending in -loop repeat)
 - SVG Spinners (MIT, animated loading indicators): https://unpkg.com/@iconify-json/svg-spinners@1.2.4/icons.json
 
-To let the user browse, link a search: `https://iconlibrary.io/?q=<words>` searches every set at once, and `https://iconlibrary.io/?set=lucide&q=<words>` only one (sets: `lucide`, `tabler`, `feather`, `bootstrap`, `heroicons`, `iconoir`, `remix`, `linemd`, `spinners`, `emoji`, `iconlibrary`, or `all`).
+To let the user browse, link a search: `https://iconlibrary.io/?q=<words>` searches every set at once, and `https://iconlibrary.io/?set=lucide&q=<words>` only one (sets: `lucide`, `tabler`, `feather`, `bootstrap`, `heroicons`, `iconoir`, `remix`, `phosphor`, `linemd`, `spinners`, `emoji`, `iconlibrary`, or `all`).
 
-When you base an icon on one of these, keep the license notice of its set (Lucide: ISC; Tabler Icons, Feather, Bootstrap Icons, Heroicons, Iconoir, Line MD and SVG Spinners: MIT; Remix Icon: Apache-2.0). Logos in any set are trademarks of their owners: the icon license covers the drawing, not the brand.
+When you base an icon on one of these, keep the license notice of its set (Lucide: ISC; Tabler Icons, Feather, Bootstrap Icons, Heroicons, Iconoir, Phosphor, Line MD and SVG Spinners: MIT; Remix Icon: Apache-2.0). Logos in any set are trademarks of their owners: the icon license covers the drawing, not the brand.
 
 ## What the user can do with the link
 

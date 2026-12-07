@@ -163,5 +163,8 @@ test("Versões: fixas no site e iguais no gerador de categorias", () => {
   assert.ok(tags.includes(`feather: "${VERSOES.feather}"`), "generate-icon-tags.js: versão do Feather");
   assert.ok(tags.includes(`bootstrap: "${VERSOES.bootstrap}"`), "generate-icon-tags.js: versão do Bootstrap");
   const gerado = JSON.parse(readFileSync(new URL("../public/json/icons-tags.json", import.meta.url), "utf8"));
-  assert.deepEqual(gerado.versoes, { feather: VERSOES.feather, bootstrap: VERSOES.bootstrap }, "rode npm run tags");
+  // Phosphor: as tags vêm de @phosphor-icons/core 2.1.1, a mesma versão do
+  // desenho em @iconify-json/ph (VERSOES.phosphor é a do pacote do Iconify)
+  assert.deepEqual(gerado.versoes, { feather: VERSOES.feather, bootstrap: VERSOES.bootstrap, phosphor: "2.1.1" }, "rode npm run tags");
+  assert.equal(VERSOES.phosphor, "1.2.2", "trocou a versão do Phosphor: confira a do core em generate-icon-tags.js");
 });

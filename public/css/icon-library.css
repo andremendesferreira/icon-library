@@ -6341,3 +6341,18 @@ html.volta .summary {
   outline: 2px solid var(--il-blue);
   outline-offset: 2px;
 }
+
+/* Filtro com muitas variantes (pesos do Phosphor): pílulas soltas que quebram
+   linha no celular, em vez de um bloco único que passaria da tela */
+.variant-filter--muitas {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.variant-filter--muitas label span,
+.variant-filter--muitas label:first-child span,
+.variant-filter--muitas label:last-child span {
+  border-radius: 999px;
+}
+.variant-filter--muitas label + label span {
+  border-left: 1px solid var(--cor-borda-forte);
+}

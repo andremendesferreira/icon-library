@@ -155,7 +155,8 @@ export class IconController {
     const parametros = new URLSearchParams(location.search);
     // ?set=lucide, ?set=lucide,bootstrap ou ?set=all
     const pedido = this.model.escolha((parametros.get("set") ?? "").split(SEPARADOR));
-    this.view.variante = { outline: "contorno", filled: "preenchido" }[parametros.get("style")] ?? "todos";
+    // ?style= depende das variantes do conjunto: vale quando ele aparecer
+    this.estiloPedido = parametros.get("style");
     const busca = parametros.get("q") || "";
     this.view.busca = busca;
     if (pedido) {
@@ -196,8 +197,7 @@ export class IconController {
     const busca = this.view.busca.trim();
     if (busca) parametros.set("q", busca);
     // O conjunto escolhido, não o exibido: este ainda pode estar carregando
-    const comVariantes = this.model.fontes[this.model.fonteAtual]?.temVariantes;
-    const estilo = comVariantes ? { contorno: "outline", preenchido: "filled" }[this.view.variante] : null;
+    const estilo = this.model.variantesDe(this.model.fonteAtual).find((v) => v.valor === this.view.variante)?.url;
     if (estilo) parametros.set("style", estilo);
     // A vírgula de ?set=lucide,bootstrap fica legível no endereço
     const consulta = parametros.toString().replace(/%2C/gi, SEPARADOR);
@@ -232,7 +232,15 @@ export class IconController {
       if (chave !== model.fonteAtual) return;
 
       model.exibir(chave, dados);
-      view.mostrarFiltroVariante(model.temVariantes);
+      // Variante pedida no endereço (?style=) vale na primeira vez; ao trocar
+      // de conjunto, a escolhida segue se existir nele, senão a inicial dele
+      // Só um conjunto exibido tem filtro; "todos" e combinações, não
+      const variantes = model.temVariantes ? model.variantesDe(chave) : [];
+      const pedida = variantes.find((v) => v.url === this.estiloPedido)?.valor;
+      this.estiloPedido = null;
+      const atual = view.variante;
+      const inicial = model.fontes[chave]?.varianteInicial ?? "todos";
+      view.mostrarFiltroVariante(variantes, pedida ?? (variantes.some((v) => v.valor === atual) ? atual : inicial));
       view.habilitarEstilo(model.personalizavel);
       view.renderGrupos(model.contarGrupos());
       view.renderResumo(model.resumo());

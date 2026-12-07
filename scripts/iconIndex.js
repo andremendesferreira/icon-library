@@ -11,7 +11,7 @@
  *   Feather,   public/json/icons-categories.json (names) and
  *   Bootstrap  public/json/icons-tags.json (keywords)
  *   Heroicons, Iconoir, Remix Icon: base names from icons-categories.json
- *              (no keywords)
+ *              (no keywords); Phosphor with its keywords
  *   Iconlibrary the approved community icons (name and categories)
  *
  * Lucide is required: without it most candidates would look dead, so a failed
@@ -55,7 +55,7 @@ async function buildIndex({ fetchJson = defaultFetchJson, community = async () =
   try {
     tags = readLocal("icons-tags.json");
   } catch {}
-  for (const set of ["feather", "bootstrap", "heroicons", "iconoir", "remix"])
+  for (const set of ["feather", "bootstrap", "heroicons", "iconoir", "remix", "phosphor"])
     for (const name of Object.keys(categories[set] || {})) items.push(entry(name, tags[set]?.[name]));
 
   try {

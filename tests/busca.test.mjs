@@ -133,7 +133,7 @@ test("filtrar: contorno ou preenchido só nos conjuntos com as duas versões", (
 
 test("Bootstrap e Tabler têm contorno e preenchido para filtrar", () => {
   // A leitura do sprite do Bootstrap (montar) usa o DOMParser do navegador: conferida no navegador
-  assert.deepEqual(Object.keys(FONTES).filter((chave) => FONTES[chave].temVariantes), ["tabler", "bootstrap", "heroicons", "iconoir", "remix", "linemd"]);
+  assert.deepEqual(Object.keys(FONTES).filter((chave) => FONTES[chave].temVariantes), ["tabler", "bootstrap", "heroicons", "iconoir", "remix", "phosphor", "linemd"]);
 });
 
 // Conjuntos do Iconify (icons.json com o corpo de cada SVG)
@@ -179,6 +179,20 @@ test("Line MD e SVG Spinners: marcados como animados; o filled é a variante pre
   assert.ok(temAnimacao(anima) && !temAnimacao(CHEIO));
   // Sem DOMParser (Node), volta como está; o congelamento é conferido no navegador
   assert.equal(congelarAnimacao(anima, null), anima);
+});
+
+test("Phosphor: seis pesos como variantes, abre no regular, tags e categorias pelo nome-base", async () => {
+  const { IconModel } = await import("../public/js/models/IconModel.js");
+  const icons = Object.fromEntries(["house", "house-thin", "house-light", "house-bold", "house-fill", "house-duotone"].map((n) => [n, { body: CHEIO }]));
+  const itens = FONTES.phosphor.montar([{ width: 256, height: 256, icons }, { phosphor: { house: ["system"] } }, { phosphor: { house: ["homes"] } }]);
+  assert.deepEqual(itens.map((i) => [i.nome, i.variante]), [["house", "regular"], ["house thin", "thin"], ["house light", "light"], ["house bold", "bold"], ["house fill", "fill"], ["house duotone", "duotone"]]);
+  assert.ok(itens.every((i) => i.grupo === "system" && i.tags[0] === "homes"));
+  assert.match(itens[0].svg, /viewBox="0 0 256 256"/);
+  const model = new IconModel();
+  assert.deepEqual(model.variantesDe("phosphor").map((v) => v.url), ["regular", "thin", "light", "bold", "fill", "duotone"]);
+  assert.equal(FONTES.phosphor.varianteInicial, "regular");
+  assert.deepEqual(model.variantesDe("bootstrap").map((v) => v.url), ["outline", "filled"]);
+  assert.deepEqual(model.variantesDe("lucide"), []);
 });
 
 test("Origem e licença: todo conjunto tem autor (ou o do ícone), licença e links https", async () => {

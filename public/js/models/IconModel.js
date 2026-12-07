@@ -1,4 +1,4 @@
-import { FONTES, VERSOES } from "./iconSets.js";
+import { FONTES, VARIANTES_PADRAO, VERSOES } from "./iconSets.js";
 import { detectarGlifos, glifosGuardados } from "./glyphDetector.js";
 import { ESTILO_PADRAO, aplicarEstilo } from "./svgTools.js";
 import { IDIOMAS, expandir, prepararSinonimos } from "./sinonimos.js";
@@ -339,6 +339,13 @@ export class IconModel {
   // "preenchido". Os outros conjuntos ignoram.
   get temVariantes() {
     return Boolean(this.fonteExibida?.temVariantes);
+  }
+
+  // As opções do filtro de variante do conjunto: contorno/preenchido ou as
+  // do próprio conjunto (os pesos do Phosphor)
+  variantesDe(chave) {
+    const fonte = this.fontes[chave];
+    return fonte?.temVariantes ? (fonte.variantes ?? VARIANTES_PADRAO) : [];
   }
 
   // [grupo, itens] dos itens que passam pelos filtros. A busca vale para o

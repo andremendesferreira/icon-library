@@ -80,12 +80,22 @@ export class IconView {
   }
 
   set variante(valor) {
-    const opcao = this.filtroVariante.querySelector(`input[value="${valor}"]`) ?? this.filtroVariante.querySelector("input");
+    const opcao = this.filtroVariante.querySelector(`input[value="${CSS.escape(valor)}"]`) ?? this.filtroVariante.querySelector("input");
     opcao.checked = true;
   }
 
-  mostrarFiltroVariante(visivel) {
-    this.filtroVariante.hidden = !visivel;
+  // variantes: [{ valor, rotulo }] do conjunto (vazio esconde o filtro);
+  // escolhida: a que fica marcada ("todos" quando não é uma delas)
+  mostrarFiltroVariante(variantes, escolhida = this.variante) {
+    this.filtroVariante.hidden = !variantes.length;
+    if (!variantes.length) return;
+    // Muitas opções (os pesos do Phosphor): pílulas soltas, que quebram linha
+    this.filtroVariante.classList.toggle("variant-filter--muitas", variantes.length > 2);
+    const opcoes = [{ valor: "todos", rotulo: "filter.all" }, ...variantes];
+    const marcar = opcoes.some((o) => o.valor === escolhida) ? escolhida : "todos";
+    this.filtroVariante.innerHTML = opcoes
+      .map(({ valor, rotulo }) => `<label><input type="radio" name="variant" value="${escapar(valor)}"${valor === marcar ? " checked" : ""} /><span>${escapar(t(rotulo))}</span></label>`)
+      .join("");
   }
 
   // Emojis que a fonte deste aparelho não desenha ficam sempre escondidos:

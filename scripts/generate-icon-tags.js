@@ -8,14 +8,17 @@
  *
  * Run by hand (npm run tags) when a set version changes in
  * public/js/models/iconSets.js; the versions here must match.
+ * Phosphor's tags and categories come from @phosphor-icons/core, whose list
+ * of icons is an ES module: it is read as text (never run) by
+ * iconesDoPhosphor.
  * Writes public/json/icons-tags.json: { versoes, feather: {name: [tags]},
- * bootstrap: {name: [tags]} }.
+ * bootstrap: {name: [tags]}, phosphor: {name: [tags]} }.
  */
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 
-const VERSOES = { feather: "4.29.2", bootstrap: "1.13.2" };
+const VERSOES = { feather: "4.29.2", bootstrap: "1.13.2", phosphor: "2.1.1" };
 const SAIDA = path.join(__dirname, "..", "public", "json", "icons-tags.json");
 
 async function baixar(url) {
@@ -55,6 +58,35 @@ function tagsDoCabecalho(texto) {
   return tags.filter(Boolean);
 }
 
+// Phosphor icons from the text of @phosphor-icons/core/dist/index.mjs:
+// [{ name, tags, categories }]. The file is parsed, not executed: the
+// categories are an enum (i.ARROWS = "arrows") used as e.ARROWS in each icon.
+function lerPhosphor(texto) {
+  const enumDe = (letra) => {
+    const mapa = {};
+    const bloco = new RegExp(`${letra} = /\\* @__PURE__ \\*/ \\(\\(i\\) => \\(([\\s\\S]*?)\\)\\)\\(${letra} \\|\\| \\{\\}\\)`).exec(texto)?.[1] ?? "";
+    for (const [, chave, valor] of bloco.matchAll(/i\.(\w+) = "([^"]+)"/g)) mapa[chave] = valor;
+    return mapa;
+  };
+  const categorias = enumDe("e");
+  const icones = [];
+  for (const bloco of texto.matchAll(/\{\s*name: "[^"]+",[\s\S]*?\n {2}\}/g)) {
+    const corpo = bloco[0];
+    const name = /name: "([^"]+)"/.exec(corpo)?.[1];
+    // Conteúdo entre os colchetes de "tags: [...]" ou "categories: [...]"
+    const lista = (campo) => new RegExp(`${campo}: \\[([\\s\\S]*?)\\]`).exec(corpo)?.[1] ?? "";
+    const tags = [...lista("tags").matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+    const cats = [...lista("categories").matchAll(/e\.(\w+)/g)].map((m) => categorias[m[1]]).filter(Boolean);
+    if (name) icones.push({ name, tags, categories: cats });
+  }
+  return icones;
+}
+
+async function iconesDoPhosphor(versao = VERSOES.phosphor) {
+  const texto = (await baixar(`https://unpkg.com/@phosphor-icons/core@${versao}/dist/index.mjs`)).toString("utf8");
+  return lerPhosphor(texto);
+}
+
 async function main() {
   const feather = JSON.parse(
     (await baixar(`https://cdn.jsdelivr.net/gh/feathericons/feather@v${VERSOES.feather}/src/tags.json`)).toString("utf8"),
@@ -67,9 +99,15 @@ async function main() {
     const tags = tagsDoCabecalho(conteudo.toString("utf8"));
     if (tags.length) bootstrap[icone] = tags;
   }
+  const phosphor = {};
+  for (const icone of await iconesDoPhosphor()) {
+    // "*new*" and "*updated*" mark changes in a release, not words to search
+    const tags = icone.tags.filter((t) => !t.startsWith("*"));
+    if (tags.length) phosphor[icone.name] = tags;
+  }
   const ordenado = (obj) => Object.fromEntries(Object.entries(obj).sort(([a], [b]) => a.localeCompare(b, "en")));
-  fs.writeFileSync(SAIDA, JSON.stringify({ versoes: VERSOES, feather: ordenado(feather), bootstrap: ordenado(bootstrap) }) + "\n");
-  console.log(`${Object.keys(feather).length} Feather and ${Object.keys(bootstrap).length} Bootstrap icons with tags → ${path.relative(process.cwd(), SAIDA)}`);
+  fs.writeFileSync(SAIDA, JSON.stringify({ versoes: VERSOES, feather: ordenado(feather), bootstrap: ordenado(bootstrap), phosphor: ordenado(phosphor) }) + "\n");
+  console.log(`${Object.keys(feather).length} Feather, ${Object.keys(bootstrap).length} Bootstrap and ${Object.keys(phosphor).length} Phosphor icons with tags → ${path.relative(process.cwd(), SAIDA)}`);
 }
 
 if (require.main === module)
@@ -78,4 +116,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { lerTar, tagsDoCabecalho };
+module.exports = { iconesDoPhosphor, lerPhosphor, lerTar, tagsDoCabecalho };

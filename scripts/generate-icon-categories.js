@@ -207,6 +207,11 @@ function criarClassificador(catLucide) {
     if (m) remix[m[2].replace(/-(line|fill)$/, "")] = [m[1].toLowerCase()];
   }
   console.log(`\nRemix Icon: ${Object.keys(remix).length} base names in ${new Set(Object.values(remix).flat()).size} folders`);
+  // Phosphor has its own categories (@phosphor-icons/core, read as text)
+  const { iconesDoPhosphor } = require("./generate-icon-tags.js");
+  const phosphor = {};
+  for (const icone of await iconesDoPhosphor()) phosphor[icone.name] = icone.categories.length ? icone.categories : ["others"];
+  console.log(`Phosphor: ${Object.keys(phosphor).length} icons`);
 
   const classificar = criarClassificador(catLucide);
 
@@ -260,6 +265,7 @@ function criarClassificador(catLucide) {
     heroicons: h.mapa,
     iconoir: i.mapa,
     remix,
+    phosphor,
   };
 
   // Compact: the file is downloaded by the page (Feather, Bootstrap, Heroicons, Iconoir, Remix)

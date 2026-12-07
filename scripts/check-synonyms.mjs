@@ -26,7 +26,7 @@ if (versaoTabler) {
 }
 const categorias = ler("public/json/icons-categories.json");
 const tagsLocais = ler("public/json/icons-tags.json");
-for (const conjunto of ["feather", "bootstrap", "heroicons", "iconoir", "remix"])
+for (const conjunto of ["feather", "bootstrap", "heroicons", "iconoir", "remix", "phosphor"])
   for (const nome of Object.keys(categorias[conjunto])) itens.push({ nome, tags: tagsLocais[conjunto]?.[nome] ?? [] });
 
 // Same rule as the page for dictionary terms (acertoDoSinonimo in
