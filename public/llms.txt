@@ -62,6 +62,22 @@ Only produce base64url if you can encode it exactly; otherwise URL-encode the JS
 
 Bootstrap Icons use a different style: `viewBox="0 0 16 16"`, `fill="currentColor"`, filled shapes, no stroke.
 
+## Find and use an icon with the API (no guessing names)
+
+Read-only, no key, open to any site (CORS). Every set of the site, with the same names the page shows.
+
+- Search: `GET https://iconlibrary.io/api/search?q=<words>`
+  - `set=lucide,tabler` (optional; keys from /api/sets), `style=outline` (a variant: outline, filled; Phosphor: regular, thin, light, bold, fill, duotone), `limit=1–100` (default 30), `svg=1` to include the SVG text
+  - `lang=pt-BR` (or es, fr, de, ru, zh-CN, ja) also matches words in that language: `q=lixeira&lang=pt-BR` finds trash
+  - Answer: `{ query, total, results: [{ id, set, name, variant?, animated?, tags, svg_url, page_url, license: { name, url, author, project } }] }`; emoji results have `char` instead of `svg_url`
+- Sets, variants and licenses: `GET https://iconlibrary.io/api/sets`
+- An icon as a file, styled in the address: `GET https://iconlibrary.io/icon/<set>/<name>.svg?size=32&stroke=1.5&color=%23e11d48&anim=spin&decorative=1`
+  - `<name>` is the `id` after the slash (spaces become hyphens: "home mini" → `home-mini`)
+  - `size` 8–1024 (default 24), `stroke` 0.25–4 (stroke sets only), `color` a hex (`%23` for #) or a color name (default currentColor), `anim` spin, pulse, wiggle, bounce or draw (CSS inside the SVG; still under reduced motion), `decorative=1` adds aria-hidden
+  - Use it directly in `<img src>` or download it; the file carries a comment with its set and license
+
+Keep the license notice of the set when you redistribute icons (each result says which). Logos in any set are trademarks of their owners.
+
 ## Start from a real icon
 
 Icon packages, pinned to the versions the site uses (one SVG per icon, named in kebab-case):

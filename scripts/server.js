@@ -59,6 +59,7 @@ const { createResponseCache } = require("./cache");
 const { createSearchMisses, postgresStore: searchMissesStore } = require("./searchMisses");
 const { LANGS: SYNONYM_LANGS, SynonymError, createSynonymLearning, postgresStore: synonymsStore, readDictionary } = require("./synonymLearning");
 const { createIconIndex } = require("./iconIndex");
+const { createCatalog, styleFromQuery, importPublic } = require("./catalog");
 const { ENFORCED: CSP_ENFORCED, PAGES_REPORT_ONLY: CSP_REPORT_ONLY, createCspReports, strictPolicyFor } = require("./csp");
 const { PreviewError, previewAvailable, previewSize, renderPngIsolated } = require("./preview");
 const { DEFAULT: DEFAULT_LANG, dictionary, homeLang, localizeHome } = require("./homeLang");
@@ -220,6 +221,9 @@ const LIMITS = {
   "/api/reviews/auth": 20,
   "/api/search-misses": 40,
   "/api/csp-report": 60,
+  // The public API for assistants and programs (scripts/catalog.js)
+  "/api/search": 600,
+  "/icon": 3000,
   admin: 30,
 };
 const WINDOW = 15 * 60 * 1000;
@@ -829,8 +833,99 @@ async function handleCspReport(req, res, ctx) {
   return send(req, res, 204, { "Cache-Control": "no-store" });
 }
 
+// ── Public API: search and icons for AI assistants and programs ────────────
+//   GET /api/sets                        the sets, their licenses and variants
+//   GET /api/search?q=&set=&style=&limit=&lang=&svg=1
+//   GET /icon/<set>/<name>.svg?size=&stroke=&color=&anim=&decorative=1
+// Read-only and open to any site (CORS *); described in public/llms.txt
+const API_HEADERS = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" };
+
+function sendPublicJson(req, res, status, body) {
+  send(req, res, status, { ...API_HEADERS, "Content-Type": "application/json; charset=utf-8" }, JSON.stringify(body));
+}
+
+function licenseOf(set) {
+  const o = set?.license;
+  return o ? { name: o.licenca, url: o.textoLicenca, author: o.autor, project: o.site } : null;
+}
+
+function describeIcon(item, sets, site, withSvg) {
+  const set = sets[item.set];
+  return {
+    id: `${item.set}/${item.slug}`,
+    set: item.set,
+    set_label: set?.label ?? item.set,
+    name: item.name,
+    ...(item.variant && { variant: item.variant }),
+    ...(item.animated && { animated: true }),
+    tags: item.tags.slice(0, 12),
+    ...(item.char ? { char: item.char } : { svg_url: `${site}/icon/${item.set}/${item.slug}.svg` }),
+    ...(withSvg && item.svg && { svg: item.svg }),
+    page_url: `${site}/?set=${item.set}&q=${encodeURIComponent(item.name)}`,
+    license: licenseOf(set),
+    ...(item.author && { author: item.author }),
+  };
+}
+
+async function handlePublicApi(req, res, url, ctx) {
+  if (req.method !== "GET" && req.method !== "HEAD") return sendJson(req, res, 405, { error: "method" });
+  if (!ctx.limit(`/api/search ${clientIp(req)}`, LIMITS["/api/search"])) return sendJson(req, res, 429, { error: "too_many" });
+  try {
+    const { sets } = await ctx.catalog.get();
+    if (url === "/api/sets")
+      return sendPublicJson(req, res, 200, {
+        sets: Object.values(sets).map((set) => ({ key: set.key, label: set.label, variants: set.variants, stroke: set.stroke, license: licenseOf(set) })),
+      });
+    const params = new URL(req.url, "http://localhost").searchParams;
+    const q = params.get("q") ?? "";
+    if (!q.trim()) return sendPublicJson(req, res, 400, { error: "missing_q", hint: "GET /api/search?q=house&set=lucide" });
+    const wanted = (params.get("set") ?? "").split(",").map((k) => k.trim()).filter((k) => sets[k]);
+    // Only a known language reaches the dictionaries (a file name per language)
+    const lang = SYNONYM_LANGS.includes(params.get("lang")) ? params.get("lang") : null;
+    const { total, results } = await ctx.catalog.search({ q, sets: wanted, style: params.get("style"), limit: params.get("limit"), lang });
+    const site = siteUrl(req);
+    const withSvg = params.get("svg") === "1" || params.get("svg") === "true";
+    return sendPublicJson(req, res, 200, { query: q, total, results: results.map((item) => describeIcon(item, sets, site, withSvg)) });
+  } catch (err) {
+    console.error("[catalog]", err.message);
+    return sendJson(req, res, 503, { error: "unavailable" });
+  }
+}
+
+// /icon/<set>/<name>.svg: the icon with the style in the address. Served
+// with a policy that runs nothing (no scripts, only the inline CSS of an
+// animation), so even a bad upstream file could not act on this origin.
+async function serveIcon(req, res, url, ctx) {
+  const m = /^\/icon\/([a-z0-9-]+)\/([a-z0-9-]+)\.svg$/.exec(url);
+  if (!m) return sendText(req, res, 404, "Not found");
+  if (!ctx.limit(`/icon ${clientIp(req)}`, LIMITS["/icon"])) return sendText(req, res, 429, "Too many requests");
+  try {
+    const found = await ctx.catalog.icon(m[1], m[2]);
+    if (!found?.item.svg) return sendText(req, res, 404, "Not found");
+    const { aplicarEstilo } = await importPublic("svgTools.js");
+    const estilo = styleFromQuery(new URL(req.url, "http://localhost").searchParams);
+    if (!found.set?.stroke) estilo.traco = 2;
+    const license = licenseOf(found.set);
+    // Credit inside the file; "--" cannot appear inside an XML comment
+    const part = (text) => String(text ?? "").replace(/-{2,}/g, "-");
+    const credit = license ? `<!-- ${part(found.set.label)} · ${part(license.name)} · ${part(license.project)} -->` : "";
+    const svg = aplicarEstilo(found.item.svg, estilo).replace(/^<svg\b[^>]*>/, (tag) => tag + credit);
+    return send(req, res, 200, {
+      ...API_HEADERS,
+      "Cache-Control": "public, max-age=86400",
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:",
+      "Content-Disposition": `inline; filename="${m[2]}.svg"`,
+    }, svg);
+  } catch (err) {
+    console.error("[catalog]", err.message);
+    return sendText(req, res, 503, "Icons unavailable, try again in a minute");
+  }
+}
+
 async function handleApi(req, res, url, ctx) {
   if (url === "/api/csp-report") return handleCspReport(req, res, ctx);
+  if (url === "/api/search" || url === "/api/sets") return handlePublicApi(req, res, url, ctx);
   // A write that may change a public list drops its cached copy, so an
   // approval or an edit shows up at once
   // (again when the answer is sent: a read in between could rebuild it from
@@ -904,6 +999,10 @@ function handle(req, res, ctx) {
   }
   if (caminho === "/admin" || caminho === "/admin/") {
     serveAdminPage(req, res, ctx);
+    return;
+  }
+  if (caminho.startsWith("/icon/") && (req.method === "GET" || req.method === "HEAD")) {
+    serveIcon(req, res, caminho, ctx);
     return;
   }
 
@@ -1006,9 +1105,14 @@ function handle(req, res, ctx) {
 // /admin; indexNowKey: serves /<key>.txt; reviews: scripts/reviews.js and
 // oauth: scripts/oauth.js (logins for reviews). Each null/empty = feature off.
 // health: the start-up checks, for /api/health (default: healthy, no database).
-function createServer({ coffee = null, iconlibrary = null, reports = null, reviews = null, oauth = null, searchMisses = null, synonyms = null, adminPassword = "", moderationToken = "", indexNowKey = "", health = null } = {}) {
+function createServer({ coffee = null, iconlibrary = null, reports = null, reviews = null, oauth = null, searchMisses = null, synonyms = null, adminPassword = "", moderationToken = "", indexNowKey = "", health = null, catalog = null } = {}) {
   const ctx = {
     coffee, iconlibrary, reports, reviews, oauth, searchMisses, synonyms, adminPassword, moderationToken, indexNowKey, limit: createLimiter(),
+    // Built on the first request to /api/search or /icon/ (scripts/catalog.js)
+    catalog: catalog ?? createCatalog({
+      community: async () => (iconlibrary ? iconlibrary.list() : []),
+      dictionary: async (lang) => (synonyms ? synonyms.dictionary(lang) : readDictionary(lang)),
+    }),
     cache: createResponseCache(),
     csp: createCspReports(),
     health: { ok: true, database: "off", pendingMigrations: [], ...health, coffee: Boolean(coffee), iconlibrary: Boolean(iconlibrary), reports: Boolean(reports), reviews: Boolean(reviews), searchMisses: Boolean(searchMisses), synonyms: Boolean(synonyms) },
