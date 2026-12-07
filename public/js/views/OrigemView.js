@@ -34,7 +34,10 @@ export class OrigemView {
     // que a do conjunto
     const licenca = item.marca?.licenca ?? origem?.licenca;
     const textoLicenca = item.marca?.licenca ? item.marca.licencaUrl : origem?.textoLicenca;
-    if (licenca) linhas.push([t("origin.license"), link(textoLicenca, licenca)]);
+    // "custom": termos próprios do dono do logotipo, no link
+    if (licenca) linhas.push([t("origin.license"), link(textoLicenca, licenca === "custom" ? t("origin.customLicense") : licenca)]);
+    if (item.marca?.cor && /^#[0-9a-f]{6}$/i.test(item.marca.cor))
+      linhas.push([t("origin.color"), `<span class="origin__cor" style="background:${item.marca.cor}"></span> <code>${escapar(item.marca.cor)}</code>`]);
     if (item.marca?.fonte) linhas.push([t("origin.source"), link(item.marca.fonte, t("origin.sourceLink"))]);
     if (item.marca?.diretrizes) linhas.push([t("origin.guidelines"), link(item.marca.diretrizes, t("origin.guidelinesLink"))]);
     this.dados.innerHTML = linhas.map(([rotulo, valor]) => `<dt>${escapar(rotulo)}</dt><dd>${valor}</dd>`).join("");

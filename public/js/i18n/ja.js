@@ -436,7 +436,7 @@ export default {
   "footer.about": "概要",
   "footer.privacy": "プライバシー",
   "footer.credits":
-    "アイコンの権利は各作者に帰属します：Lucide（ISC）、Tabler Icons（MIT）、Feather（MIT）、Bootstrap Icons（MIT）、Heroicons（MIT）、Iconoir（MIT）、Remix Icon（Apache-2.0）、Phosphor（MIT）、Line MD（MIT）、SVG Spinners（MIT）、絵文字データは unicode-emoji-json（MIT）。",
+    "アイコンの権利は各作者に帰属します：Lucide（ISC）、Tabler Icons（MIT）、Feather（MIT）、Bootstrap Icons（MIT）、Heroicons（MIT）、Iconoir（MIT）、Remix Icon（Apache-2.0）、Phosphor（MIT）、Simple Icons（CC0-1.0）、Line MD（MIT）、SVG Spinners（MIT）、絵文字データは unicode-emoji-json（MIT）。",
   "page.back": "← アイコン一覧へ戻る",
   "editor.align": "整列",
   "editor.alignLeft": "左揃え",
@@ -520,6 +520,8 @@ export default {
   "origin.sourceLink": "公式ファイル",
   "origin.guidelines": "ブランドガイドライン",
   "origin.guidelinesLink": "ブランドの使用方法",
+  "origin.color": "ブランドカラー",
+  "origin.customLicense": "所有者独自の条件",
   "origin.brandNote": "{brand} はその所有者の商標です。この図は参考として提供されており、使用してもブランドに関する権利は与えられず、所有者の承認を意味するものでもありません。ブランドガイドラインに従ってください。",
   "origin.note": "上記のライセンスに従って無料で使用できます。これらのアイコンをまとめて再配布する場合は、ライセンス表示を残してください。",
   "origin.allLicenses": "すべてのセットとライセンス",

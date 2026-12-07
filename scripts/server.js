@@ -862,8 +862,19 @@ function describeIcon(item, sets, site, withSvg) {
     ...(item.char ? { char: item.char } : { svg_url: `${site}/icon/${item.set}/${item.slug}.svg` }),
     ...(withSvg && item.svg && { svg: item.svg }),
     page_url: `${site}/?set=${item.set}&q=${encodeURIComponent(item.name)}`,
-    license: licenseOf(set),
+    // A logo with its own license (some Simple Icons) overrides the set's
+    license: item.brand?.licenca ? { name: item.brand.licenca, url: item.brand.licencaUrl } : licenseOf(set),
     ...(item.author && { author: item.author }),
+    // Logos: the brand stays its owner's; the drawing grants no right to it
+    ...(item.brand && {
+      brand: {
+        title: item.brand.titulo,
+        color: item.brand.cor,
+        source: item.brand.fonte,
+        guidelines: item.brand.diretrizes,
+        notice: `${item.brand.titulo} is a trademark of its owner. Using the logo grants no right to the brand and implies no endorsement; follow the brand guidelines.`,
+      },
+    }),
   };
 }
 

@@ -32,7 +32,14 @@ async function defaultFetch(url, asText) {
 const importPublic = (file) => import(pathToFileURL(path.join(PUBLIC, "js", "models", file)).href);
 
 // "arrow right" → "arrow-right": the name in the address of /icon/
-const slugOf = (name) => String(name).toLowerCase().trim().replace(/\s+/g, "-");
+// (only letters, digits and hyphens: what the /icon/ route accepts)
+const slugOf = (name) =>
+  String(name)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
 // Bootstrap Icons: the page reads its sprite with the browser's DOMParser
 function bootstrapItems(sprite, categories, tags, letterOf) {
@@ -135,12 +142,13 @@ function createCatalog({ fetchSource = defaultFetch, readLocal = (rel) => JSON.p
         items.push({
           set: key,
           name,
-          slug: slugOf(name),
+          slug: item.slug ?? slugOf(name),
           variant: toUrl[item.variante] ?? null,
           tags: (item.tags ?? []).map((t) => String(t).toLowerCase()),
           group: item.grupo ?? null,
           animated: Boolean(item.animado),
           author: item.autor ?? null,
+          brand: item.marca ?? null,
           ...(item.tipo === "emoji" ? { char: item.char } : { svg: item.svg }),
         });
       }

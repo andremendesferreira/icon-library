@@ -436,7 +436,7 @@ export default {
   "footer.about": "关于",
   "footer.privacy": "隐私",
   "footer.credits":
-    "图标归其作者所有：Lucide（ISC）、Tabler Icons（MIT）、Feather（MIT）、Bootstrap Icons（MIT）、Heroicons（MIT）、Iconoir（MIT）、Remix Icon（Apache-2.0）、Phosphor（MIT）、Line MD（MIT）、SVG Spinners（MIT），表情数据来自 unicode-emoji-json（MIT）。",
+    "图标归其作者所有：Lucide（ISC）、Tabler Icons（MIT）、Feather（MIT）、Bootstrap Icons（MIT）、Heroicons（MIT）、Iconoir（MIT）、Remix Icon（Apache-2.0）、Phosphor（MIT）、Simple Icons（CC0-1.0）、Line MD（MIT）、SVG Spinners（MIT），表情数据来自 unicode-emoji-json（MIT）。",
   "page.back": "← 返回图标",
   "editor.align": "对齐",
   "editor.alignLeft": "左对齐",
@@ -520,6 +520,8 @@ export default {
   "origin.sourceLink": "官方文件",
   "origin.guidelines": "品牌指南",
   "origin.guidelinesLink": "品牌的使用方式",
+  "origin.color": "品牌颜色",
+  "origin.customLicense": "所有者自定条款",
   "origin.brandNote": "{brand} 是其所有者的商标。此图形仅供参考；使用它不授予任何商标权利，也不表示所有者认可你。请遵守品牌指南。",
   "origin.note": "可按上述许可证免费使用。如果再分发这些图标的合集，请保留许可声明。",
   "origin.allLicenses": "所有图标集与许可证",

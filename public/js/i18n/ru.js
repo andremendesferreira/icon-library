@@ -456,7 +456,7 @@ export default {
   "footer.about": "О сайте",
   "footer.privacy": "Конфиденциальность",
   "footer.credits":
-    "Иконки принадлежат их авторам: Lucide (ISC), Tabler Icons (MIT), Feather (MIT), Bootstrap Icons (MIT), Heroicons (MIT), Iconoir (MIT), Remix Icon (Apache-2.0), Phosphor (MIT), Line MD (MIT), SVG Spinners (MIT), данные эмодзи из unicode-emoji-json (MIT).",
+    "Иконки принадлежат их авторам: Lucide (ISC), Tabler Icons (MIT), Feather (MIT), Bootstrap Icons (MIT), Heroicons (MIT), Iconoir (MIT), Remix Icon (Apache-2.0), Phosphor (MIT), Simple Icons (CC0-1.0), Line MD (MIT), SVG Spinners (MIT), данные эмодзи из unicode-emoji-json (MIT).",
   "page.back": "← Назад к иконкам",
   "editor.align": "Выравнивание",
   "editor.alignLeft": "По левому краю",
@@ -540,6 +540,8 @@ export default {
   "origin.sourceLink": "Официальный файл",
   "origin.guidelines": "Правила бренда",
   "origin.guidelinesLink": "Как можно использовать бренд",
+  "origin.color": "Цвет бренда",
+  "origin.customLicense": "Собственные условия владельца",
   "origin.brandNote": "{brand} — товарный знак его владельца. Рисунок предоставлен для справки; его использование не даёт прав на товарный знак и не означает поддержки владельца. Соблюдайте правила бренда.",
   "origin.note": "Можно использовать бесплатно на условиях указанной лицензии. Если распространяете подборку этих иконок, сохраните уведомление о лицензии.",
   "origin.allLicenses": "Все наборы и лицензии",

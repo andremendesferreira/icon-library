@@ -442,7 +442,7 @@ export default {
   "footer.about": "Über",
   "footer.privacy": "Datenschutz",
   "footer.credits":
-    "Die Icons gehören ihren Urhebern: Lucide (ISC), Tabler Icons (MIT), Feather (MIT), Bootstrap Icons (MIT), Heroicons (MIT), Iconoir (MIT), Remix Icon (Apache-2.0), Phosphor (MIT), Line MD (MIT), SVG Spinners (MIT), Emoji-Daten von unicode-emoji-json (MIT).",
+    "Die Icons gehören ihren Urhebern: Lucide (ISC), Tabler Icons (MIT), Feather (MIT), Bootstrap Icons (MIT), Heroicons (MIT), Iconoir (MIT), Remix Icon (Apache-2.0), Phosphor (MIT), Simple Icons (CC0-1.0), Line MD (MIT), SVG Spinners (MIT), Emoji-Daten von unicode-emoji-json (MIT).",
   "page.back": "← Zurück zu den Icons",
   "editor.align": "Ausrichten",
   "editor.alignLeft": "Links ausrichten",
@@ -526,6 +526,8 @@ export default {
   "origin.sourceLink": "Offizielle Datei",
   "origin.guidelines": "Markenrichtlinien",
   "origin.guidelinesLink": "Wie die Marke verwendet werden darf",
+  "origin.color": "Markenfarbe",
+  "origin.customLicense": "Eigene Bedingungen des Inhabers",
   "origin.brandNote": "{brand} ist eine Marke ihres Inhabers. Die Zeichnung dient als Referenz; ihre Nutzung gewährt keine Rechte an der Marke und bedeutet keine Unterstützung durch den Inhaber. Beachte die Markenrichtlinien.",
   "origin.note": "Frei nutzbar gemäß der oben genannten Lizenz. Wenn du eine Sammlung dieser Icons weitergibst, behalte den Lizenzhinweis bei.",
   "origin.allLicenses": "Alle Sets und Lizenzen",

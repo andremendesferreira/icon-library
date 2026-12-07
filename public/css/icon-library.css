@@ -6367,3 +6367,11 @@ html.volta .summary {
 .icon-set__panel > * {
   flex-shrink: 0;
 }
+.origin__cor {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--cor-borda-forte);
+  vertical-align: -3px;
+}

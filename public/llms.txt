@@ -69,7 +69,7 @@ Read-only, no key, open to any site (CORS). Every set of the site, with the same
 - Search: `GET https://iconlibrary.io/api/search?q=<words>`
   - `set=lucide,tabler` (optional; keys from /api/sets), `style=outline` (a variant: outline, filled; Phosphor: regular, thin, light, bold, fill, duotone), `limit=1–100` (default 30), `svg=1` to include the SVG text
   - `lang=pt-BR` (or es, fr, de, ru, zh-CN, ja) also matches words in that language: `q=lixeira&lang=pt-BR` finds trash
-  - Answer: `{ query, total, results: [{ id, set, name, variant?, animated?, tags, svg_url, page_url, license: { name, url, author, project } }] }`; emoji results have `char` instead of `svg_url`
+  - Answer: `{ query, total, results: [{ id, set, name, variant?, animated?, tags, svg_url, page_url, license: { name, url, author, project } }] }`; emoji results have `char` instead of `svg_url`; logos (Simple Icons) add `brand: { title, color, source, guidelines, notice }` and their own `license` when they have one
 - Sets, variants and licenses: `GET https://iconlibrary.io/api/sets`
 - An icon as a file, styled in the address: `GET https://iconlibrary.io/icon/<set>/<name>.svg?size=32&stroke=1.5&color=%23e11d48&anim=spin&decorative=1`
   - `<name>` is the `id` after the slash (spaces become hyphens: "home mini" → `home-mini`)
@@ -90,10 +90,11 @@ Icon packages, pinned to the versions the site uses (one SVG per icon, named in 
 - Iconoir (MIT): https://unpkg.com/iconoir@7.12.2/icons/regular/<name>.svg (also /icons/solid/) — e.g. home
 - Remix Icon (Apache-2.0): https://unpkg.com/@iconify-json/ri@1.2.10/icons.json has every icon (`icons["home-line"].body`, 24×24 grid); names end in -line or -fill
 - Phosphor (MIT): https://unpkg.com/@phosphor-icons/core@2.1.1/assets/regular/<name>.svg (also thin, light, bold, fill and duotone folders, with the weight in the file name: house-bold.svg) — e.g. house
+- Simple Icons (CC0-1.0, brand logos): https://unpkg.com/simple-icons@16.40.0/icons/<slug>.svg — e.g. github, nodedotjs; brand, color, source, guidelines and any own license in https://unpkg.com/simple-icons@16.40.0/data/simple-icons.json. A logo is its owner's trademark: follow the brand guidelines.
 - Line MD (MIT, animated): https://unpkg.com/@iconify-json/line-md@1.2.16/icons.json (SMIL animations inside the SVG; most draw themselves once, names ending in -loop repeat)
 - SVG Spinners (MIT, animated loading indicators): https://unpkg.com/@iconify-json/svg-spinners@1.2.4/icons.json
 
-To let the user browse, link a search: `https://iconlibrary.io/?q=<words>` searches every set at once, and `https://iconlibrary.io/?set=lucide&q=<words>` only one (sets: `lucide`, `tabler`, `feather`, `bootstrap`, `heroicons`, `iconoir`, `remix`, `phosphor`, `linemd`, `spinners`, `emoji`, `iconlibrary`, or `all`).
+To let the user browse, link a search: `https://iconlibrary.io/?q=<words>` searches every set at once, and `https://iconlibrary.io/?set=lucide&q=<words>` only one (sets: `lucide`, `tabler`, `feather`, `bootstrap`, `heroicons`, `iconoir`, `remix`, `phosphor`, `simpleicons`, `linemd`, `spinners`, `emoji`, `iconlibrary`, or `all`).
 
 When you base an icon on one of these, keep the license notice of its set (Lucide: ISC; Tabler Icons, Feather, Bootstrap Icons, Heroicons, Iconoir, Phosphor, Line MD and SVG Spinners: MIT; Remix Icon: Apache-2.0). Logos in any set are trademarks of their owners: the icon license covers the drawing, not the brand.
 

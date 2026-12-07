@@ -195,6 +195,23 @@ test("Phosphor: seis pesos como variantes, abre no regular, tags e categorias pe
   assert.deepEqual(model.variantesDe("lucide"), []);
 });
 
+test("Simple Icons: só logos que ainda estão nos dados, com marca, cor, fonte, diretrizes e licença própria", async () => {
+  const { slugDaMarca } = await import("../public/js/models/iconSets.js");
+  const icons = { github: { body: CHEIO }, nodedotjs: { body: CHEIO }, heroku: { body: CHEIO } };
+  const marcas = [
+    { title: "GitHub", hex: "181717", source: "https://github.com/logos", guidelines: "https://github.com/logos" },
+    { title: "Node.js", hex: "5FA04E", source: "https://nodejs.org", license: { type: "custom", url: "https://nodejs.org/trademark" }, aliases: { aka: ["node"] } },
+  ];
+  const itens = FONTES.simpleicons.montar([{ width: 24, height: 24, icons }, marcas]);
+  assert.deepEqual(itens.map((i) => [i.nome, i.slug, i.grupo]), [["GitHub", "github", "G"], ["Node.js", "nodedotjs", "N"]], "heroku foi retirado: fica de fora");
+  assert.deepEqual(itens[0].marca, { titulo: "GitHub", cor: "#181717", fonte: "https://github.com/logos", diretrizes: "https://github.com/logos", licenca: null, licencaUrl: null });
+  assert.equal(itens[1].marca.licenca, "custom");
+  assert.equal(itens[1].marca.licencaUrl, "https://nodejs.org/trademark");
+  assert.ok(itens[1].tags.includes("node"));
+  assert.equal(slugDaMarca("Node.js"), "nodedotjs");
+  assert.equal(slugDaMarca("Café & Co+"), "cafeandcoplus");
+});
+
 test("Origem e licença: todo conjunto tem autor (ou o do ícone), licença e links https", async () => {
   const { ORIGENS } = await import("../public/js/models/iconSets.js");
   for (const chave of Object.keys(FONTES)) {

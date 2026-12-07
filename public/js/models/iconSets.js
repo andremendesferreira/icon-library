@@ -19,6 +19,8 @@ export const VERSOES = {
   linemd: "1.2.16", // @iconify-json/line-md (Line MD 3.0.5): animados
   spinners: "1.2.4", // @iconify-json/svg-spinners: animados
   phosphor: "1.2.2", // @iconify-json/ph (Phosphor 2.1.1; tags de @phosphor-icons/core)
+  simpleicons: "1.2.106", // @iconify-json/simple-icons (Simple Icons 16.40.0)
+  simpleiconsDados: "16.40.0", // simple-icons: marca, cor, fonte, diretrizes, licença
 };
 
 // Filtro de variante de um conjunto: valor (item.variante), o texto do botão
@@ -42,6 +44,7 @@ export const ORIGENS = {
   iconoir: { autor: "Luca Burgio", licenca: "MIT", site: "https://iconoir.com", textoLicenca: "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE" },
   remix: { autor: "Remix Design", licenca: "Apache-2.0", site: "https://remixicon.com", textoLicenca: "https://github.com/Remix-Design/RemixIcon/blob/master/License" },
   linemd: { autor: "Vjacheslav Trushkin", licenca: "MIT", site: "https://github.com/cyberalien/line-md", textoLicenca: "https://github.com/cyberalien/line-md/blob/main/license.txt" },
+  simpleicons: { autor: "Simple Icons Collaborators", licenca: "CC0-1.0", site: "https://simpleicons.org", textoLicenca: "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md" },
   phosphor: { autor: "Phosphor Icons (Helena Zhang, Tobias Fried)", licenca: "MIT", site: "https://phosphoricons.com", textoLicenca: "https://github.com/phosphor-icons/core/blob/main/LICENSE" },
   spinners: { autor: "Utkarsh Verma", licenca: "MIT", site: "https://github.com/n3r4zzurr0/svg-spinners", textoLicenca: "https://github.com/n3r4zzurr0/svg-spinners/blob/main/LICENSE" },
   iconlibrary: { autor: null, licenca: "MIT", site: "https://iconlibrary.io", textoLicenca: "https://github.com/andremendesferreira/icon-library/blob/main/LICENSE" },
@@ -75,6 +78,10 @@ function doIconify(dados, classificar) {
       variante: jeito.variante,
       tags: jeito.tags ?? [],
       grupo: jeito.grupo,
+      ...(jeito.marca && { marca: jeito.marca }),
+      // Nome no endereço da API (/icon/<conjunto>/<slug>.svg), quando o do
+      // pacote não é o nome mostrado (Simple Icons: "Node.js" → nodedotjs)
+      ...(jeito.slug && { slug: jeito.slug }),
       svg:
         jeito.traco && w === 24 && h === 24
           ? envelopeTraco(semTracoProprio(icone.body))
@@ -82,6 +89,17 @@ function doIconify(dados, classificar) {
     });
   }
   return itens;
+}
+
+// O endereço curto de uma marca no Simple Icons ("Node.js" → nodedotjs), como
+// o titleToSlug do próprio pacote, para quem não traz o slug escrito
+const TROCAS_DO_SLUG = { "+": "plus", ".": "dot", "&": "and", "đ": "d", "ħ": "h", "ı": "i", "ĸ": "k", "ŀ": "l", "ł": "l", "ß": "ss", "ŧ": "t" };
+export function slugDaMarca(titulo) {
+  return String(titulo)
+    .toLowerCase()
+    .replace(/[+.&đħıĸŀłßŧ]/g, (c) => TROCAS_DO_SLUG[c])
+    .normalize("NFD")
+    .replace(/[^a-z0-9]/g, "");
 }
 
 // Categoria vinda de json/icons-categories.json, pelo nome-base do ícone
@@ -360,6 +378,42 @@ export const FONTES = {
           grupo: categoriaDe(categorias, "phosphor", base),
         };
       }),
+  },
+  // Simple Icons (CC0): logotipos de marcas. Cada um traz a marca, a cor
+  // oficial, a fonte do desenho, as diretrizes e, às vezes, uma licença
+  // própria (data/simple-icons.json), mostrados em "Origem e licença". Só
+  // entram os que ainda estão nesse arquivo: o Simple Icons retira logos a
+  // pedido dos donos, e o pacote do Iconify guarda os retirados.
+  simpleicons: {
+    rotulo: "Simple Icons",
+    temCor: true,
+    rotuloGrupo: "letters.all",
+    url: [
+      iconify("simple-icons", VERSOES.simpleicons),
+      `https://unpkg.com/simple-icons@${VERSOES.simpleiconsDados}/data/simple-icons.json`,
+    ],
+    montar: ([dados, marcas]) => {
+      const porSlug = new Map((Array.isArray(marcas) ? marcas : []).map((m) => [m.slug || slugDaMarca(m.title), m]));
+      return doIconify(dados, (nome) => {
+        const m = porSlug.get(nome);
+        if (!m) return null;
+        const apelidos = [...(m.aliases?.aka ?? []), ...(m.aliases?.dup ?? []).map((d) => d.title), ...Object.values(m.aliases?.loc ?? {})];
+        return {
+          nome: m.title,
+          slug: nome,
+          tags: [nome, ...apelidos].map((t) => String(t).toLowerCase()),
+          grupo: porLetra(m.title),
+          marca: {
+            titulo: m.title,
+            cor: /^[0-9a-f]{6}$/i.test(m.hex ?? "") ? `#${m.hex}` : null,
+            fonte: m.source ?? null,
+            diretrizes: m.guidelines ?? null,
+            licenca: m.license?.type ?? null,
+            licencaUrl: m.license ? (m.license.url ?? `https://spdx.org/licenses/${m.license.type}.html`) : null,
+          },
+        };
+      });
+    },
   },
   // Line MD (MIT): ícones de linha animados, que se desenham. Variantes
   // twotone (com fundo suave), filled e loop (animação contínua)
