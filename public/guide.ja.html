@@ -136,6 +136,7 @@
       <strong>目次</strong>
       <ol>
         <li><a href="#start">使い方</a></li>
+        <li><a href="#animated">アニメーションアイコン</a></li>
         <li><a href="#editor">アイコンエディター</a></li>
         <li><a href="#scratchpad">Scratchpad</a></li>
         <li><a href="#ai">AI アシスタント向け</a></li>
@@ -181,6 +182,22 @@
     <figure class="page__figure">
       <img src="img/guide/cards.webp" width="770" height="194" alt="カードのボタン：鉛筆（編集）、+（Scratchpad）、⋯（ダウンロードと React）。" loading="lazy" />
       <figcaption>カードのボタン：鉛筆（編集）、+（Scratchpad）、⋯（ダウンロードと React）。</figcaption>
+    </figure>
+
+    <h2 id="animated">アニメーションアイコン</h2>
+    <p>
+      2 つのセットはそれ自体が動きます。自分で描かれていく線のアイコン <strong>Line MD</strong>（名前が <em>loop</em> で終わるものは繰り返します）と、読み込み中を示す <strong>SVG Spinners</strong> です。グリッドでは静止していて、マウスを重ねるかキーボードで移動すると再生されます。コピーまたはダウンロードした SVG はアニメーションを保ち、JavaScript なしで貼り付けた場所で再生されます。エディター、Scratchpad、PNG では最後のフレームで静止した状態になります。そこでは単純な図形だけが残るためです。
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animados.webp" width="1000" height="260" alt="自分で描かれる Line MD のアイコンと SVG Spinners の読み込みインジケーター。" loading="lazy" />
+      <figcaption>自分で描かれる Line MD のアイコンと SVG Spinners の読み込みインジケーター。</figcaption>
+    </figure>
+    <p>
+      ほかのどのアイコンも動かせます。スタイル設定で<em>アニメーション</em>（回転、脈動、揺れ、バウンド、描画）を選ぶと、コピーした SVG に小さな CSS として入ります。視差効果を減らす設定の人には、すべてのアニメーションが静止して見えます。
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animacao.webp" width="1000" height="260" alt="同じベルのそれぞれのアニメーション：回転、脈動、揺れ、バウンド、描画。" loading="lazy" />
+      <figcaption>同じベルのそれぞれのアニメーション：回転、脈動、揺れ、バウンド、描画。</figcaption>
     </figure>
 
     <h2 id="editor">アイコンエディター</h2>
@@ -278,7 +295,7 @@
 
     <h2 id="ai">AI アシスタント向け</h2>
     <p>
-      AI アシスタントはアイコンを作り、ここエディターでそのアイコンを開くリンクとして渡すことができます。アイコンはリンクそのもの（<code>#</code> の後ろ）に含まれているため、当サーバーに送られることはありません。エディターの<em>リンクを共有</em>で、自分のプロジェクトにも同じ種類のリンクを作れます。AI 向けの説明：<a href="llms.txt">llms.txt</a>。
+      AI アシスタントはアイコンを作り、ここエディターでそのアイコンを開くリンクとして渡すことができます。アイコンはリンクそのもの（<code>#</code> の後ろ）に含まれているため、当サーバーに送られることはありません。エディターの<em>リンクを共有</em>で、自分のプロジェクトにも同じ種類のリンクを作れます。AI 向けの説明：<a href="llms.txt">llms.txt</a>。プログラムは公開 API ですべてのセットを検索し、任意のアイコンをファイルとして取得することもできます（<code>/api/search</code> と <code>/icon/&lt;セット&gt;/&lt;名前&gt;.svg</code>）。説明は同じファイルにあります。
     </p>
 
     <h2 id="share">検索を共有する</h2>

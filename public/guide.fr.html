@@ -136,6 +136,7 @@
       <strong>Sommaire</strong>
       <ol>
         <li><a href="#start">Comment l’utiliser</a></li>
+        <li><a href="#animated">Icônes animées</a></li>
         <li><a href="#editor">L’éditeur d’icônes</a></li>
         <li><a href="#scratchpad">Le scratchpad</a></li>
         <li><a href="#ai">Pour les assistants d’IA</a></li>
@@ -188,6 +189,22 @@
     <figure class="page__figure">
       <img src="img/guide/cards.webp" width="770" height="194" alt="Boutons de la carte : crayon (modifier), + (scratchpad) et ⋯ (téléchargements et React)." loading="lazy" />
       <figcaption>Boutons de la carte : crayon (modifier), + (scratchpad) et ⋯ (téléchargements et React).</figcaption>
+    </figure>
+
+    <h2 id="animated">Icônes animées</h2>
+    <p>
+      Deux ensembles bougent tout seuls : <strong>Line MD</strong>, des icônes au trait qui se dessinent (celles qui finissent par <em>loop</em> se répètent), et <strong>SVG Spinners</strong>, des indicateurs de chargement. Dans la grille, elles restent immobiles et s’animent quand vous les survolez ou les atteignez au clavier. Le SVG copié ou téléchargé garde l’animation et la joue partout où vous le collez, sans JavaScript. Dans l’éditeur, le scratchpad et le PNG, elles arrivent immobiles, sur leur dernière image, car seules des formes simples y restent.
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animados.webp" width="1000" height="260" alt="Icônes Line MD qui se dessinent et indicateurs de chargement SVG Spinners." loading="lazy" />
+      <figcaption>Icônes Line MD qui se dessinent et indicateurs de chargement SVG Spinners.</figcaption>
+    </figure>
+    <p>
+      N’importe quelle autre icône peut aussi bouger : choisissez une <em>Animation</em> dans les réglages de style (tourner, pulser, secouer, rebondir ou dessiner). Elle est ajoutée au SVG copié sous forme d’un petit bloc de CSS. Qui demande moins de mouvement à son système voit toutes les animations immobiles.
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animacao.webp" width="1000" height="260" alt="La même cloche avec chaque animation : tourner, pulser, secouer, rebondir et dessiner." loading="lazy" />
+      <figcaption>La même cloche avec chaque animation : tourner, pulser, secouer, rebondir et dessiner.</figcaption>
     </figure>
 
     <h2 id="editor">L’éditeur d’icônes</h2>
@@ -326,7 +343,7 @@
       le lien lui-même, après le <code>#</code> : elle n’est donc jamais envoyée à
       notre serveur. Dans l’éditeur, <em>Partager le lien</em> crée le même type
       de lien pour votre propre projet. Instructions pour les IA :
-      <a href="llms.txt">llms.txt</a>.
+      <a href="llms.txt">llms.txt</a>. Les programmes peuvent aussi chercher dans tous les ensembles et récupérer n’importe quelle icône en fichier via une API publique — <code>/api/search</code> et <code>/icon/&lt;ensemble&gt;/&lt;nom&gt;.svg</code> —, décrite dans le même fichier.
     </p>
 
     <h2 id="share">Partager une recherche</h2>

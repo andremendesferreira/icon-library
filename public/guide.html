@@ -136,6 +136,7 @@
       <strong>Contents</strong>
       <ol>
         <li><a href="#start">How to use</a></li>
+        <li><a href="#animated">Animated icons</a></li>
         <li><a href="#editor">The icon editor</a></li>
         <li><a href="#scratchpad">The scratchpad</a></li>
         <li><a href="#ai">For AI assistants</a></li>
@@ -188,6 +189,22 @@
     <figure class="page__figure">
       <img src="img/guide/cards.webp" width="770" height="194" alt="Card buttons: pencil (edit), + (scratchpad) and ⋯ (downloads and React)." loading="lazy" />
       <figcaption>Card buttons: pencil (edit), + (scratchpad) and ⋯ (downloads and React).</figcaption>
+    </figure>
+
+    <h2 id="animated">Animated icons</h2>
+    <p>
+      Two sets move on their own: <strong>Line MD</strong>, line icons that draw themselves (the ones ending in <em>loop</em> keep repeating), and <strong>SVG Spinners</strong>, loading indicators. In the grid they stay still and play when you point at them or reach them with the keyboard. The copied or downloaded SVG keeps the animation and plays anywhere you paste it, with no JavaScript. In the editor, the scratchpad and PNG they arrive still, at their last frame, because those keep only plain shapes.
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animados.webp" width="1000" height="260" alt="Line MD icons drawing themselves and SVG Spinners loading indicators." loading="lazy" />
+      <figcaption>Line MD icons drawing themselves and SVG Spinners loading indicators.</figcaption>
+    </figure>
+    <p>
+      Any other icon can move too: pick an <em>Animation</em> in the style controls (spin, pulse, wiggle, bounce or draw). It goes into the copied SVG as a small block of CSS. Anyone whose system asks for reduced motion sees every animation still.
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animacao.webp" width="1000" height="260" alt="The same bell with each animation: spin, pulse, wiggle, bounce and draw." loading="lazy" />
+      <figcaption>The same bell with each animation: spin, pulse, wiggle, bounce and draw.</figcaption>
     </figure>
 
     <h2 id="editor">The icon editor</h2>
@@ -320,7 +337,7 @@
       itself, after the <code>#</code>, so it is never sent to our server. In
       the editor, <em>Share link</em> makes the same kind of link for your own
       project. Instructions for AIs:
-      <a href="llms.txt">llms.txt</a>.
+      <a href="llms.txt">llms.txt</a>. Programs can also search every set and get any icon as a file through a public API — <code>/api/search</code> and <code>/icon/&lt;set&gt;/&lt;name&gt;.svg</code> — described in the same file.
     </p>
 
     <h2 id="share">Sharing a search</h2>

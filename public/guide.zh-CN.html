@@ -136,6 +136,7 @@
       <strong>目录</strong>
       <ol>
         <li><a href="#start">使用方法</a></li>
+        <li><a href="#animated">动画图标</a></li>
         <li><a href="#editor">图标编辑器</a></li>
         <li><a href="#scratchpad">Scratchpad</a></li>
         <li><a href="#ai">面向 AI 助手</a></li>
@@ -181,6 +182,22 @@
     <figure class="page__figure">
       <img src="img/guide/cards.webp" width="770" height="194" alt="卡片按钮：铅笔（编辑）、+（Scratchpad）和 ⋯（下载和 React）。" loading="lazy" />
       <figcaption>卡片按钮：铅笔（编辑）、+（Scratchpad）和 ⋯（下载和 React）。</figcaption>
+    </figure>
+
+    <h2 id="animated">动画图标</h2>
+    <p>
+      有两个图标集会自己动：<strong>Line MD</strong>，会自己描绘出来的线条图标（名称以 <em>loop</em> 结尾的会循环播放）；以及 <strong>SVG Spinners</strong>，加载指示器。它们在网格中保持静止，当你用鼠标指向或用键盘移到它们上面时才播放。复制或下载的 SVG 保留动画，粘贴到哪里都能播放，无需 JavaScript。在编辑器、Scratchpad 和 PNG 中，它们以最后一帧的静止状态出现，因为那里只保留简单图形。
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animados.webp" width="1000" height="260" alt="正在描绘的 Line MD 图标和 SVG Spinners 加载指示器。" loading="lazy" />
+      <figcaption>正在描绘的 Line MD 图标和 SVG Spinners 加载指示器。</figcaption>
+    </figure>
+    <p>
+      任何其他图标也可以动起来：在样式控件中选择一种<em>动画</em>（旋转、脉动、摇摆、弹跳或描绘）。它会以一小段 CSS 的形式加入复制的 SVG。在系统中要求减少动态效果的用户看到的所有动画都是静止的。
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animacao.webp" width="1000" height="260" alt="同一个铃铛的每种动画：旋转、脉动、摇摆、弹跳和描绘。" loading="lazy" />
+      <figcaption>同一个铃铛的每种动画：旋转、脉动、摇摆、弹跳和描绘。</figcaption>
     </figure>
 
     <h2 id="editor">图标编辑器</h2>
@@ -278,7 +295,7 @@
 
     <h2 id="ai">面向 AI 助手</h2>
     <p>
-      AI 助手可以创建图标，并以链接的形式交给你，链接会在这里的编辑器中打开图标，供你继续调整。图标就保存在链接本身中（<code>#</code> 之后），因此永远不会发送到我们的服务器。在编辑器中，<em>分享链接</em>可以为你自己的项目生成同样的链接。面向 AI 的说明：<a href="llms.txt">llms.txt</a>。
+      AI 助手可以创建图标，并以链接的形式交给你，链接会在这里的编辑器中打开图标，供你继续调整。图标就保存在链接本身中（<code>#</code> 之后），因此永远不会发送到我们的服务器。在编辑器中，<em>分享链接</em>可以为你自己的项目生成同样的链接。面向 AI 的说明：<a href="llms.txt">llms.txt</a>。程序还可以通过公开 API 在所有图标集中搜索，并把任何图标作为文件获取——<code>/api/search</code> 和 <code>/icon/&lt;图标集&gt;/&lt;名称&gt;.svg</code>——说明在同一个文件中。
     </p>
 
     <h2 id="share">分享搜索</h2>

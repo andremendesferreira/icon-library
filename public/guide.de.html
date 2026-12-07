@@ -136,6 +136,7 @@
       <strong>Inhalt</strong>
       <ol>
         <li><a href="#start">So funktioniert es</a></li>
+        <li><a href="#animated">Animierte Icons</a></li>
         <li><a href="#editor">Der Icon-Editor</a></li>
         <li><a href="#scratchpad">Das Scratchpad</a></li>
         <li><a href="#ai">Für KI-Assistenten</a></li>
@@ -187,6 +188,22 @@
     <figure class="page__figure">
       <img src="img/guide/cards.webp" width="770" height="194" alt="Schaltflächen der Karte: Stift (bearbeiten), + (Scratchpad) und ⋯ (Downloads und React)." loading="lazy" />
       <figcaption>Schaltflächen der Karte: Stift (bearbeiten), + (Scratchpad) und ⋯ (Downloads und React).</figcaption>
+    </figure>
+
+    <h2 id="animated">Animierte Icons</h2>
+    <p>
+      Zwei Sets bewegen sich von selbst: <strong>Line MD</strong>, Linien-Icons, die sich selbst zeichnen (die mit <em>loop</em> am Ende wiederholen sich), und <strong>SVG Spinners</strong>, Ladeanzeigen. Im Raster stehen sie still und laufen, wenn du mit der Maus darauf zeigst oder sie per Tastatur erreichst. Das kopierte oder heruntergeladene SVG behält die Animation und läuft überall, wo du es einfügst, ohne JavaScript. Im Editor, im Scratchpad und als PNG kommen sie still an, im letzten Bild, weil dort nur einfache Formen bleiben.
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animados.webp" width="1000" height="260" alt="Line-MD-Icons, die sich zeichnen, und Ladeanzeigen von SVG Spinners." loading="lazy" />
+      <figcaption>Line-MD-Icons, die sich zeichnen, und Ladeanzeigen von SVG Spinners.</figcaption>
+    </figure>
+    <p>
+      Jedes andere Icon kann sich auch bewegen: Wähle in den Stil-Einstellungen eine <em>Animation</em> (Drehen, Pulsieren, Wackeln, Hüpfen oder Zeichnen). Sie kommt als kleiner CSS-Block ins kopierte SVG. Wer im System weniger Bewegung eingestellt hat, sieht alle Animationen still.
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animacao.webp" width="1000" height="260" alt="Dieselbe Glocke mit jeder Animation: Drehen, Pulsieren, Wackeln, Hüpfen und Zeichnen." loading="lazy" />
+      <figcaption>Dieselbe Glocke mit jeder Animation: Drehen, Pulsieren, Wackeln, Hüpfen und Zeichnen.</figcaption>
     </figure>
 
     <h2 id="editor">Der Icon-Editor</h2>
@@ -324,7 +341,7 @@
       hier im Editor öffnet, bereit zum Anpassen. Das Icon steckt im Link selbst,
       hinter dem <code>#</code>, und wird daher nie an unseren Server gesendet. Im
       Editor erzeugt <em>Link teilen</em> denselben Link-Typ für dein eigenes
-      Projekt. Anleitung für KIs: <a href="llms.txt">llms.txt</a>.
+      Projekt. Anleitung für KIs: <a href="llms.txt">llms.txt</a>. Programme können außerdem über eine öffentliche API in allen Sets suchen und jedes Icon als Datei abrufen – <code>/api/search</code> und <code>/icon/&lt;set&gt;/&lt;name&gt;.svg</code> –, beschrieben in derselben Datei.
     </p>
 
     <h2 id="share">Eine Suche teilen</h2>

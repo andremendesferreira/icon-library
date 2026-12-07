@@ -136,6 +136,7 @@
       <strong>Contenido</strong>
       <ol>
         <li><a href="#start">Cómo se usa</a></li>
+        <li><a href="#animated">Iconos animados</a></li>
         <li><a href="#editor">El editor de iconos</a></li>
         <li><a href="#scratchpad">El scratchpad</a></li>
         <li><a href="#ai">Para asistentes de IA</a></li>
@@ -188,6 +189,22 @@
     <figure class="page__figure">
       <img src="img/guide/cards.webp" width="770" height="194" alt="Botones de la tarjeta: lápiz (editar), + (scratchpad) y ⋯ (descargas y React)." loading="lazy" />
       <figcaption>Botones de la tarjeta: lápiz (editar), + (scratchpad) y ⋯ (descargas y React).</figcaption>
+    </figure>
+
+    <h2 id="animated">Iconos animados</h2>
+    <p>
+      Dos conjuntos se mueven solos: <strong>Line MD</strong>, iconos de línea que se dibujan (los que terminan en <em>loop</em> se repiten sin parar), y <strong>SVG Spinners</strong>, indicadores de carga. En la cuadrícula están quietos y se reproducen al apuntarlos con el ratón o llegar a ellos con el teclado. El SVG copiado o descargado conserva la animación y se reproduce donde lo pegues, sin JavaScript. En el editor, el scratchpad y el PNG llegan quietos, en su último fotograma, porque ahí solo quedan formas simples.
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animados.webp" width="1000" height="260" alt="Iconos de Line MD dibujándose e indicadores de carga de SVG Spinners." loading="lazy" />
+      <figcaption>Iconos de Line MD dibujándose e indicadores de carga de SVG Spinners.</figcaption>
+    </figure>
+    <p>
+      Cualquier otro icono también puede moverse: elige una <em>Animación</em> en los controles de estilo (girar, latir, sacudir, rebotar o dibujar). Va en el SVG copiado como un pequeño bloque de CSS. Quien pide al sistema reducir el movimiento ve todas las animaciones quietas.
+    </p>
+    <figure class="page__figure">
+      <img src="img/guide/animacao.webp" width="1000" height="260" alt="La misma campana con cada animación: girar, latir, sacudir, rebotar y dibujar." loading="lazy" />
+      <figcaption>La misma campana con cada animación: girar, latir, sacudir, rebotar y dibujar.</figcaption>
     </figure>
 
     <h2 id="editor">El editor de iconos</h2>
@@ -322,7 +339,7 @@
       propio enlace, después del <code>#</code>, así que nunca se envía a nuestro
       servidor. En el editor, <em>Compartir enlace</em> crea el mismo tipo de
       enlace para tu propio proyecto. Instrucciones para IA:
-      <a href="llms.txt">llms.txt</a>.
+      <a href="llms.txt">llms.txt</a>. Los programas también pueden buscar en todos los conjuntos y obtener cualquier icono como archivo con una API pública —<code>/api/search</code> y <code>/icon/&lt;conjunto&gt;/&lt;nombre&gt;.svg</code>—, descrita en el mismo archivo.
     </p>
 
     <h2 id="share">Compartir una búsqueda</h2>

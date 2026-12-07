@@ -8,6 +8,7 @@
   <strong>Conteúdo</strong>
   <ol>
     <li><a href="#start">Como usar</a></li>
+    <li><a href="#animated">Ícones animados</a></li>
     <li><a href="#editor">O editor de ícones</a></li>
     <li><a href="#scratchpad">O scratchpad</a></li>
     <li><a href="#ai">Para assistentes de IA</a></li>
@@ -60,6 +61,22 @@
 <figure class="page__figure">
   <img src="img/guide/cards.webp" width="770" height="194" alt="Botões do card: lápis (editar), + (scratchpad) e ⋯ (downloads e React)." loading="lazy" />
   <figcaption>Botões do card: lápis (editar), + (scratchpad) e ⋯ (downloads e React).</figcaption>
+</figure>
+
+<h2 id="animated">Ícones animados</h2>
+<p>
+  Dois conjuntos se mexem sozinhos: o <strong>Line MD</strong>, ícones de linha que se desenham (os terminados em <em>loop</em> repetem sem parar), e o <strong>SVG Spinners</strong>, indicadores de carregamento. Na grade eles ficam parados e tocam quando você aponta o mouse ou chega neles pelo teclado. O SVG copiado ou baixado mantém a animação e toca onde você colar, sem JavaScript. No editor, no scratchpad e no PNG eles chegam parados, no último quadro, porque ali ficam só formas simples.
+</p>
+<figure class="page__figure">
+  <img src="img/guide/animados.webp" width="1000" height="260" alt="Ícones do Line MD se desenhando e indicadores de carregamento do SVG Spinners." loading="lazy" />
+  <figcaption>Ícones do Line MD se desenhando e indicadores de carregamento do SVG Spinners.</figcaption>
+</figure>
+<p>
+  Qualquer outro ícone também pode se mexer: escolha uma <em>Animação</em> nos controles de estilo (girar, pulsar, balançar, quicar ou desenhar). Ela vai no SVG copiado como um pequeno bloco de CSS. Quem pede ao sistema menos movimento vê todas as animações paradas.
+</p>
+<figure class="page__figure">
+  <img src="img/guide/animacao.webp" width="1000" height="260" alt="O mesmo sino com cada animação: girar, pulsar, balançar, quicar e desenhar." loading="lazy" />
+  <figcaption>O mesmo sino com cada animação: girar, pulsar, balançar, quicar e desenhar.</figcaption>
 </figure>
 
 <h2 id="editor">O editor de ícones</h2>
@@ -192,7 +209,7 @@
   depois do <code>#</code>, então nunca é enviado ao nosso servidor. No
   editor, <em>Compartilhar link</em> gera o mesmo tipo de link para o seu
   próprio projeto. Instruções para IAs:
-  <a href="llms.txt">llms.txt</a>.
+  <a href="llms.txt">llms.txt</a>. Programas também podem buscar em todos os conjuntos e pegar qualquer ícone como arquivo por uma API pública — <code>/api/search</code> e <code>/icon/&lt;conjunto&gt;/&lt;nome&gt;.svg</code> —, descrita no mesmo arquivo.
 </p>
 
 <h2 id="share">Compartilhar uma busca</h2>
