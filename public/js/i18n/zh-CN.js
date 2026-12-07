@@ -21,6 +21,8 @@ export default {
   "sets.all": "全部图标集",
   "sets.sections": "全部分区",
   "sets.combine": "把 {set} 加入已选的图标集",
+  "sets.clearAll": "全部取消",
+  "sets.clearAllTitle": "取消勾选所有图标集，再只勾选你需要的",
   "summary.setsHtml": "来自 {sets} 的 <strong>{total}</strong> 个图标，每个图标集一个分区。",
   "summary.allHtml": "来自全部图标集的 <strong>{total}</strong> 个图标和表情，每个图标集一个分区。选择一个图标集即可只在其中搜索。",
   "categories.all": "全部类别",

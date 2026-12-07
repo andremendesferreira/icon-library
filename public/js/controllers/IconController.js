@@ -38,11 +38,12 @@ export class IconController {
       this.salvarNoEndereco();
     });
     view.aoEscolherFonte((chave) => this.escolhaDaPessoa(chave));
-    view.aoSomarFonte((chave, marcado) => {
-      // Junta ou tira um conjunto dos que estão na tela; tirar o último não
-      // vale (as caixas voltam ao que era)
+    view.aoSomarFonte(() => {
+      // Vale o que está marcado: junta ou tira um conjunto dos que estão na
+      // tela, ou, depois de "Desmarcar todos", escolhe só o primeiro marcado.
+      // Tirar o último não vale (as caixas voltam ao que era)
       const atuais = model.chavesDe(model.fonteAtual);
-      const nova = model.escolha(marcado ? [...atuais, chave] : atuais.filter((c) => c !== chave));
+      const nova = model.escolha(view.caixasMarcadas());
       if (!nova) {
         view.marcarFonte(atuais, this.rotuloCurto(model.fonteAtual), { fechar: false });
         return;

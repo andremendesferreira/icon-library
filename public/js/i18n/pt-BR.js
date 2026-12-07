@@ -21,6 +21,8 @@ export default {
   "sets.all": "Todos os conjuntos",
   "sets.sections": "Todas as seções",
   "sets.combine": "Juntar {set} aos conjuntos escolhidos",
+  "sets.clearAll": "Desmarcar todos",
+  "sets.clearAllTitle": "Desmarca todos os conjuntos, para você marcar só os que quiser",
   "summary.setsHtml": "<strong>{total}</strong> ícones de {sets}, numa seção para cada um.",
   "summary.allHtml": "<strong>{total}</strong> ícones e emojis de todos os conjuntos, numa seção para cada um. Escolha um conjunto para buscar só nele.",
   "categories.all": "Todas as categorias",

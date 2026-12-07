@@ -21,6 +21,8 @@ export default {
   "sets.all": "Все наборы",
   "sets.sections": "Все разделы",
   "sets.combine": "Добавить {set} к выбранным наборам",
+  "sets.clearAll": "Снять все",
+  "sets.clearAllTitle": "Снимает отметку со всех наборов, чтобы отметить только нужные",
   "summary.setsHtml": "Иконок из наборов {sets}: <strong>{total}</strong>, по разделу на каждый набор.",
   "summary.allHtml": "Иконок и эмодзи из всех наборов: <strong>{total}</strong>, по разделу на каждый набор. Выберите набор, чтобы искать только в нём.",
   "categories.all": "Все категории",

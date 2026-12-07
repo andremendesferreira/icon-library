@@ -21,6 +21,8 @@ export default {
   "sets.all": "Tous les jeux",
   "sets.sections": "Toutes les sections",
   "sets.combine": "Ajouter {set} aux jeux choisis",
+  "sets.clearAll": "Tout décocher",
+  "sets.clearAllTitle": "Décoche tous les jeux, pour ne cocher que ceux que vous voulez",
   "summary.setsHtml": "<strong>{total}</strong> icônes de {sets}, une section par jeu.",
   "summary.allHtml": "<strong>{total}</strong> icônes et emojis de tous les jeux, une section par jeu. Choisissez un jeu pour ne chercher que dans celui-ci.",
   "categories.all": "Toutes les catégories",

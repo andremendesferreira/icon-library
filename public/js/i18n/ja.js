@@ -21,6 +21,8 @@ export default {
   "sets.all": "すべてのセット",
   "sets.sections": "すべてのセクション",
   "sets.combine": "{set} を選択中のセットに追加",
+  "sets.clearAll": "すべて解除",
+  "sets.clearAllTitle": "すべてのセットのチェックを外し、必要なものだけを選べます",
   "summary.setsHtml": "{sets} のアイコン <strong>{total}</strong> 個を、セットごとに表示しています。",
   "summary.allHtml": "すべてのセットのアイコンと絵文字 <strong>{total}</strong> 個を、セットごとに表示しています。セットを選ぶと、その中だけを検索します。",
   "categories.all": "すべてのカテゴリ",

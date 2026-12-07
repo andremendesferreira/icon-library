@@ -21,6 +21,8 @@ export default {
   "sets.all": "Alle Sets",
   "sets.sections": "Alle Abschnitte",
   "sets.combine": "{set} zu den gewählten Sets hinzufügen",
+  "sets.clearAll": "Alle abwählen",
+  "sets.clearAllTitle": "Wählt alle Sets ab, damit du nur die gewünschten ankreuzt",
   "summary.setsHtml": "<strong>{total}</strong> Icons aus {sets}, ein Abschnitt pro Set.",
   "summary.allHtml": "<strong>{total}</strong> Icons und Emojis aus allen Sets, ein Abschnitt pro Set. Wähle ein Set, um nur darin zu suchen.",
   "categories.all": "Alle Kategorien",

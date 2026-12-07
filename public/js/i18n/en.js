@@ -24,6 +24,8 @@ export default {
   "sets.all": "All sets",
   "sets.sections": "All sections",
   "sets.combine": "Add {set} to the chosen sets",
+  "sets.clearAll": "Clear all",
+  "sets.clearAllTitle": "Uncheck every set, then tick only the ones you want",
   "summary.setsHtml": "<strong>{total}</strong> icons from {sets}, in one section per set.",
   "summary.allHtml": "<strong>{total}</strong> icons and emoji from every set, in one section per set. Choose a set to search only in it.",
   "categories.all": "All categories",

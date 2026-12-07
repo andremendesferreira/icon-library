@@ -173,14 +173,19 @@ export class IconView {
       this.abrirPainelGrupos(false);
       this.abrirPainelFontes(this.painelFontes.hidden);
     });
-    this.painelFontes.addEventListener("click", (evento) =>
-      evento.stopPropagation(),
-    );
+    this.painelFontes.addEventListener("click", (evento) => {
+      evento.stopPropagation();
+      // "Desmarcar todos": só as caixas mudam; a grade continua com todos
+      // até a pessoa marcar o primeiro conjunto que quer (ou fechar o painel)
+      if (!evento.target.closest("[data-desmarcar]")) return;
+      this.marcarCaixas([]);
+      this.painelFontes.querySelector("[data-somar]")?.focus();
+    });
     // Setas percorrem os nomes e as caixas, na ordem do painel
     this.painelFontes.addEventListener("keydown", (evento) => {
       if (evento.key !== "ArrowDown" && evento.key !== "ArrowUp") return;
       evento.preventDefault();
-      const opcoes = [...this.painelFontes.querySelectorAll("[data-icon-set], [data-somar]")];
+      const opcoes = [...this.painelFontes.querySelectorAll("[data-icon-set], [data-desmarcar]:not([hidden]), [data-somar]")];
       const atual = opcoes.indexOf(document.activeElement);
       const passo = evento.key === "ArrowDown" ? 1 : -1;
       opcoes[(atual + passo + opcoes.length) % opcoes.length].focus();
@@ -217,6 +222,9 @@ export class IconView {
   abrirPainelFontes(aberto) {
     this.painelFontes.hidden = !aberto;
     this.seletor.setAttribute("aria-expanded", String(aberto));
+    // Fechou depois de "Desmarcar todos" sem marcar nada: as caixas voltam
+    // ao que está na tela
+    if (!aberto && this.escolhidas && !this.caixasMarcadas().length) this.marcarCaixas(this.escolhidas);
     if (aberto) {
       // O primeiro escolhido (ou "Todos os conjuntos")
       const marcada = this.painelFontes.querySelector("[data-somar]:checked");
@@ -235,7 +243,10 @@ export class IconView {
     this.painelFontes.innerHTML = Object.entries(fontes)
       .map(([chave, fonte]) => {
         const nome = `<button type="button" class="icon-set__option" data-icon-set="${chave}">${escapar(fonte.rotulo)}</button>`;
-        if (chave === todos) return `<div class="icon-set__linha icon-set__linha--todos">${nome}</div>`;
+        if (chave === todos) {
+          const titulo = escapar(t("sets.clearAllTitle"));
+          return `<div class="icon-set__linha icon-set__linha--todos">${nome}<button type="button" class="icon-set__desmarcar" data-desmarcar title="${titulo}" hidden>${escapar(t("sets.clearAll"))}</button></div>`;
+        }
         const rotulo = escapar(t("sets.combine", { set: fonte.rotulo }));
         return `<div class="icon-set__linha"><input type="checkbox" class="icon-set__somar" data-somar="${chave}" aria-label="${rotulo}" title="${rotulo}" />${nome}</div>`;
       })
@@ -250,9 +261,8 @@ export class IconView {
   // escolha vem do endereço da página, não de um clique. fechar: false quando
   // a pessoa está marcando caixas (o painel fica aberto)
   marcarFonte(escolhidas, rotulo, { focar = true, fechar = true } = {}) {
-    this.painelFontes.querySelectorAll("[data-somar]").forEach((caixa) => {
-      caixa.checked = escolhidas.includes(caixa.dataset.somar);
-    });
+    this.escolhidas = escolhidas;
+    this.marcarCaixas(escolhidas);
     this.seletorTexto.textContent = rotulo;
     this.seletor.classList.add("icon-set__button--active");
     this.botaoGrupos.disabled = false;
@@ -260,6 +270,21 @@ export class IconView {
     if (!fechar) return;
     this.abrirPainelFontes(false);
     if (focar) this.seletor.focus();
+  }
+
+  // As caixas do seletor; "Desmarcar todos" só aparece com todas marcadas
+  marcarCaixas(escolhidas) {
+    const caixas = [...this.painelFontes.querySelectorAll("[data-somar]")];
+    caixas.forEach((caixa) => {
+      caixa.checked = escolhidas.includes(caixa.dataset.somar);
+    });
+    const desmarcar = this.painelFontes.querySelector("[data-desmarcar]");
+    if (desmarcar) desmarcar.hidden = !caixas.length || !caixas.every((caixa) => caixa.checked);
+  }
+
+  // As chaves das caixas marcadas agora
+  caixasMarcadas() {
+    return [...this.painelFontes.querySelectorAll("[data-somar]:checked")].map((caixa) => caixa.dataset.somar);
   }
 
   // ── Personalização (tamanho, traço, cor) ───────────────────────────────────
