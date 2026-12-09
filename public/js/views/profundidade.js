@@ -30,6 +30,8 @@
         alvo = card;
         caixa = card.getBoundingClientRect();
       }
+      // Ponteiro na grade, fora de qualquer card (entre cards, num título)
+      if (!alvo) return;
       const x = (evento.clientX - caixa.left) / caixa.width - 0.5;
       const y = (evento.clientY - caixa.top) / caixa.height - 0.5;
       alvo.style.setProperty("--ry", `${(x * graus * 2).toFixed(2)}deg`);
