@@ -179,12 +179,14 @@ test("idioma: o corpo da página também sai traduzido (buscadores que não roda
   const html = (await pedir("/?lang=pt-BR")).corpo.toString();
   const pt = (await import("../public/js/i18n/pt-BR.js")).default;
   const corpo = html.slice(html.indexOf("<body"));
+  // Texto literal dentro de uma RegExp
+  const escaparRegex = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // Texto (data-i18n), HTML do dicionário (data-i18n-html) e atributos (data-i18n-attr)
-  assert.match(corpo, new RegExp(`data-i18n="hero.title">${pt["hero.title"]}<`));
-  assert.match(corpo, new RegExp(`data-i18n="hero.subtitle">${pt["hero.subtitle"].replace(/[.()]/g, "\\$&")}<`));
+  assert.match(corpo, new RegExp(`data-i18n="hero.title">${escaparRegex(pt["hero.title"])}<`));
+  assert.match(corpo, new RegExp(`data-i18n="hero.subtitle">${escaparRegex(pt["hero.subtitle"])}<`));
   assert.ok(!corpo.includes(">Find the right icon<"));
   assert.ok(corpo.includes(pt["sources.noteHtml"]));
-  assert.match(corpo, new RegExp(`placeholder="${pt["search.placeholder"].replace(/[.()]/g, "\\$&")}"`));
+  assert.match(corpo, new RegExp(`placeholder="${escaparRegex(pt["search.placeholder"])}"`));
   // Links das páginas de texto no idioma; Artigos só existe em EN/PT
   assert.match(corpo, /href="guide\.pt-BR\.html"[^>]*data-i18n-page="guide"/);
   assert.match(corpo, /href="articles\.pt-BR\.html"[^>]*data-i18n-page="articles"/);

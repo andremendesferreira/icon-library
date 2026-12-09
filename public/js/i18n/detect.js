@@ -62,8 +62,12 @@
   }
 
   // Nome do arquivo de uma página de texto: about.html, about.pt-BR.html…
+  // Só monta endereços relativos com nomes simples e idiomas da lista, para que
+  // um data-page estranho nunca vire um link "javascript:" ou de outro site
   function pagina(nome, idioma) {
-    return nome + (idioma === PADRAO ? "" : "." + idioma) + ".html";
+    var codigo = suportado(idioma) || PADRAO;
+    if (!/^[a-z0-9-]+$/.test(String(nome))) return "./";
+    return nome + (codigo === PADRAO ? "" : "." + codigo) + ".html";
   }
 
   var doLink = doEndereco();
