@@ -50,7 +50,7 @@ const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 const crypto = require("crypto");
-const { CoffeeError, coffeeFromEnv, coffeePromo } = require("./coffee");
+const { CoffeeError, coffeeFromEnv } = require("./coffee");
 const { IconlibraryError, createIconlibrary, postgresStore: iconlibraryStore } = require("./iconlibrary");
 const { ReportError, createReports, postgresStore: reportsStore } = require("./reports");
 const { ReviewError, createReviews, postgresStore: reviewsStore, avatarPng, MAX_COMMENT, MIN_COMMENT, MAX_NAME } = require("./reviews");
@@ -321,8 +321,12 @@ function guardAdmin(req, res, ctx, json) {
     else send(req, res, status, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", ...headers }, body.error);
     return false;
   };
-  if (!ctx.adminPassword || !(ctx.iconlibrary || ctx.reports || ctx.reviews || ctx.searchMisses || ctx.synonyms)) return fail(404, { error: "not_found" });
-  if (isAdmin(req, ctx)) return true;
+  if (!ctx.adminPassword || !(ctx.iconlibrary || ctx.reports || ctx.reviews || ctx.searchMisses || ctx.synonyms || ctx.coffee?.admin)) return fail(404, { error: "not_found" });
+  if (isAdmin(req, ctx)) {
+    // Every change must come from the /admin page itself (see fromAdminPage)
+    if (req.method !== "GET" && req.method !== "HEAD" && !fromAdminPage(req)) return fail(403, { error: "cross_site" });
+    return true;
+  }
   if (!ctx.limit(`admin ${clientIp(req)}`, LIMITS.admin)) return fail(429, { error: "too_many" });
   return fail(401, { error: "unauthorized" }, { "WWW-Authenticate": 'Basic realm="Icon Library admin", charset="UTF-8"' });
 }
@@ -418,6 +422,55 @@ async function handleModeration(req, res, url, ctx) {
     return sendJson(req, res, 404, { error: "not_found" });
   } catch (err) {
     return fail(err);
+  }
+}
+
+// A change sent by the /admin page itself (guardAdmin requires it for every
+// write under /admin and /api/admin/). The browser sends the Basic
+// credentials to any site that posts here, so a write must come as JSON
+// (a cross-site form cannot send that without a CORS preflight, which this
+// server never answers) and, when the browser says where it came from, from
+// this same origin
+function fromAdminPage(req) {
+  if (!/^application\/json\b/i.test(req.headers["content-type"] || "")) return false;
+  const site = req.headers["sec-fetch-site"];
+  if (site && site !== "same-origin") return false;
+  const origin = req.headers.origin;
+  if (origin) {
+    try {
+      if (new URL(origin).host !== req.headers.host) return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+// /admin → Café: the Stripe link, the accepted link ids, the price and the
+// promotion, saved in the database so a new price needs no deploy
+//   GET  /api/admin/coffee          what is in use, where it comes from, Stripe's price
+//   POST /api/admin/coffee          { link, linkIds, price, autoPrice, promo? } → saved
+//   POST /api/admin/coffee/reset    back to stack.env
+async function handleCoffeeAdmin(req, res, url, ctx) {
+  if (!ctx.coffee?.admin) return sendJson(req, res, 404, { error: "not_found" });
+  if (!guardAdmin(req, res, ctx, true)) return;
+  try {
+    if (url === "/api/admin/coffee" && (req.method === "GET" || req.method === "HEAD"))
+      return sendJson(req, res, 200, await ctx.coffee.admin.get());
+    if (url !== "/api/admin/coffee" && url !== "/api/admin/coffee/reset") return sendJson(req, res, 404, { error: "not_found" });
+    if (req.method !== "POST") return sendJson(req, res, 405, { error: "method" });
+    if (url === "/api/admin/coffee/reset") {
+      const result = await ctx.coffee.admin.reset();
+      console.log("[coffee] settings reset to stack.env from /admin");
+      return sendJson(req, res, 200, result);
+    }
+    const result = await ctx.coffee.admin.save(await readJson(req));
+    console.log(`[coffee] settings saved from /admin: link ids ${result.settings.linkIds.join(", ")}`);
+    return sendJson(req, res, 200, result);
+  } catch (err) {
+    if (err instanceof CoffeeError) return sendJson(req, res, err.status, { error: err.code });
+    logError("[coffee admin]", err);
+    return sendJson(req, res, 500, { error: "server" });
   }
 }
 
@@ -960,6 +1013,7 @@ async function handleApi(req, res, url, ctx) {
     return sendJson(req, res, ctx.health.ok ? 200 : 503, { ...ctx.health, version: VERSION.commit ? VERSION.commit.slice(0, 7) : null });
   }
   if (url.startsWith("/api/moderation/")) return handleModeration(req, res, url, ctx);
+  if (url === "/api/admin/coffee" || url.startsWith("/api/admin/coffee/")) return handleCoffeeAdmin(req, res, url, ctx);
   if (url === "/api/search-misses" || url.startsWith("/api/admin/search-misses")) return handleSearchMisses(req, res, url, ctx);
   if (url.startsWith("/api/synonyms/")) return handleSynonyms(req, res, url, ctx);
   if (url === "/api/admin/synonyms" || url.startsWith("/api/admin/synonyms/")) return handleSynonymAdmin(req, res, url, ctx);
@@ -979,8 +1033,12 @@ async function handleApi(req, res, url, ctx) {
   if (url === "/api/coffee/config") {
     if (req.method !== "GET" && req.method !== "HEAD") return sendJson(req, res, 405, { error: "method" });
     if (!coffee) return sendJson(req, res, 200, { enabled: false });
-    const promo = coffeePromo(process.env);
-    return sendJson(req, res, 200, { ...coffee.config(), price: process.env.COFFEE_PRICE || "US$ 3", ...(promo && { promo }) });
+    try {
+      return sendJson(req, res, 200, await coffee.config());
+    } catch (err) {
+      logError("[coffee]", err);
+      return sendJson(req, res, 200, { enabled: false });
+    }
   }
   const actions = { "/api/coffee/redeem": "redeem", "/api/coffee/claim": "claim" };
   if (!actions[url]) return sendJson(req, res, 404, { error: "not_found" });
@@ -1202,11 +1260,13 @@ if (require.main === module) {
       }
     };
     const coffeeOk = await usable("coffee", "coffee and Iconlibrary are off");
+    // Café settings in /admin (migration 010); without them stack.env rules
+    const coffeeSettingsOk = coffeeOk && (await usable("coffeeSettings", "coffee settings in /admin are off (stack.env is used)"));
     const iconlibraryOk = coffeeOk && (await usable("iconlibrary", "Iconlibrary is off"));
     const reports = (await usable("reports", "bug reports are off")) ? createReports({ store: reportsStore(pool) }) : null;
     if (pool && health.ok) console.log("[db] connected");
     // Without PG_HOST, coffeeFromEnv explains that the database is missing
-    const coffee = !process.env.PG_HOST || coffeeOk ? coffeeFromEnv(process.env, coffeeOk ? pool : null) : null;
+    const coffee = !process.env.PG_HOST || coffeeOk ? coffeeFromEnv(process.env, coffeeOk ? pool : null, { settings: coffeeSettingsOk }) : null;
     const iconlibrary = iconlibraryOk && coffee
       ? createIconlibrary({ store: iconlibraryStore(pool), supporter: (code) => coffee.supporter(code) })
       : null;
@@ -1252,7 +1312,7 @@ if (require.main === module) {
       console.log(`Supporter reviews: ${reviews ? `on, logins: ${oauth ? oauth.providers().join(", ") : "none (set *_OAUTH_ID/SECRET)"}` : off("needs the database and the coffee")}`);
       console.log(`Searches with no results: ${searchMisses ? "on" : off("needs the database")}`);
       console.log(`Learned synonyms: ${synonyms ? (moderationToken ? "on" : "dictionary on, agent off (set MODERATION_TOKEN)") : off("needs the database and migration 008")}`);
-      console.log(`Admin (/admin): ${(iconlibrary || reports || reviews || searchMisses || synonyms) && adminPassword ? "on" : "off (set ADMIN_PASSWORD)"}`);
+      console.log(`Admin (/admin): ${(iconlibrary || reports || reviews || searchMisses || synonyms || coffee?.admin) && adminPassword ? "on" : "off (set ADMIN_PASSWORD)"}`);
       console.log(`Version: ${VERSION.commit ? VERSION.commit.slice(0, 7) : "unknown commit"}${VERSION.built ? `, built ${VERSION.built}` : ""}`);
       console.log(`Moderation API: ${iconlibrary && moderationToken ? `on${previewAvailable() ? "" : " (no PNG previews: renderer missing)"}` : "off (set MODERATION_TOKEN)"}`);
       console.log(`IndexNow: ${indexNow && site ? "on, sitemap sent in a minute" : "off (set INDEXNOW_KEY and SITE_URL)"}`);

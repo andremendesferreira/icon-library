@@ -45,6 +45,19 @@
     .avaliacao .foto { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #e4e9f0; display: grid; place-items: center; font-weight: 700; color: #5a6b7b; }
     .estrelas { color: #8a5a00; font-size: 18px; letter-spacing: 2px; }
     .avaliacao blockquote { margin: 6px 0; white-space: pre-wrap; word-break: break-word; font-size: 14.5px; line-height: 1.5; }
+    .cafe { grid-column: 1 / -1; display: grid; gap: 14px; max-width: 720px; padding: 20px 22px; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .cafe fieldset { display: grid; gap: 12px; margin: 0; padding: 14px 16px; border: 1px solid #dfe6ee; border-radius: 10px; }
+    .cafe legend { padding: 0 6px; font-weight: 600; }
+    .cafe label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+    .cafe label.caixa { display: flex; align-items: center; gap: 8px; }
+    .cafe input[type="text"], .cafe input[type="url"], .cafe input[type="date"], .cafe textarea { padding: 8px 10px; border: 1px solid #8a99a8; border-radius: 8px; font: inherit; font-weight: 400; }
+    .cafe textarea { min-height: 70px; resize: vertical; }
+    .cafe small { font-weight: 400; color: #5a6b7b; }
+    .cafe .origem { margin: 0; padding: 10px 12px; border-radius: 8px; background: #eef4ff; font-size: 14px; }
+    .cafe .origem.env { background: #fff6e0; }
+    .cafe .acoes button { font-size: 14px; padding: 8px 16px; }
+    .cafe [role="status"]:empty { display: none; }
+    .cafe [role="status"] { margin: 0; font-weight: 600; }
   </style>
   <h1>Icon Library — administração</h1>
   <div class="areas" role="group" aria-label="Área">
@@ -52,6 +65,7 @@
     <button type="button" data-area="avaliacoes" aria-pressed="false">Avaliações</button>
     <button type="button" data-area="bugs" aria-pressed="false">Relatos de bug</button>
     <button type="button" data-area="buscas" aria-pressed="false">Buscas sem resultado</button>
+    <button type="button" data-area="cafe" aria-pressed="false">Café</button>
   </div>
   <p class="nota" id="nota"></p>
   <div class="abas" id="abas" role="group" aria-label="Situação"></div>
@@ -68,7 +82,8 @@
     const texto = (valor) => {
       const el = document.createElement("span");
       el.textContent = valor ?? "";
-      return el.innerHTML;
+      // Aspas também: o texto vai para dentro de atributos (value="…", data-…)
+      return el.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     };
     const data = (valor) => (valor ? new Date(valor).toLocaleString("pt-BR") : "—");
     // O SVG vira imagem: mesmo já validado no servidor, nada dele roda aqui
@@ -158,6 +173,12 @@
             </div>
           </article>`,
       },
+      // Formulário, não lista: link, IDs aceitos, preço e promoção do café
+      cafe: {
+        nota:
+          "Link do Stripe, preço e promoção do café, sem deploy. Ao trocar de link, ponha o ID novo em \"ID do link atual\" e deixe o antigo em \"IDs antigos\" por uns dias: quem pagou no link antigo e ainda não voltou ao site continua recebendo o código. Vale assim que salvar.",
+        abas: [],
+      },
       bugs: {
         nota:
           "Relatos enviados pelo formulário do rodapé. Quem informou e-mail pode receber resposta; marque como resolvido quando corrigir.",
@@ -213,7 +234,138 @@
         .join("");
     }
 
+    // ── Café ──────────────────────────────────────────────────────────────
+    const ERROS_CAFE = {
+      bad_link: "O link precisa ser https://buy.stripe.com/… (copie de Payment Links → o link → Copiar).",
+      bad_link_ids: "Informe o ID do link atual (plink_…) e no máximo 9 IDs antigos, um por linha.",
+      bad_price: "Preço inválido: até 20 caracteres, como \"USD 3\" ou \"US$ 3\".",
+      bad_promo_label: "Nome da promoção inválido (até 40 letras, números e pontuação simples).",
+      bad_promo_regular: "Preço normal da promoção inválido.",
+      bad_promo_until: "Último dia da promoção inválido.",
+      link_mismatch: "O Stripe diz que esse ID é de outro link (ou não existe). Confira: com o ID errado, todo pagamento seria recusado.",
+      cross_site: "O servidor recusou um envio de fora desta página.",
+    };
+    const ERROS_PRECO = {
+      no_permission: "a chave do Stripe não tem a permissão \"Payment Links: Read\"",
+      no_link_id: "falta o ID do link",
+      no_price: "o link não tem preço",
+      stripe_unavailable: "o Stripe não respondeu",
+    };
+
+    function formularioCafe({ source, settings: s, stripePrice, linkMatches }) {
+      const valor = (v) => texto(v ?? "");
+      const lido = stripePrice.value
+        ? `O Stripe informa <strong>${texto(stripePrice.value)}</strong> para o link atual.`
+        : `Não deu para ler o preço no Stripe: ${texto(ERROS_PRECO[stripePrice.error] || stripePrice.error || "erro")}.`;
+      return `
+        <form class="cafe" id="form-cafe" novalidate>
+          <p class="origem ${source === "env" ? "env" : ""}">${source === "env"
+            ? "Em uso: valores do <code>stack.env</code>. Ao salvar, passam a valer os deste formulário (e o <code>stack.env</code> fica só de reserva)."
+            : "Em uso: valores salvos aqui no /admin."}</p>
+          <fieldset>
+            <legend>Link de pagamento</legend>
+            <label>Link do Stripe
+              <input type="url" name="link" required value="${valor(s.link)}" placeholder="https://buy.stripe.com/…" autocomplete="off" spellcheck="false" />
+            </label>
+            <label>ID do link atual
+              <input type="text" name="idAtual" required value="${valor(s.linkIds[0])}" placeholder="plink_…" autocomplete="off" spellcheck="false" />
+              <small>No Stripe: Payment Links → o link → o ID aparece no endereço e no topo da página.</small>
+              <small>${linkMatches === true ? "✔ O Stripe confirma que este ID é do link acima." : linkMatches === false ? "✘ O Stripe diz que este ID não é do link acima." : "O Stripe não pôde confirmar se o ID é do link (a chave precisa de \"Payment Links: Read\")."}</small>
+            </label>
+            <label>IDs antigos ainda aceitos
+              <textarea name="idsAntigos" spellcheck="false" placeholder="um por linha">${valor(s.linkIds.slice(1).join("\n"))}</textarea>
+              <small>Pagamentos destes links também viram código de apoiador. Tire um daqui quando ninguém mais puder voltar dele (o código vale para pagamentos de até 30 dias).</small>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Preço</legend>
+            <label>Preço mostrado no botão
+              <input type="text" name="price" required maxlength="20" value="${valor(s.price)}" placeholder="USD 3" />
+            </label>
+            <label class="caixa"><input type="checkbox" name="autoPrice" ${s.autoPrice ? "checked" : ""} /> Ler o preço do Stripe (o digitado fica de reserva)</label>
+            <small>${lido}</small>
+          </fieldset>
+          <fieldset>
+            <legend>Promoção (opcional)</legend>
+            <label>Nome
+              <input type="text" name="promoLabel" maxlength="40" value="${valor(s.promo?.label)}" placeholder="Black Friday" />
+              <small>Em branco, sem promoção. O preço cobrado é sempre o do link: troque o link também.</small>
+            </label>
+            <label>Preço normal (mostrado junto da promoção)
+              <input type="text" name="promoRegular" maxlength="20" value="${valor(s.promo?.regular)}" placeholder="USD 3" />
+            </label>
+            <label>Último dia (some sozinha depois, à meia-noite de Brasília)
+              <input type="date" name="promoUntil" value="${valor(s.promo?.until)}" />
+            </label>
+          </fieldset>
+          <p role="status" id="status-cafe"></p>
+          <div class="acoes">
+            <button type="submit" class="aprovar">Salvar</button>
+            ${source === "admin" ? '<button type="button" data-cafe="reset">Voltar ao stack.env</button>' : ""}
+          </div>
+        </form>`;
+    }
+
+    async function carregarCafe() {
+      lista.innerHTML = '<p class="vazio">Carregando…</p>';
+      try {
+        const res = await fetch(api("/api/admin/coffee"));
+        if (res.status === 404) throw new Error("desligado no servidor (falta o Stripe, o banco ou a migration 010)");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        lista.innerHTML = formularioCafe(await res.json());
+      } catch (erro) {
+        lista.innerHTML = `<p class="erro">Não foi possível carregar: ${texto(erro.message)}</p>`;
+      }
+    }
+
+    async function enviarCafe(caminho, corpo) {
+      const status = document.getElementById("status-cafe");
+      const botoes = lista.querySelectorAll(".cafe button");
+      botoes.forEach((b) => (b.disabled = true));
+      try {
+        const res = await fetch(api(caminho), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(corpo),
+        });
+        const resposta = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          status.textContent = ERROS_CAFE[resposta.error] || `Erro: ${resposta.error || res.status}`;
+          botoes.forEach((b) => (b.disabled = false));
+          return;
+        }
+        lista.innerHTML = formularioCafe(resposta);
+        document.getElementById("status-cafe").textContent = "Salvo. Já está valendo no site.";
+      } catch (erro) {
+        status.textContent = `Erro: ${erro.message}`;
+        botoes.forEach((b) => (b.disabled = false));
+      }
+    }
+
+    lista.addEventListener("submit", (evento) => {
+      if (evento.target.id !== "form-cafe") return;
+      evento.preventDefault();
+      const f = new FormData(evento.target);
+      const campo = (nome) => String(f.get(nome) || "").trim();
+      const antigos = campo("idsAntigos").split(/[\s,]+/).filter(Boolean);
+      const label = campo("promoLabel");
+      enviarCafe("/api/admin/coffee", {
+        link: campo("link"),
+        linkIds: [campo("idAtual"), ...antigos],
+        price: campo("price"),
+        autoPrice: f.get("autoPrice") === "on",
+        promo: label ? { label, regular: campo("promoRegular"), until: campo("promoUntil") } : null,
+      });
+    });
+
+    lista.addEventListener("click", (evento) => {
+      if (!evento.target.closest('[data-cafe="reset"]')) return;
+      if (!window.confirm("Apagar os valores salvos aqui e voltar a usar o stack.env?")) return;
+      enviarCafe("/api/admin/coffee/reset", {});
+    });
+
     async function carregar() {
+      if (area === "cafe") return carregarCafe();
       const config = AREAS[area];
       lista.innerHTML = '<p class="vazio">Carregando…</p>';
       try {
@@ -306,7 +458,7 @@ Sem ícones, ficaram de fora: ${fora.join(", ")}` : ""}`);
       const botao = evento.target.closest("[data-area]");
       if (!botao || botao.dataset.area === area) return;
       area = botao.dataset.area;
-      situacao = AREAS[area].abas[0][0];
+      situacao = AREAS[area].abas[0]?.[0] ?? "";
       for (const b of document.querySelectorAll("[data-area]"))
         b.setAttribute("aria-pressed", String(b === botao));
       mostrarAbas();

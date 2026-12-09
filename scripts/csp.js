@@ -62,7 +62,9 @@ const sha256 = (text) => `'sha256-${crypto.createHash("sha256").update(text, "ut
 
 // The inline <script> and <style> of a page → a policy that allows only them
 function strictPolicyFor(html) {
-  const text = Buffer.isBuffer(html) ? html.toString("utf8") : String(html);
+  // The browser hashes the text after the HTML parser turns CRLF into LF, so a
+  // copy checked out on Windows (CRLF) must be hashed the same way
+  const text = (Buffer.isBuffer(html) ? html.toString("utf8") : String(html)).replace(/\r\n?/g, "\n");
   const blocks = (tag) =>
     [...text.matchAll(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "gi"))].map((m) => sha256(m[1]));
   return [

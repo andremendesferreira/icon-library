@@ -232,3 +232,212 @@ test("API: tentativas demais de código são bloqueadas", async () => {
     servidorLimite.close();
   }
 });
+
+// ── Configuração no /admin (tabela coffee_settings) ─────────────────────────
+const AJUSTES = {
+  link: "https://buy.stripe.com/novo_link3",
+  linkIds: ["plink_novo12345", "plink_1abcdefgh"],
+  price: "USD 3",
+  autoPrice: false,
+  promo: null,
+};
+
+test("ajustes: só link do Stripe, IDs plink_, preço curto e promoção com data válida", () => {
+  const { validateSettings } = cafe;
+  assert.deepEqual(validateSettings({ ...AJUSTES, linkIds: [" plink_novo12345 ", "plink_novo12345", ""] }).linkIds, ["plink_novo12345"]);
+  const ruins = [
+    [{ link: "https://evil.example/buy" }, "bad_link"],
+    [{ link: "https://buy.stripe.com.evil.example/x1234" }, "bad_link"],
+    [{ link: "javascript:alert(1)" }, "bad_link"],
+    [{ linkIds: [] }, "bad_link_ids"],
+    [{ linkIds: ["cs_test_123456789"] }, "bad_link_ids"],
+    [{ linkIds: Array.from({ length: 11 }, (_, i) => `plink_abcdefgh${i}`) }, "bad_link_ids"],
+    [{ price: "<b>3</b>" }, "bad_price"],
+    [{ price: "" }, "bad_price"],
+    [{ promo: { label: "<script>" } }, "bad_promo_label"],
+    [{ promo: { label: "Natal", until: "2026-02-30" } }, "bad_promo_until"],
+    [{ promo: { label: "Natal", regular: "x".repeat(30) } }, "bad_promo_regular"],
+  ];
+  for (const [mudanca, codigo] of ruins) assert.throws(() => validateSettings({ ...AJUSTES, ...mudanca }), { status: 400, code: codigo }, codigo);
+  assert.deepEqual(validateSettings({ ...AJUSTES, promo: { label: "Natal", regular: "USD 3", until: "2026-12-25" } }).promo, { label: "Natal", regular: "USD 3", until: "2026-12-25" });
+  // autoPrice só com true de verdade
+  assert.equal(validateSettings({ ...AJUSTES, autoPrice: "true" }).autoPrice, false);
+});
+
+test("preço do Stripe: centavos, moedas sem centavos e item sem preço", () => {
+  assert.equal(cafe.formatPrice({ unit_amount: 300, currency: "usd" }), "USD 3");
+  assert.equal(cafe.formatPrice({ unit_amount: 1590, currency: "brl" }), "BRL 15.90");
+  assert.equal(cafe.formatPrice({ unit_amount: 500, currency: "jpy" }), "JPY 500");
+  assert.equal(cafe.formatPrice(null), null);
+});
+
+// Stripe de mentira com sessões e o item do link (payment_links/…/line_items)
+function stripeComPreco(sessoes, precos, links = {}) {
+  const chamadas = [];
+  const fetch = async (url) => {
+    // O link em si (para conferir se o ID é do link salvo); desconhecido = sem permissão
+    const link = /payment_links\/([^/?]+)$/.exec(url);
+    if (link) {
+      const id = decodeURIComponent(link[1]);
+      if (links[id] === 404) return { ok: false, status: 404, json: async () => ({}) };
+      return links[id] ? { ok: true, status: 200, json: async () => ({ url: links[id] }) } : { ok: false, status: 403, json: async () => ({}) };
+    }
+    chamadas.push(url);
+    const item = /payment_links\/([^/]+)\/line_items/.exec(url);
+    if (item) {
+      const preco = precos[decodeURIComponent(item[1])];
+      if (preco === 403) return { ok: false, status: 403, json: async () => ({}) };
+      return preco ? { ok: true, status: 200, json: async () => ({ data: [{ price: preco }] }) } : { ok: false, status: 404, json: async () => ({}) };
+    }
+    const sessao = sessoes[decodeURIComponent(url.split("/").pop())];
+    return sessao ? { ok: true, status: 200, json: async () => sessao } : { ok: false, status: 404, json: async () => ({}) };
+  };
+  return { fetch, chamadas };
+}
+
+test("ajustes salvos substituem o stack.env: link, IDs aceitos, preço e promoção", async () => {
+  let agora = PAGO_EM * 1000 + DIA;
+  const stripe = stripeComPreco(
+    { cs_test_antigo12345: { ...PAGA, payment_link: "plink_1abcdefgh" }, cs_test_outro123456: { ...PAGA, payment_link: "plink_estranho1" } },
+    { plink_novo12345: { unit_amount: 500, currency: "usd" } },
+  );
+  const c = createCoffee({
+    stripeKey: "sk_test_x",
+    paymentLink: "https://buy.stripe.com/env",
+    paymentLinkId: "plink_envenv12",
+    price: "USD 3",
+    promo: { label: "Antiga", regular: null, until: null },
+    settings: cafe.settingsMemory(),
+    store: memoryStore(),
+    fetch: stripe.fetch,
+    now: () => agora,
+  });
+  // Nada salvo: o stack.env, com a promoção dele
+  assert.deepEqual(await c.config(), { enabled: true, link: "https://buy.stripe.com/env", days: 30, devices: 3, price: "USD 3", promo: { label: "Antiga", regular: null, until: null } });
+  assert.equal((await c.admin.get()).source, "env");
+
+  const salvo = await c.admin.save({ ...AJUSTES, promo: { label: "Natal", regular: "USD 5", until: "2026-10-05" } });
+  assert.equal(salvo.source, "admin");
+  assert.deepEqual(await c.config(), {
+    enabled: true, link: AJUSTES.link, days: 30, devices: 3, price: "USD 3",
+    promo: { label: "Natal", regular: "USD 5", until: "2026-10-05" },
+  });
+  // Pagamento num link antigo ainda aceito vira código; de outro link, não
+  assert.match((await c.redeem("cs_test_antigo12345")).code, /^CAFE-/);
+  await assert.rejects(c.redeem("cs_test_outro123456"), { status: 403, code: "other_payment" });
+
+  // Preço lido do Stripe; a promoção some depois do último dia
+  await c.admin.save({ ...AJUSTES, autoPrice: true, promo: { label: "Natal", until: "2026-10-05" } });
+  agora = Date.parse("2026-10-07T12:00:00Z");
+  assert.deepEqual(await c.config(), { enabled: true, link: AJUSTES.link, days: 30, devices: 3, price: "USD 5" });
+  assert.equal((await c.admin.get()).stripePrice.value, "USD 5");
+
+  // Voltar ao stack.env
+  assert.equal((await c.admin.reset()).source, "env");
+  assert.equal((await c.config()).link, "https://buy.stripe.com/env");
+});
+
+test("sem permissão no Stripe, o preço digitado continua valendo", async () => {
+  const stripe = stripeComPreco({}, { plink_novo12345: 403 });
+  const c = createCoffee({ stripeKey: "sk_test_x", paymentLink: "https://buy.stripe.com/env", settings: cafe.settingsMemory({ ...AJUSTES, autoPrice: true }), store: memoryStore(), fetch: stripe.fetch });
+  const avisos = [];
+  const aviso = console.warn;
+  console.warn = (m) => avisos.push(m);
+  try {
+    assert.equal((await c.config()).price, "USD 3");
+    assert.equal((await c.admin.get()).stripePrice.error, "no_permission");
+    // Lido uma vez e guardado: não pergunta ao Stripe a cada visita
+    await c.config();
+    assert.equal(stripe.chamadas.length, 1);
+    assert.equal(avisos.length, 1);
+  } finally {
+    console.warn = aviso;
+  }
+});
+
+test("API do /admin → Café: senha, só JSON da própria origem, salvar e voltar", async () => {
+  const c = createCoffee({ stripeKey: "sk_test_x", paymentLink: "https://buy.stripe.com/env", settings: cafe.settingsMemory(), store: memoryStore(), fetch: stripeComPreco({}, {}).fetch });
+  const srv = servidor.createServer({ coffee: c, adminPassword: "segredo-de-teste" });
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  const raiz = `http://127.0.0.1:${srv.address().port}`;
+  const auth = `Basic ${Buffer.from("admin:segredo-de-teste").toString("base64")}`;
+  const enviar = (rota, corpo, cabecalhos = {}) =>
+    fetch(`${raiz}${rota}`, { method: "POST", headers: { Authorization: auth, "Content-Type": "application/json", ...cabecalhos }, body: JSON.stringify(corpo) });
+  const logs = console.log;
+  console.log = () => {};
+  try {
+    assert.equal((await fetch(`${raiz}/api/admin/coffee`)).status, 401);
+    const lido = await (await fetch(`${raiz}/api/admin/coffee`, { headers: { Authorization: auth } })).json();
+    assert.equal(lido.source, "env");
+    assert.equal(lido.settings.link, "https://buy.stripe.com/env");
+    // Formulário de outro site (text/plain) ou outra origem: recusado
+    assert.equal((await enviar("/api/admin/coffee", AJUSTES, { "Content-Type": "text/plain" })).status, 403);
+    assert.equal((await enviar("/api/admin/coffee", AJUSTES, { Origin: "https://evil.example" })).status, 403);
+    assert.equal((await enviar("/api/admin/coffee", AJUSTES, { "Sec-Fetch-Site": "cross-site" })).status, 403);
+    assert.deepEqual(await (await enviar("/api/admin/coffee", { ...AJUSTES, link: "https://evil.example/x" })).json(), { error: "bad_link" });
+    // Salvar vale na hora para a página
+    const salvo = await enviar("/api/admin/coffee", AJUSTES, { Origin: raiz, "Sec-Fetch-Site": "same-origin" });
+    assert.equal(salvo.status, 200);
+    assert.equal((await (await fetch(`${raiz}/api/coffee/config`)).json()).link, AJUSTES.link);
+    assert.equal((await enviar("/api/admin/coffee/reset", {})).status, 200);
+    assert.equal((await (await fetch(`${raiz}/api/coffee/config`)).json()).link, "https://buy.stripe.com/env");
+  } finally {
+    console.log = logs;
+    srv.close();
+  }
+});
+
+test("salvar recusa um ID que é de outro link (todo pagamento seria recusado)", async () => {
+  const stripe = stripeComPreco({}, {}, { plink_novo12345: "https://buy.stripe.com/outro_link", plink_sumiu1234: 404 });
+  const c = createCoffee({ stripeKey: "sk_test_x", paymentLink: "https://buy.stripe.com/env", settings: cafe.settingsMemory(), store: memoryStore(), fetch: stripe.fetch });
+  await assert.rejects(c.admin.save(AJUSTES), { status: 400, code: "link_mismatch" });
+  await assert.rejects(c.admin.save({ ...AJUSTES, linkIds: ["plink_sumiu1234"] }), { status: 400, code: "link_mismatch" });
+  const certo = await c.admin.save({ ...AJUSTES, link: "https://buy.stripe.com/outro_link" });
+  assert.equal(certo.linkMatches, true);
+});
+
+test("banco fora do ar sem nada lido: café desligado e resgate recusado (nunca cai para o stack.env)", async () => {
+  let agora = PAGO_EM * 1000 + DIA;
+  let falha = true;
+  let leituras = 0;
+  const settings = {
+    async load() {
+      leituras++;
+      if (falha) throw new Error("connection refused");
+      return null;
+    },
+    async save() {},
+    async clear() {},
+  };
+  const c = createCoffee({ stripeKey: "sk_test_x", paymentLink: "https://buy.stripe.com/env", settings, store: memoryStore(), fetch: stripeFalso({ cs_test_pago123456: PAGA }).fetch, now: () => agora });
+  const erro = console.error;
+  console.error = () => {};
+  try {
+    assert.deepEqual(await c.config(), { enabled: false });
+    await assert.rejects(c.redeem("cs_test_pago123456"), { status: 503, code: "settings_unavailable" });
+    // Não pergunta ao banco a cada visita durante a queda
+    await c.config();
+    assert.equal(leituras, 1);
+    agora += 11_000;
+    falha = false;
+    assert.equal((await c.config()).enabled, true);
+  } finally {
+    console.error = erro;
+  }
+});
+
+test("/admin: toda gravação precisa vir da própria página (JSON, mesma origem)", async () => {
+  const c = createCoffee({ stripeKey: "sk_test_x", paymentLink: "https://buy.stripe.com/env", settings: cafe.settingsMemory(), store: memoryStore(), fetch: stripeComPreco({}, {}).fetch });
+  const srv = servidor.createServer({ coffee: c, adminPassword: "segredo-de-teste" });
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  const raiz = `http://127.0.0.1:${srv.address().port}`;
+  const auth = `Basic ${Buffer.from("admin:segredo-de-teste").toString("base64")}`;
+  try {
+    // Um formulário text/plain de outro site, com a senha em cache no navegador
+    const r = await fetch(`${raiz}/api/admin/icons/1/approve`, { method: "POST", headers: { Authorization: auth, "Content-Type": "text/plain" }, body: "{}" });
+    assert.equal(r.status, 403);
+    assert.deepEqual(await r.json(), { error: "cross_site" });
+  } finally {
+    srv.close();
+  }
+});

@@ -59,7 +59,8 @@ test("/admin: CSP estrita, com o hash exato do script e do estilo da página", a
   const html = await r.text();
   const hash = (tag) => {
     const m = new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`).exec(html);
-    return `'sha256-${createHash("sha256").update(m[1], "utf8").digest("base64")}'`;
+    // Como o navegador: o parser HTML troca CRLF por LF antes do hash
+    return `'sha256-${createHash("sha256").update(m[1].replace(/\r\n?/g, "\n"), "utf8").digest("base64")}'`;
   };
   assert.match(politica, /^default-src 'none'/);
   assert.ok(politica.includes(`script-src ${hash("script")}`), "o script do /admin roda");

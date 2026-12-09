@@ -97,6 +97,7 @@ async function pendingMigrations(pool, dir = MIGRATIONS) {
 // GRANT turns only that feature off, at start-up
 const FEATURE_TABLES = {
   coffee: { coffee_supporters: ["SELECT", "INSERT", "UPDATE"], coffee_renewals: ["SELECT", "INSERT"] },
+  coffeeSettings: { coffee_settings: ["SELECT", "INSERT", "UPDATE", "DELETE"] },
   iconlibrary: { iconlibrary_icons: ["SELECT", "INSERT", "UPDATE", "DELETE"] },
   reports: { bug_reports: ["SELECT", "INSERT", "UPDATE", "DELETE"] },
   reviews: { reviews: ["SELECT", "INSERT", "UPDATE", "DELETE"] },
