@@ -62,3 +62,21 @@ test("indexnow: os endereços enviados são os do sitemap, com o endereço públ
   assert.ok(urls.includes("https://iconlibrary.io/?lang=ja"));
   assert.ok(urls.every((u) => u.startsWith("https://iconlibrary.io/")));
 });
+
+test("indexnow: depois de um deploy, só as páginas que mudaram nos últimos 7 dias", () => {
+  const site = "https://iconlibrary.io";
+  const agora = new Date("2026-12-12T12:00:00Z");
+  const datas = { "index.html": "2026-11-01", "about.html": "2026-12-06", "about.pt-BR.html": "2026-12-04", "lgpd-icon.html": "2026-12-12" };
+  const urls = servidor.changedUrls(site, { now: agora, dates: datas });
+  assert.ok(urls.includes(`${site}/about.html`));
+  assert.ok(urls.includes(`${site}/lgpd-icon.html`));
+  assert.ok(!urls.includes(`${site}/about.pt-BR.html`), "mudou há 8 dias");
+  // A home e os /?lang= seguem a data de index.html
+  assert.ok(!urls.includes(`${site}/`));
+  assert.ok(!urls.includes(`${site}/?lang=ja`));
+  // Página sem data (nova, ainda fora da lista) vai junto
+  assert.ok(urls.includes(`${site}/privacy.html`));
+  assert.ok(servidor.changedUrls(site, { now: agora, dates: { ...datas, "index.html": "2026-12-10" } }).includes(`${site}/?lang=ja`));
+  // Sem page-dates.json: manda tudo, como antes
+  assert.deepEqual(servidor.changedUrls(site, { dates: {} }), servidor.sitemapUrls(site));
+});

@@ -34,7 +34,8 @@
  *                          with no results and send candidates
  *                          (scripts/synonymLearning.js).
  *   INDEXNOW_KEY           with SITE_URL, serves /<key>.txt and, a minute
- *                          after each start, sends the sitemap to IndexNow
+ *                          after each start, sends the pages changed in the
+ *                          last 7 days (page-dates.json) to IndexNow
  *                          (Bing, Yandex…). 8–128 letters, digits or dashes
  *                          (openssl rand -hex 16); see scripts/indexnow.js
  *   GITHUB_OAUTH_ID/SECRET, GOOGLE_OAUTH_ID/SECRET, MICROSOFT_OAUTH_ID/SECRET
@@ -105,6 +106,24 @@ function sitemapPages() {
   return ["/", ...langs.map((l) => `/?lang=${l}`), ...files.map((f) => `/${f}`)];
 }
 
+// When each page's content last changed (YYYY-MM-DD), written by
+// `npm run pages` into public/json/page-dates.json from the page's <main>. The
+// home ("/" and every "/?lang=") uses the date of index.html. {} when the file
+// is missing or unreadable: no <lastmod>, and IndexNow sends everything.
+function pageDates() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "json", "page-dates.json"), "utf8"));
+    const dates = {};
+    for (const [file, entry] of Object.entries(raw))
+      if (/^\d{4}-\d{2}-\d{2}$/.test(entry?.date || "")) dates[file] = entry.date;
+    return dates;
+  } catch {
+    return {};
+  }
+}
+const dateOfPage = (page, dates) =>
+  page === "/" || page.startsWith("/?") ? dates["index.html"] : dates[page.slice(1)];
+
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -127,12 +146,17 @@ const DYNAMIC = {
     "text/plain; charset=utf-8",
     `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl(req)}/sitemap.xml\n`,
   ],
-  "/sitemap.xml": (req) => [
-    "application/xml; charset=utf-8",
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPages().map(
-      (page) => `  <url><loc>${siteUrl(req)}${page}</loc></url>`,
-    ).join("\n")}\n</urlset>\n`,
-  ],
+  "/sitemap.xml": (req) => {
+    const dates = pageDates();
+    return [
+      "application/xml; charset=utf-8",
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPages().map((page) => {
+        const date = dateOfPage(page, dates);
+        const loc = `${siteUrl(req)}${page}`.replace(/&/g, "&amp;");
+        return `  <url><loc>${loc}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
+      }).join("\n")}\n</urlset>\n`,
+    ];
+  },
   "/ads.txt": () => {
     const id = (process.env.ADSENSE_PUBLISHER_ID || "").replace(/^ca-/, "");
     if (!/^pub-\d+$/.test(id)) return null;
@@ -1198,12 +1222,25 @@ function createServer({ coffee = null, iconlibrary = null, reports = null, revie
   });
 }
 
-// The full address of every page in the sitemap, for IndexNow
+// The full address of every page in the sitemap
 function sitemapUrls(site) {
   return sitemapPages().map((page) => `${site}${page}`);
 }
 
-module.exports = { createServer, sitemapUrls };
+// What IndexNow gets after a start: only the pages whose content changed in
+// the last `days` days, since IndexNow asks for changed addresses and the
+// same 72 on every deploy only teaches Bing to ignore them. Without
+// page-dates.json, every page (the old behaviour).
+const INDEXNOW_DAYS = 7;
+function changedUrls(site, { days = INDEXNOW_DAYS, now = new Date(), dates = pageDates() } = {}) {
+  if (!Object.keys(dates).length) return sitemapUrls(site);
+  const since = new Date(now.getTime() - days * 86_400_000).toISOString().slice(0, 10);
+  return sitemapPages()
+    .filter((page) => (dateOfPage(page, dates) || "9999-12-31") >= since)
+    .map((page) => `${site}${page}`);
+}
+
+module.exports = { createServer, sitemapUrls, changedUrls };
 
 if (require.main === module) {
   const PORT = Number(process.env.PORT) || 8080;
@@ -1315,12 +1352,16 @@ if (require.main === module) {
       console.log(`Admin (/admin): ${(iconlibrary || reports || reviews || searchMisses || synonyms || coffee?.admin) && adminPassword ? "on" : "off (set ADMIN_PASSWORD)"}`);
       console.log(`Version: ${VERSION.commit ? VERSION.commit.slice(0, 7) : "unknown commit"}${VERSION.built ? `, built ${VERSION.built}` : ""}`);
       console.log(`Moderation API: ${iconlibrary && moderationToken ? `on${previewAvailable() ? "" : " (no PNG previews: renderer missing)"}` : "off (set MODERATION_TOKEN)"}`);
-      console.log(`IndexNow: ${indexNow && site ? "on, sitemap sent in a minute" : "off (set INDEXNOW_KEY and SITE_URL)"}`);
+      console.log(`IndexNow: ${indexNow && site ? `on, pages changed in the last ${INDEXNOW_DAYS} days sent in a minute` : "off (set INDEXNOW_KEY and SITE_URL)"}`);
       // A start is usually a deploy: tell the search engines once, after the
       // proxy already reaches this container and can serve the key file
       if (indexNow && site) {
         setTimeout(async () => {
-          const urls = sitemapUrls(site);
+          const urls = changedUrls(site);
+          if (!urls.length) {
+            console.log(`[indexnow] no page changed in the last ${INDEXNOW_DAYS} days, nothing sent`);
+            return;
+          }
           try {
             const status = await submitIndexNow({ site, key: indexNow, urls });
             console.log(`[indexnow] ${urls.length} addresses sent: ${describeStatus(status)}`);

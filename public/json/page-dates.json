@@ -1,0 +1,262 @@
+{
+  "guide.html": {
+    "date": "2026-12-07",
+    "hash": "c96eab4e578643a0"
+  },
+  "guide.es.html": {
+    "date": "2026-12-07",
+    "hash": "d05dbc12704912b5"
+  },
+  "guide.fr.html": {
+    "date": "2026-12-07",
+    "hash": "bfc8550f576ae7b4"
+  },
+  "guide.de.html": {
+    "date": "2026-12-07",
+    "hash": "d537e5069b3ddec6"
+  },
+  "guide.ru.html": {
+    "date": "2026-12-07",
+    "hash": "ef0ff50aed7c5ef0"
+  },
+  "guide.zh-CN.html": {
+    "date": "2026-12-07",
+    "hash": "6e0778cf83dc2720"
+  },
+  "guide.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "d80f02a1e48f5e7a"
+  },
+  "guide.ja.html": {
+    "date": "2026-12-07",
+    "hash": "0507e7b7ceddec87"
+  },
+  "about.html": {
+    "date": "2026-12-07",
+    "hash": "72153595a7c656ec"
+  },
+  "about.es.html": {
+    "date": "2026-12-07",
+    "hash": "f4295115a070ec0e"
+  },
+  "about.fr.html": {
+    "date": "2026-12-07",
+    "hash": "6e9f67d63416c8e1"
+  },
+  "about.de.html": {
+    "date": "2026-12-07",
+    "hash": "fc2a6080483add96"
+  },
+  "about.ru.html": {
+    "date": "2026-12-07",
+    "hash": "aff47f3af70e78ed"
+  },
+  "about.zh-CN.html": {
+    "date": "2026-12-07",
+    "hash": "0161b60299e2af01"
+  },
+  "about.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "1a9a26524d38f998"
+  },
+  "about.ja.html": {
+    "date": "2026-12-07",
+    "hash": "847b0701f1deb63d"
+  },
+  "privacy.html": {
+    "date": "2026-12-07",
+    "hash": "6200b7437913f096"
+  },
+  "privacy.es.html": {
+    "date": "2026-12-07",
+    "hash": "b654cb9e3c87dd11"
+  },
+  "privacy.fr.html": {
+    "date": "2026-12-07",
+    "hash": "796b52993bf92966"
+  },
+  "privacy.de.html": {
+    "date": "2026-12-07",
+    "hash": "e06645cbb279d327"
+  },
+  "privacy.ru.html": {
+    "date": "2026-12-07",
+    "hash": "b316eb60c0a29224"
+  },
+  "privacy.zh-CN.html": {
+    "date": "2026-12-07",
+    "hash": "416019e0deda2297"
+  },
+  "privacy.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "e7406c414873f238"
+  },
+  "privacy.ja.html": {
+    "date": "2026-12-07",
+    "hash": "86cccec87ce7b3ee"
+  },
+  "license.html": {
+    "date": "2026-12-07",
+    "hash": "a0b45abbd624c798"
+  },
+  "license.es.html": {
+    "date": "2026-12-07",
+    "hash": "2da47e10e050606f"
+  },
+  "license.fr.html": {
+    "date": "2026-12-07",
+    "hash": "db42887369583a38"
+  },
+  "license.de.html": {
+    "date": "2026-12-07",
+    "hash": "1c1095ed1d4d9546"
+  },
+  "license.ru.html": {
+    "date": "2026-12-07",
+    "hash": "de08e7c2ab12fe6e"
+  },
+  "license.zh-CN.html": {
+    "date": "2026-12-07",
+    "hash": "81136e20904e6aba"
+  },
+  "license.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "40b64e61b54fb161"
+  },
+  "license.ja.html": {
+    "date": "2026-12-07",
+    "hash": "00916fb3b4b21e93"
+  },
+  "lucide-icons.html": {
+    "date": "2026-11-01",
+    "hash": "605280762ab92db1"
+  },
+  "lucide-icons.pt-BR.html": {
+    "date": "2026-11-01",
+    "hash": "9dc3c8f17c451507"
+  },
+  "tabler-icons.html": {
+    "date": "2026-11-23",
+    "hash": "10e505d17cbd833b"
+  },
+  "tabler-icons.pt-BR.html": {
+    "date": "2026-11-23",
+    "hash": "9c2d8b0e3d6ce3ea"
+  },
+  "phosphor-icons.html": {
+    "date": "2026-12-07",
+    "hash": "d9d46a512244666e"
+  },
+  "phosphor-icons.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "88869f009e17ad28"
+  },
+  "heroicons.html": {
+    "date": "2026-12-07",
+    "hash": "0af95b044d602b9c"
+  },
+  "heroicons.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "ad1288d1cdc25e28"
+  },
+  "iconoir.html": {
+    "date": "2026-12-07",
+    "hash": "d73c7f9d7c981349"
+  },
+  "iconoir.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "37116924801dd3f8"
+  },
+  "remix-icon.html": {
+    "date": "2026-12-07",
+    "hash": "94b28f5db9b688f3"
+  },
+  "remix-icon.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "c16ab2bc5f89c6b3"
+  },
+  "simple-icons.html": {
+    "date": "2026-12-07",
+    "hash": "be644c275c6470bc"
+  },
+  "simple-icons.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "726bfb7132e7b24b"
+  },
+  "fluent-emoji.html": {
+    "date": "2026-12-07",
+    "hash": "16c44647d4f4efcb"
+  },
+  "fluent-emoji.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "7f5e907078213f9e"
+  },
+  "animated-icons.html": {
+    "date": "2026-12-07",
+    "hash": "02cde87b6e41238a"
+  },
+  "animated-icons.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "2947b245aa0991f2"
+  },
+  "feather-icons.html": {
+    "date": "2026-11-01",
+    "hash": "b401c5192b2f600d"
+  },
+  "feather-icons.pt-BR.html": {
+    "date": "2026-11-01",
+    "hash": "7b1b1e0f33a26ba0"
+  },
+  "bootstrap-icons.html": {
+    "date": "2026-11-23",
+    "hash": "2b348fb1f44d8285"
+  },
+  "bootstrap-icons.pt-BR.html": {
+    "date": "2026-11-23",
+    "hash": "70f4cfc6ad1d139b"
+  },
+  "emoji-icons.html": {
+    "date": "2026-11-23",
+    "hash": "2960dfdb08e8c3b6"
+  },
+  "emoji-icons.pt-BR.html": {
+    "date": "2026-11-23",
+    "hash": "06efe5f2af4a4ff8"
+  },
+  "lgpd-icon.html": {
+    "date": "2026-11-23",
+    "hash": "39f8d71b609319cb"
+  },
+  "lgpd-icon.pt-BR.html": {
+    "date": "2026-11-23",
+    "hash": "cc0a2aea22c68491"
+  },
+  "local-llm-coding.html": {
+    "date": "2026-11-23",
+    "hash": "4a5db55d20626c5c"
+  },
+  "local-llm-coding.pt-BR.html": {
+    "date": "2026-11-23",
+    "hash": "45b61d3406fc897a"
+  },
+  "svg-editor.html": {
+    "date": "2026-12-07",
+    "hash": "c1abfa8f7c004693"
+  },
+  "svg-editor.pt-BR.html": {
+    "date": "2026-12-07",
+    "hash": "c3359bc9f276a964"
+  },
+  "articles.html": {
+    "date": "2026-11-23",
+    "hash": "8369990a9578575d"
+  },
+  "articles.pt-BR.html": {
+    "date": "2026-11-23",
+    "hash": "17aca9ded689f48a"
+  },
+  "index.html": {
+    "date": "2026-12-09",
+    "hash": "832e911668651dae"
+  }
+}

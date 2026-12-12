@@ -10,9 +10,14 @@
 // redes sociais), o seletor de idioma e o rodapé saem daqui e dos
 // dicionários em public/js/i18n/.
 //
+// Também mantém public/json/page-dates.json (a data da última mudança do
+// conteúdo de cada página, para o <lastmod> do sitemap e o IndexNow).
+//
 //   npm run pages            gera
 //   npm run pages -- --check só confere se os arquivos estão em dia (testes)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 const SITE = "https://iconlibrary.io";
 // Imagem de compartilhamento (Facebook, LinkedIn, WhatsApp, X): 1200 × 630,
@@ -381,17 +386,54 @@ ${PAGINAS.filter((p) => p !== pagina && !NO_TOPO.includes(p))
 `;
 }
 
+// Data da última mudança de conteúdo de cada página, para o <lastmod> do
+// sitemap e para o IndexNow só avisar o que mudou (scripts/server.js). Conta só
+// o <main>: mexer no cabeçalho ou no rodapé de todas as páginas não é conteúdo
+// novo, e o Bing deixa de confiar num lastmod que muda sem motivo.
+const DATAS = new URL("public/json/page-dates.json", raiz);
+const datas = existsSync(DATAS) ? JSON.parse(readFileSync(DATAS, "utf8")) : {};
+const hoje = new Date().toISOString().slice(0, 10);
+const resumo = (html) =>
+  createHash("sha256").update((html.match(/<main[\s>][\s\S]*<\/main>/) || [html])[0]).digest("hex").slice(0, 16);
+// Página que ainda não está na lista: a data do último commit dos arquivos de
+// que ela sai (a primeira vez, para não marcar tudo com a data de hoje)
+function dataDoGit(caminhos) {
+  try {
+    const saida = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...caminhos], { cwd: raiz, encoding: "utf8" }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(saida) ? saida : hoje;
+  } catch {
+    return hoje;
+  }
+}
+const datasNovas = {};
+const anotarData = (nome, html, origens) => {
+  const hash = resumo(html);
+  const antes = datas[nome];
+  datasNovas[nome] = antes?.hash === hash ? antes : { date: antes ? hoje : dataDoGit(origens), hash };
+};
+
 const conferir = process.argv.includes("--check");
 const desatualizados = [];
 for (const pagina of [...PAGINAS, ...CONJUNTOS, ...ARTIGOS, ...FERRAMENTAS, INDICE_ARTIGOS])
   for (const idioma of idiomasDe(pagina)) {
     const destino = new URL(`public/${arquivo(pagina, idioma)}`, raiz);
     const html = montar(pagina, idioma);
+    // O índice dos artigos muda quando entra um artigo novo
+    const fontes = pagina === INDICE_ARTIGOS ? [pagina, ...ARTIGOS] : [pagina];
+    anotarData(arquivo(pagina, idioma), html, fontes.flatMap((p) => [`pages/${p}/${idioma}.html`, `pages/${p}/*.json`]));
     const atual = existsSync(destino) ? readFileSync(destino, "utf8").replace(/\r\n/g, "\n") : null;
     if (atual === html) continue;
     if (conferir) desatualizados.push(arquivo(pagina, idioma));
     else writeFileSync(destino, html);
   }
+// A home não sai daqui, mas também entra: "/" e cada "/?lang=" usam esta data
+anotarData("index.html", readFileSync(new URL("public/index.html", raiz), "utf8").replace(/\r\n/g, "\n"), ["public/index.html"]);
+
+const textoDatas = `${JSON.stringify(datasNovas, null, 2)}\n`;
+if ((existsSync(DATAS) ? readFileSync(DATAS, "utf8").replace(/\r\n/g, "\n") : "") !== textoDatas) {
+  if (conferir) desatualizados.push("json/page-dates.json");
+  else writeFileSync(DATAS, textoDatas);
+}
 
 if (conferir && desatualizados.length) {
   console.error(`Páginas desatualizadas: ${desatualizados.join(", ")}\nRode: npm run pages`);

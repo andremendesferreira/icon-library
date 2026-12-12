@@ -115,6 +115,13 @@ test("robots.txt e sitemap.xml com o endereço do site", async () => {
     assert.match(sitemap, /<loc>https:\/\/icons\.example\.com\/\?lang=pt-BR<\/loc>/);
     assert.match(sitemap, /<loc>https:\/\/icons\.example\.com\/about\.ja\.html<\/loc>/);
     assert.match(sitemap, /<loc>https:\/\/icons\.example\.com\/license\.de\.html<\/loc>/);
+    // Data da última mudança de conteúdo (public/json/page-dates.json): a home
+    // e os ?lang= com a de index.html, cada página de texto com a sua
+    const datas = JSON.parse(readFileSync(new URL("../public/json/page-dates.json", import.meta.url), "utf8"));
+    assert.ok(sitemap.includes(`<loc>https://icons.example.com/</loc><lastmod>${datas["index.html"].date}</lastmod>`));
+    assert.ok(sitemap.includes(`<loc>https://icons.example.com/?lang=ja</loc><lastmod>${datas["index.html"].date}</lastmod>`));
+    assert.ok(sitemap.includes(`<loc>https://icons.example.com/lgpd-icon.pt-BR.html</loc><lastmod>${datas["lgpd-icon.pt-BR.html"].date}</lastmod>`));
+    assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, (sitemap.match(/<loc>/g) || []).length);
     // Home em 8 idiomas, guia/sobre/privacidade/licenças em 8, guias dos
     // conjuntos (12) e o artigo em inglês e português
     assert.equal((sitemap.match(/<loc>/g) || []).length, 1 + 7 + 32 + 24 + 2 + 2 + 2 + 2);

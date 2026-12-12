@@ -111,7 +111,7 @@ The production container runs as a non-root user, with a read-only file system, 
 |---|---|
 | `SITE_URL` | Public address — `https://iconlibrary.io` — used in `/sitemap.xml` and `/robots.txt`. Without it, the address of each request is used. |
 | `ADSENSE_PUBLISHER_ID` | Your `pub-…` ID. Enables `/ads.txt`, required by AdSense. |
-| `INDEXNOW_KEY` | 8–128 letters, digits or dashes (`openssl rand -hex 16`). With `SITE_URL`, serves `/<key>.txt` and, a minute after each start, sends the sitemap to IndexNow, so Bing, Yandex and others recrawl changed pages within days. The key is public by design. |
+| `INDEXNOW_KEY` | 8–128 letters, digits or dashes (`openssl rand -hex 16`). With `SITE_URL`, serves `/<key>.txt` and, a minute after each start, sends IndexNow the pages whose content changed in the last 7 days (dates from `public/json/page-dates.json`), so Bing, Yandex and others recrawl them within days. The key is public by design. |
 
 ### Security headers and Content-Security-Policy
 
@@ -120,7 +120,7 @@ Every response carries `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permiss
 ### Deploying
 
 - **HTTPS is required:** browsers only allow copying on secure pages. Put a reverse proxy with a certificate (Nginx, Caddy, Traefik…) in front of port 3000.
-- **The server** (`scripts/server.js`) adds security headers, gzip, cache headers (pages revalidated on every visit, other files cached for a day with ETag), answers only `GET`/`HEAD`, rejects malformed addresses and never serves anything outside `public/`. It also generates `/robots.txt`, `/sitemap.xml` and `/ads.txt`.
+- **The server** (`scripts/server.js`) adds security headers, gzip, cache headers (pages revalidated on every visit, other files cached for a day with ETag), answers only `GET`/`HEAD`, rejects malformed addresses and never serves anything outside `public/`. It also generates `/robots.txt`, `/sitemap.xml` (with each page's `<lastmod>`, the date its content last changed, which `npm run pages` keeps in `public/json/page-dates.json`) and `/ads.txt`.
 - **Address:** the site is published at **https://iconlibrary.io**. The pages declare it as their canonical address and in the social-preview tags (`og:url`, `og:image`); if the domain changes, update `public/*.html` and `SITE_URL`.
 - **Which version is live:** the footer of every page shows the commit the server runs (a link to it on GitHub) and the image build date, e.g. `v 9fb8dba · 2026-10-26`; the start-up log prints the same. If it is not the latest commit on GitHub, the server (Portainer) has not been updated yet. The Docker build reads the commit from `.git/HEAD` and `.git/refs/heads` (the only `.git` files let through by `.dockerignore`); without them — Portainer builds from the files only — it asks the GitHub API for the latest commit of `main`, the one just pulled. If that fails too, only the date is shown; the build never fails because of the version. A commit that changes nothing in the image (only docs, for example) reuses Docker's cache, so the footer keeps the previous version — and the running code is indeed the same.
 - Other static hosts (GitHub Pages, Netlify) can serve `public/` too, but without the generated routes and the headers above.
@@ -472,7 +472,7 @@ O container de produção roda sem root, com sistema de arquivos somente leitura
 |---|---|
 | `SITE_URL` | Endereço público — `https://iconlibrary.io` — usado em `/sitemap.xml` e `/robots.txt`. Sem ela, usa o endereço de cada requisição. |
 | `ADSENSE_PUBLISHER_ID` | Seu ID `pub-…`. Liga o `/ads.txt`, exigido pelo AdSense. |
-| `INDEXNOW_KEY` | De 8 a 128 letras, números ou hífens (`openssl rand -hex 16`). Com `SITE_URL`, serve `/<chave>.txt` e, um minuto depois de cada início, envia o sitemap ao IndexNow, para o Bing, o Yandex e outros lerem as páginas alteradas em dias. A chave é pública por natureza. |
+| `INDEXNOW_KEY` | De 8 a 128 letras, números ou hífens (`openssl rand -hex 16`). Com `SITE_URL`, serve `/<chave>.txt` e, um minuto depois de cada início, envia ao IndexNow as páginas cujo conteúdo mudou nos últimos 7 dias (datas de `public/json/page-dates.json`), para o Bing, o Yandex e outros as lerem em dias. A chave é pública por natureza. |
 
 ### Cabeçalhos de segurança e Content-Security-Policy
 
@@ -481,7 +481,7 @@ Toda resposta leva `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions
 ### Publicação
 
 - **HTTPS é obrigatório:** o navegador só permite copiar em páginas seguras. Coloque um proxy reverso com certificado (Nginx, Caddy, Traefik…) na frente da porta 3000.
-- **O servidor** (`scripts/server.js`) envia cabeçalhos de segurança, gzip e cabeçalhos de cache (páginas revalidadas a cada visita, demais arquivos guardados por um dia com ETag), aceita só `GET`/`HEAD`, recusa endereços malformados e nunca serve nada fora de `public/`. Ele também gera `/robots.txt`, `/sitemap.xml` e `/ads.txt`.
+- **O servidor** (`scripts/server.js`) envia cabeçalhos de segurança, gzip e cabeçalhos de cache (páginas revalidadas a cada visita, demais arquivos guardados por um dia com ETag), aceita só `GET`/`HEAD`, recusa endereços malformados e nunca serve nada fora de `public/`. Ele também gera `/robots.txt`, `/sitemap.xml` (com o `<lastmod>` de cada página, a data da última mudança do conteúdo, que o `npm run pages` guarda em `public/json/page-dates.json`) e `/ads.txt`.
 - **Endereço:** o site é publicado em **https://iconlibrary.io**. As páginas o declaram como endereço canônico e nas tags de prévia em redes sociais (`og:url`, `og:image`); se o domínio mudar, atualize `public/*.html` e `SITE_URL`.
 - **Qual versão está no ar:** o rodapé de todas as páginas mostra o commit que o servidor está rodando (com link para ele no GitHub) e a data do build da imagem, por exemplo `v 9fb8dba · 2026-10-26`; o log de inicialização mostra o mesmo. Se não for o último commit do GitHub, o servidor (Portainer) ainda não foi atualizado. O build do Docker lê o commit em `.git/HEAD` e `.git/refs/heads` (os únicos arquivos da `.git` que o `.dockerignore` deixa passar); sem eles — o Portainer monta a imagem só com os arquivos — pergunta à API do GitHub o último commit da `main`, o que acabou de ser baixado. Se isso também falhar, aparece só a data; o build nunca falha por causa da versão. Um commit que não muda nada na imagem (só documentação, por exemplo) reaproveita o cache do Docker, e o rodapé continua com a versão anterior — e o código em execução é de fato o mesmo.
 - Outros hosts estáticos (GitHub Pages, Netlify) também servem `public/`, mas sem as rotas geradas e os cabeçalhos acima.
