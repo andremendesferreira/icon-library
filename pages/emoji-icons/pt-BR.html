@@ -1,15 +1,85 @@
-<!-- {"title":"Emojis para Copiar e Colar: Lista por Categoria | Icon Library","description":"Clique para copiar e colar emojis: carinhas, corações, mãos, animais, comida, bandeiras e mais. Todos os emojis têm busca, e há dicas para usar bem."} -->
+<!-- {"title":"Emojis para Copiar e Colar: Lista com Nomes | Icon Library","description":"Clique para copiar e colar emojis: os mais usados por categoria e a lista completa, com o nome em português de cada um e um filtro por palavra."} -->
 <h1 class="page__title">Emojis para copiar e colar</h1>
 <p class="page__lead">
   Clique num emoji para copiar e cole onde quiser: no WhatsApp, no Instagram, num
-  e-mail ou num documento. Abaixo estão os mais usados, por categoria. Para achar
-  qualquer um dos quase 2 mil emojis, use a busca da Icon Library, que entende
-  palavras em português.
+  e-mail ou num documento. Primeiro vêm os mais usados, por categoria; depois, a
+  lista completa, com o nome de cada emoji em português e um filtro para achar o
+  que você procura.
 </p>
 <!--ferramenta:emoji-->
 
 <h2>Emojis por categoria</h2>
 <!--emojis-->
+
+<h2>A lista completa, com os nomes</h2>
+<p>
+  São quase 1.900 emojis, nos grupos e na ordem oficiais do Unicode. O nome de cada
+  um vem do CLDR, a base usada por muitos celulares e leitores de tela para ler
+  emojis em voz alta e para sugerir emojis no teclado. Filtre por uma palavra, como "joia", "festa" ou
+  "chuva", ou abra um grupo, e clique no emoji para copiar.
+</p>
+<p>
+  Os tons de pele não entram na lista: no celular, segure o emoji no teclado para
+  escolher o tom. Também ficam de fora os 16 emojis mais novos, das versões 16 e 17 do
+  Unicode, que muitos aparelhos ainda não desenham. Se não achar um emoji aqui,
+  procure na <a href="./?lang=pt-BR&amp;set=emoji">busca da Icon Library</a>, que
+  entende palavras em português.
+</p>
+<!--emojis-todos-->
+
+<h2>Emojis que nem sempre dizem o que você pensa</h2>
+<p>
+  O nome oficial de um emoji, que é o que o leitor de tela anuncia, nem sempre é o
+  sentido que as pessoas dão a ele. Na conversa com amigos isso raramente atrapalha,
+  mas numa mensagem de trabalho ou para alguém que você conhece pouco vale pensar
+  duas vezes antes de mandar estes:
+</p>
+<p>
+  <strong>🙏 mãos juntas.</strong> No Brasil ele quer dizer "por favor", "obrigado"
+  ou uma prece, conforme a conversa. Em outros lugares há quem veja um "toca aqui".
+  Num pedido sério, escreva a palavra junto e não deixe o emoji falar sozinho.
+</p>
+<p>
+  <strong>💀 caveira.</strong> Na conversa informal virou "morri de rir". Fora desse
+  contexto continua sendo uma caveira, então evite em mensagens para clientes e perto
+  de qualquer notícia triste.
+</p>
+<p>
+  <strong>🙂 rosto levemente sorridente.</strong> Parece o mais neutro de todos, mas
+  para muita gente soa frio, irônico ou passivo-agressivo, como um sorriso forçado.
+  Se a ideia é ser gentil, uma frase gentil funciona melhor.
+</p>
+<p>
+  <strong>😭 rosto chorando aos berros.</strong> Nem sempre é tristeza: aparece muito
+  para dizer que algo foi engraçado demais ou emocionante. Quem lê decide pelo resto
+  da mensagem.
+</p>
+<p>
+  <strong>😅 rosto risonho com gota de suor.</strong> A gota é de suor, não de
+  lágrima. Ele mostra alívio ou um sorriso sem graça ("ufa", "foi mal"). Para rir de
+  verdade, o certo é 😂.
+</p>
+<p>
+  <strong>😤 rosto soltando vapor pelo nariz.</strong> Quase todo mundo lê como raiva,
+  mas o nome original no Unicode é "face with look of triumph", rosto de triunfo. Os
+  dois sentidos convivem, e o contexto desfaz a dúvida.
+</p>
+<p>
+  <strong>💁 pessoa com a palma virada para cima.</strong> Nasceu como a atendente
+  do balcão de informações ("information desk person", no nome original) e virou o
+  gesto de "pois é" ou de quem joga o cabelo para o lado.
+</p>
+<p>
+  <strong>🔫 pistola d'água.</strong> Durante anos foi desenhado como um revólver de
+  verdade. A Apple trocou pela pistola d'água em 2016, e os outros fabricantes por
+  volta de 2018. Num aparelho antigo, a brincadeira ainda pode chegar como arma.
+</p>
+<p>
+  <strong>😮‍💨 rosto exalando.</strong> É o suspiro de alívio ou de cansaço, mas é uma
+  sequência (😮 + 💨) da versão 13.1 do Unicode. Num sistema antigo ele chega como
+  😮💨, e o suspiro vira espanto com vento. Veja mais sobre isso abaixo, em emojis
+  feitos de vários caracteres.
+</p>
 
 <h2>O que é um emoji, afinal</h2>
 <p>
@@ -42,6 +112,36 @@
 <pre><code>"👩‍💻".length                   // 5
 [...new Intl.Segmenter().segment("👩‍💻")].length  // 1</code></pre>
 
+<h2>Emojis no código e no banco de dados</h2>
+<p>
+  Quem programa tropeça nos emojis em quatro lugares. O primeiro é cortar texto: no
+  JavaScript, <code>length</code> e <code>slice</code> contam unidades de 16 bits, e a
+  maioria dos emojis ocupa duas. Cortar um resumo no meio de um emoji deixa um
+  caractere quebrado no fim. Para cortar sem quebrar, conte o que a pessoa vê:
+</p>
+<pre><code>const cortar = (texto, max) =&gt; {
+  const partes = [...new Intl.Segmenter().segment(texto)];
+  return partes.length &lt;= max ? texto : partes.slice(0, max).map((p) =&gt; p.segment).join("") + "…";
+};
+cortar("Bom dia 👩‍💻🎉", 9);  // "Bom dia 👩‍💻…"</code></pre>
+<p>
+  O segundo é achar emojis com expressão regular. <code>\p{Emoji}</code> parece a
+  escolha óbvia, mas também casa com os dígitos de 0 a 9, porque eles podem virar
+  emoji (1️⃣). Para encontrar só os desenhos, use
+  <code>/\p{Extended_Pictographic}/u</code>.
+</p>
+<p>
+  O terceiro é o seletor de variação. ❤ e ❤️ são o mesmo coração, mas o segundo traz
+  um caractere invisível (U+FE0F) que pede o desenho colorido em vez do texto. Duas
+  strings que parecem iguais podem não ser, então compare e busque sabendo disso.
+</p>
+<p>
+  O quarto é o banco de dados. No MySQL, o conjunto <code>utf8</code> guarda no
+  máximo 3 bytes por caractere, e um emoji tem 4: ao salvar, ele vira "?" ou dá erro. Use
+  <code>utf8mb4</code> na tabela, nas colunas e na conexão. O PostgreSQL em UTF-8 não
+  tem esse problema.
+</p>
+
 <h2>Acessibilidade</h2>
 <p>
   Leitores de tela anunciam o nome de cada emoji, então uma fileira deles é lida em voz
@@ -62,6 +162,18 @@
     <a href="lucide-icons.pt-BR.html">Lucide</a> ou o
     <a href="bootstrap-icons.pt-BR.html">Bootstrap Icons</a>.
   </li>
+</ul>
+
+<h2>Como digitar emojis sem copiar e colar</h2>
+<p>
+  Copiar desta página resolve na hora, mas todo sistema tem o próprio seletor de
+  emojis, com busca, e vale decorar o atalho do seu:
+</p>
+<ul>
+  <li><strong>Windows 10 e 11:</strong> tecla Windows + ponto (<kbd>Win</kbd> + <kbd>.</kbd>) em qualquer campo de texto.</li>
+  <li><strong>macOS:</strong> <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Espaço</kbd>, ou a tecla 🌐 (Fn) nos teclados mais novos.</li>
+  <li><strong>Linux:</strong> no GNOME, <kbd>Ctrl</kbd> + <kbd>.</kbd> nos campos dos aplicativos GTK; no KDE Plasma, <kbd>Meta</kbd> + <kbd>.</kbd> abre o seletor de emojis.</li>
+  <li><strong>Celular:</strong> o botão de emoji do teclado (no Gboard, às vezes escondido num toque longo na vírgula). Os dois sistemas aceitam buscar pelo nome em português, o mesmo nome da lista acima.</li>
 </ul>
 
 <h2>Posso usar emojis à vontade?</h2>

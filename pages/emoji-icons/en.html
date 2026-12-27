@@ -1,14 +1,80 @@
-<!-- {"title":"Emoji Copy and Paste: Emojis by Category | Icon Library","description":"Click to copy and paste emojis: faces, hearts, hands, animals, food, flags and more. Every emoji is searchable, with tips on using them well."} -->
+<!-- {"title":"Emoji Copy and Paste: Full List with Names | Icon Library","description":"Click to copy and paste emojis: the most used ones by category, then the full list with each emoji's name and a filter to find one by word."} -->
 <h1 class="page__title">Emoji copy and paste</h1>
 <p class="page__lead">
   Click an emoji to copy it, then paste it anywhere: a chat, a post, an e-mail or
-  a document. Below are the most used ones, by category. To find any of the nearly
-  2,000 emojis, use the Icon Library search.
+  a document. The most used ones come first, by category; then the full list, with
+  each emoji's name and a filter to find the one you want.
 </p>
 <!--ferramenta:emoji-->
 
 <h2>Emojis by category</h2>
 <!--emojis-->
+
+<h2>The full list, with names</h2>
+<p>
+  That is nearly 1,900 emojis, in Unicode's official groups and order. Each name
+  comes from CLDR, data that many phones and screen readers use to read emojis aloud
+  and to suggest them on the keyboard. Filter by a word, such as "heart", "party" or "rain", or open a
+  group, and click an emoji to copy it.
+</p>
+<p>
+  Skin tones are not in the list: on a phone, press and hold the emoji on the
+  keyboard to pick a tone. The 16 newest emojis, from Unicode 16 and 17, are left out too,
+  since many devices cannot draw them yet. If an emoji is not here, try the
+  <a href="./?set=emoji">Icon Library search</a>.
+</p>
+<!--emojis-todos-->
+
+<h2>Emojis that don't always mean what you think</h2>
+<p>
+  An emoji's official name, the one a screen reader announces, is not always the
+  meaning people give it. Among friends this rarely matters, but in a work message or
+  with someone you barely know, think twice before sending these:
+</p>
+<p>
+  <strong>🙏 folded hands.</strong> It can mean "please", "thank you" or a prayer,
+  depending on the conversation, and some people see a high five in it. In a serious
+  request, write the word too instead of letting the emoji speak alone.
+</p>
+<p>
+  <strong>💀 skull.</strong> In casual chat it has come to mean "I'm dead", as in
+  laughing too hard. Outside that context it is still a skull, so keep it away from
+  messages to customers and from any sad news.
+</p>
+<p>
+  <strong>🙂 slightly smiling face.</strong> It looks like the most neutral of all,
+  yet many people read it as cold, ironic or passive-aggressive, like a forced smile.
+  If you mean to be kind, a kind sentence works better.
+</p>
+<p>
+  <strong>😭 loudly crying face.</strong> Not always sadness: it is often used for
+  something too funny or too moving. The rest of the message decides.
+</p>
+<p>
+  <strong>😅 grinning face with sweat.</strong> The drop is sweat, not a tear. It
+  shows relief or an awkward smile ("phew", "oops"). For real laughter, use 😂.
+</p>
+<p>
+  <strong>😤 face with steam from nose.</strong> Most people read it as anger, but its
+  original Unicode name is "face with look of triumph". Both meanings live on, and
+  context settles which one.
+</p>
+<p>
+  <strong>💁 person tipping hand.</strong> It began as an "information desk person"
+  in its original name and became a gesture of "well, there you go", or of someone
+  flipping their hair.
+</p>
+<p>
+  <strong>🔫 water pistol.</strong> For years it was drawn as a real revolver. Apple
+  switched to a water pistol in 2016 and the other vendors around 2018. On an old
+  device, a joke may still arrive as a gun.
+</p>
+<p>
+  <strong>😮‍💨 face exhaling.</strong> A sigh of relief or tiredness, but it is a
+  sequence (😮 + 💨) from Unicode 13.1. An older system shows it as 😮💨, and the sigh
+  turns into surprise and wind. More on that below, in emojis made of several
+  characters.
+</p>
 
 <h2>What an emoji really is</h2>
 <p>
@@ -40,6 +106,37 @@
 <pre><code>"👩‍💻".length                   // 5
 [...new Intl.Segmenter().segment("👩‍💻")].length  // 1</code></pre>
 
+<h2>Emojis in code and databases</h2>
+<p>
+  Developers trip over emojis in four places. The first is cutting text: in
+  JavaScript, <code>length</code> and <code>slice</code> count 16-bit units, and most
+  emojis take two. Cutting a summary in the middle of an emoji leaves a broken
+  character at the end. To cut safely, count what people see:
+</p>
+<pre><code>const cut = (text, max) =&gt; {
+  const parts = [...new Intl.Segmenter().segment(text)];
+  return parts.length &lt;= max ? text : parts.slice(0, max).map((p) =&gt; p.segment).join("") + "…";
+};
+cut("Good day 👩‍💻🎉", 10);  // "Good day 👩‍💻…"</code></pre>
+<p>
+  The second is finding emojis with a regular expression. <code>\p{Emoji}</code>
+  looks like the obvious choice, but it also matches the digits 0 to 9, because they
+  can become emojis (1️⃣). To find only the pictures, use
+  <code>/\p{Extended_Pictographic}/u</code>.
+</p>
+<p>
+  The third is the variation selector. ❤ and ❤️ are the same heart, but the second
+  carries an invisible character (U+FE0F) that asks for the color picture instead of
+  the text one. Two strings that look the same may not be, so compare and search with
+  that in mind.
+</p>
+<p>
+  The fourth is the database. In MySQL, the <code>utf8</code> character set stores at
+  most 3 bytes per character, and an emoji takes 4: it turns into "?" or fails to save.
+  Use <code>utf8mb4</code> for the table, the columns and the connection. PostgreSQL
+  in UTF-8 does not have this problem.
+</p>
+
 <h2>Accessibility</h2>
 <p>
   Screen readers announce the name of each emoji, so a row of them is read aloud in
@@ -60,6 +157,18 @@
     <a href="lucide-icons.html">Lucide</a> or
     <a href="bootstrap-icons.html">Bootstrap Icons</a>.
   </li>
+</ul>
+
+<h2>How to type emojis without copy and paste</h2>
+<p>
+  Copying from this page works right away, but every system has its own emoji
+  picker, with search, and its shortcut is worth learning:
+</p>
+<ul>
+  <li><strong>Windows 10 and 11:</strong> Windows key + period (<kbd>Win</kbd> + <kbd>.</kbd>) in any text field.</li>
+  <li><strong>macOS:</strong> <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd>, or the 🌐 (Fn) key on newer keyboards.</li>
+  <li><strong>Linux:</strong> on GNOME, <kbd>Ctrl</kbd> + <kbd>.</kbd> in GTK app fields; on KDE Plasma, <kbd>Meta</kbd> + <kbd>.</kbd> opens the emoji selector.</li>
+  <li><strong>Phones:</strong> the emoji button on the keyboard (on Gboard, sometimes hidden behind a long press on the comma). Both systems let you search by name, the same names as in the list above.</li>
 </ul>
 
 <h2>Can I use emojis freely?</h2>

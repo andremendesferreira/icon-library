@@ -88,6 +88,54 @@ function emojisPorCategoria(idioma) {
 <script src="js/views/copiarEmoji.js" defer></script>`;
 }
 
+// A lista completa (pages/emoji-icons/lista.json, gerada por
+// scripts/generate-emoji-list.mjs): os emojis nos grupos oficiais do Unicode,
+// cada um com o nome do CLDR no idioma. Os grupos ficam fechados (<details>),
+// e o filtro, que só funciona com JavaScript, nasce escondido; copiarEmoji.js
+// o mostra e procura no nome e nas palavras do CLDR (data-k).
+const LISTA_TEXTOS = {
+  en: {
+    filtro: "Filter by name or word",
+    exemplo: "heart, party, rain…",
+    um: "1 emoji found",
+    achados: "{n} emojis found",
+    nenhum: "No emoji with that name. Try another word, or the Icon Library search.",
+  },
+  "pt-BR": {
+    filtro: "Filtrar pelo nome ou por uma palavra",
+    exemplo: "coração, festa, chuva…",
+    um: "1 emoji encontrado",
+    achados: "{n} emojis encontrados",
+    nenhum: "Nenhum emoji com esse nome. Tente outra palavra ou a busca da Icon Library.",
+  },
+};
+function listaDeEmojis(idioma) {
+  const { grupos } = JSON.parse(readFileSync(new URL("pages/emoji-icons/lista.json", raiz), "utf8"));
+  const textos = LISTA_TEXTOS[idioma] ?? LISTA_TEXTOS.en;
+  // Colunas: emoji, nome e palavras em inglês, nome e palavras em português
+  const col = idioma === "pt-BR" ? 3 : 1;
+  const formato = new Intl.NumberFormat(idioma);
+  const blocos = grupos.map((g) => {
+    const itens = g.emojis.map((linha) => {
+      const [e, nome, palavras] = [linha[0], linha[col], linha[col + 1]];
+      const k = palavras ? ` data-k="${escapar(palavras)}"` : "";
+      return `<li><button type="button" data-emoji="${e}"${k}><span aria-hidden="true">${e}</span> ${escapar(nome)}</button></li>`;
+    });
+    return `<details class="emoji-grupo">
+<summary>${escapar(g[idioma] ?? g.en)} <span class="emoji-grupo__total">(${formato.format(g.emojis.length)})</span></summary>
+<ul class="emoji-nomes">
+${itens.join("\n")}
+</ul>
+</details>`;
+  });
+  return `<p class="emoji-filtro" hidden>
+<label for="emoji-filtro">${escapar(textos.filtro)}</label>
+<input type="search" id="emoji-filtro" autocomplete="off" spellcheck="false" placeholder="${escapar(textos.exemplo)}" data-clarity-mask="true" />
+</p>
+<p class="emoji-filtro__resultado" role="status" aria-live="polite" data-um="${escapar(textos.um)}" data-achados="${escapar(textos.achados)}" data-nenhum="${escapar(textos.nenhum)}"></p>
+${blocos.join("\n")}`;
+}
+
 // Ícones escolhidos do conjunto, já no HTML: aparecem mesmo sem JavaScript
 function grade(pagina) {
   const icones = JSON.parse(readFileSync(new URL(`pages/${pagina}/icones.json`, raiz), "utf8"));
@@ -250,6 +298,7 @@ function montar(pagina, idioma) {
     )
     .replace("<!--grade-->", () => (CONJUNTOS.includes(pagina) ? grade(pagina) : ""))
     .replace("<!--emojis-->", () => emojisPorCategoria(idioma))
+    .replace("<!--emojis-todos-->", () => listaDeEmojis(idioma))
     .replace("<!--avaliacoes-->", () => avaliacoes(idioma))
     .replace("<!--passos-->", () => passos(idioma))
     .replace("<!--artigos-->", () => listaDeArtigos(idioma))

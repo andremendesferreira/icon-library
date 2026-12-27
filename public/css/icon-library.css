@@ -6282,6 +6282,94 @@ html.volta .summary {
   background: var(--cor-superficie);
 }
 
+/* Lista completa de emojis, com o nome (guia de emojis) */
+.emoji-filtro {
+  display: grid;
+  gap: 6px;
+  max-width: 480px;
+  margin: 16px 0 8px;
+}
+.emoji-filtro[hidden] {
+  display: none;
+}
+.emoji-filtro label {
+  font-weight: 600;
+}
+.emoji-filtro input {
+  font: inherit;
+  font-size: var(--fs-texto);
+  padding: 10px 14px;
+  color: inherit;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+}
+.emoji-filtro__resultado:not(:empty) {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.emoji-grupo {
+  margin: 0 0 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+.emoji-grupo[hidden] {
+  display: none;
+}
+.emoji-grupo summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.emoji-grupo__total {
+  font-weight: 400;
+  color: var(--il-muted);
+}
+.emoji-nomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+.emoji-nomes li[hidden] {
+  display: none;
+}
+.emoji-nomes button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: var(--fs-texto);
+  line-height: 1.25;
+  text-align: start;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.emoji-nomes button span {
+  flex: none;
+  font-size: 28px;
+  line-height: 1;
+}
+.emoji-nomes button:hover {
+  border-color: var(--cor-borda-forte);
+}
+.emoji-nomes button:focus-visible {
+  outline: 3px solid var(--il-action);
+  outline-offset: 2px;
+}
+.emoji-nomes button.emoji-copiar--feito {
+  border-color: var(--il-action);
+}
+
 /* ── Origem e licença (menu ⋯ do card) ───────────────────────────────────── */
 .origin__data {
   display: grid;

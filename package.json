@@ -7,6 +7,7 @@
     "start": "node scripts/server.js",
     "generate": "node scripts/generate-icon-categories.js",
     "tags": "node scripts/generate-icon-tags.js",
+    "emojis": "node scripts/generate-emoji-list.mjs",
     "test": "node --test",
     "pages": "node scripts/build-pages.mjs",
     "synonyms": "node scripts/check-synonyms.mjs",
