@@ -21,7 +21,7 @@ Follow the news on the [Telegram channel](https://t.me/iconlibraryio).
 
 ### Running it locally
 
-Requires **Node.js 20+** (24 is what CI and Docker use).
+Requires **Node.js 20+** (26 is what CI and Docker use).
 
 ```bash
 git clone https://github.com/andremendesferreira/icon-library.git
@@ -72,7 +72,7 @@ Acompanhe as novidades no [canal do Telegram](https://t.me/iconlibraryio).
 
 ### Rodando localmente
 
-Precisa do **Node.js 20+** (o CI e o Docker usam o 24).
+Precisa do **Node.js 20+** (o CI e o Docker usam o 26).
 
 ```bash
 git clone https://github.com/andremendesferreira/icon-library.git
