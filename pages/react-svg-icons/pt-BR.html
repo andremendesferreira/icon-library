@@ -39,7 +39,7 @@
   que já faz essa conversão e entrega o código pronto para salvar num arquivo
   (adicionei as quebras de linha aqui para facilitar a leitura):
 </p>
-<pre><code>export function HouseIcon(props) {
+<pre><code class="language-jsx" data-arquivo="HouseIcon.jsx">export function HouseIcon(props) {
   return (
     &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
       fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
@@ -81,7 +81,7 @@
   Na maioria das vezes, o ícone está ao lado de uma palavra que já explica o que ele
   faz. Nesse caso, ele é pura decoração e o leitor de tela deve ignorá-lo:
 </p>
-<pre><code>&lt;button type="button"&gt;
+<pre><code class="language-jsx">&lt;button type="button"&gt;
   &lt;TrashIcon aria-hidden="true" /&gt; Excluir
 &lt;/button&gt;</code></pre>
 <p>
@@ -89,7 +89,7 @@
   acessível vai no botão, não no desenho. O ícone continua escondido, e o botão é
   anunciado simplesmente como "Excluir":
 </p>
-<pre><code>&lt;button type="button" aria-label="Excluir"&gt;
+<pre><code class="language-jsx">&lt;button type="button" aria-label="Excluir"&gt;
   &lt;TrashIcon aria-hidden="true" /&gt;
 &lt;/button&gt;</code></pre>
 <p>

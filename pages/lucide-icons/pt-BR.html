@@ -32,14 +32,13 @@
 
 <h2>Como usar num projeto</h2>
 <p>Para um ou dois ícones, colar o SVG basta e não acrescenta dependência:</p>
-<pre><code>&lt;button aria-label="Buscar"&gt;
+<pre><code class="language-html">&lt;button aria-label="Buscar"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
        stroke="currentColor" stroke-width="2"&gt;…&lt;/svg&gt;
 &lt;/button&gt;</code></pre>
 <p>Para muitos ícones no React, o pacote oficial importa cada um separadamente:</p>
-<pre><code>npm install lucide-react
-
-import { Search } from "lucide-react";
+<pre><code class="language-bash">npm install lucide-react</code></pre>
+<pre><code class="language-jsx">import { Search } from "lucide-react";
 
 &lt;Search size={20} strokeWidth={1.5} /&gt;</code></pre>
 <p>Cor, tamanho, acessibilidade e quanto cada pacote acrescenta ao bundle, medido: <a href="react-svg-icons.pt-BR.html">Como usar ícones SVG no React</a>.</p>

@@ -59,7 +59,7 @@
   dentro de um SVG não obedece ao CSS. Para um ícone que só enfeita, dê a
   essas pessoas uma versão parada:
 </p>
-<pre><code>&lt;picture&gt;
+<pre><code class="language-html">&lt;picture&gt;
   &lt;source srcset="sino-parado.svg" media="(prefers-reduced-motion: reduce)"&gt;
   &lt;img src="bell-alert-loop.svg" alt="" width="24" height="24"&gt;
 &lt;/picture&gt;</code></pre>
@@ -84,7 +84,7 @@
   com <code>role="status"</code> e um texto que o leitor de tela anuncie, e
   esconda o desenho em si:
 </p>
-<pre><code>&lt;div role="status"&gt;
+<pre><code class="language-html">&lt;div role="status"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
        fill="currentColor"&gt;…&lt;/svg&gt;
   &lt;span class="visually-hidden"&gt;Carregando…&lt;/span&gt;

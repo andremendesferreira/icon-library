@@ -41,14 +41,13 @@
 
 <h2>Using it in a project</h2>
 <p>The copied SVG works in any page; it uses <code>currentColor</code>, so it follows the text color:</p>
-<pre><code>&lt;button aria-label="Close"&gt;
+<pre><code class="language-html">&lt;button aria-label="Close"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
        stroke="currentColor" stroke-width="1.5"&gt;…&lt;/svg&gt;
 &lt;/button&gt;</code></pre>
 <p>In React, the path of the import picks the version:</p>
-<pre><code>npm install @heroicons/react
-
-import { BellIcon } from "@heroicons/react/24/outline";
+<pre><code class="language-bash">npm install @heroicons/react</code></pre>
+<pre><code class="language-jsx">import { BellIcon } from "@heroicons/react/24/outline";
 import { BellIcon as BellSolid } from "@heroicons/react/24/solid";
 import { BellIcon as BellMini } from "@heroicons/react/20/solid";
 

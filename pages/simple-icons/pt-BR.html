@@ -104,7 +104,7 @@
 
 <h2>Usando num projeto</h2>
 <p>Um link com logotipo e nome acessível, seguindo a cor do texto:</p>
-<pre><code>&lt;a href="https://github.com/seu-nome" aria-label="GitHub"&gt;
+<pre><code class="language-html">&lt;a href="https://github.com/seu-nome" aria-label="GitHub"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
        fill="currentColor"&gt;…&lt;/svg&gt;
 &lt;/a&gt;</code></pre>
@@ -112,9 +112,8 @@
   Em JavaScript, o pacote <code>simple-icons</code> tem todos os logotipos com
   os dados, e o Simple Icons também serve logotipos pelo nome no próprio CDN:
 </p>
-<pre><code>npm install simple-icons
-
-import { siGithub } from "simple-icons";
+<pre><code class="language-bash">npm install simple-icons</code></pre>
+<pre><code class="language-js">import { siGithub } from "simple-icons";
 
 siGithub.title; // "GitHub"
 siGithub.hex;   // cor da marca, sem o #

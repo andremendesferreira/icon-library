@@ -32,14 +32,13 @@
 
 <h2>SVG ou fonte de ícones?</h2>
 <p>O conjunto oferece os dois. A fonte é o jeito mais rápido de começar: uma linha vinda de um CDN, sem instalar nada.</p>
-<pre><code>&lt;link rel="stylesheet"
+<pre><code class="language-html">&lt;link rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"&gt;
 
 &lt;i class="bi bi-search" aria-hidden="true"&gt;&lt;/i&gt;</code></pre>
 <p>Num projeto com bundler, instale o pacote e importe o mesmo arquivo:</p>
-<pre><code>npm install bootstrap-icons
-
-import "bootstrap-icons/font/bootstrap-icons.min.css";</code></pre>
+<pre><code class="language-bash">npm install bootstrap-icons</code></pre>
+<pre><code class="language-js">import "bootstrap-icons/font/bootstrap-icons.min.css";</code></pre>
 <p>
   O ícone é um caractere da fonte, então <code>font-size</code> define o tamanho e
   <code>color</code> a cor, como num texto: <code>&lt;i class="bi bi-heart-fill"

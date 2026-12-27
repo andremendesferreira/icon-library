@@ -338,14 +338,17 @@
 
     <h2>To reproduce</h2>
     <p>The final Flash-Next command line:</p>
-    <pre><code>llama-server -m Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf \
-      -c 65536 -ctk f16 -ctv f16 \
-      -ngl 999 -fa on --jinja \
-      -b 8192 -ub 8192 \
-      --cpu-moe --moe-cache-mib 8000 \
-      -ot per_layer_token_embd.weight=CPU \
-      -t 14 -np 1 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 \
-      --chat-template-kwargs '{"reasoning_effort":"medium"}'</code></pre>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">Terminal</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copy code" title="Copy code"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="example.sh" aria-label="Download example.sh" title="Download example.sh"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-bash">llama-server <span class="hljs-attr">-m</span> Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf \
+  <span class="hljs-attr">-c</span> 65536 <span class="hljs-attr">-ctk</span> f16 <span class="hljs-attr">-ctv</span> f16 \
+  <span class="hljs-attr">-ngl</span> 999 <span class="hljs-attr">-fa</span> on <span class="hljs-attr">--jinja</span> \
+  <span class="hljs-attr">-b</span> 8192 <span class="hljs-attr">-ub</span> 8192 \
+  <span class="hljs-attr">--cpu-moe</span> <span class="hljs-attr">--moe-cache-mib</span> 8000 \
+  <span class="hljs-attr">-ot</span> per_layer_token_embd.weight=CPU \
+  <span class="hljs-attr">-t</span> 14 <span class="hljs-attr">-np</span> 1 <span class="hljs-attr">--temp</span> 1.0 <span class="hljs-attr">--top-p</span> 0.95 <span class="hljs-attr">--top-k</span> 20 <span class="hljs-attr">--min-p</span> 0.0 \
+  <span class="hljs-attr">--chat-template-kwargs</span> <span class="hljs-string">&#x27;{&quot;reasoning_effort&quot;:&quot;medium&quot;}&#x27;</span></code></pre>
+</div>
     <ul>
       <li><code>-c 65536 -ctk f16 -ctv f16</code>: 64K tokens of context, f16 KV cache.</li>
       <li><code>-ngl 999 -fa on</code>: everything that fits on the GPU, with flash attention.</li>
@@ -366,6 +369,8 @@
       See also the other article:
       <a href="lgpd-icon.html">designing an icon when none fits</a>.
     </p>
+    <p class="codigo__aviso" role="status" aria-live="polite" data-copiado="Code copied" data-erro="Couldn't copy: select the code and press Ctrl+C"></p>
+    <script src="js/views/codigo.js" defer></script>
   </main>
   <footer class="site-footer">
     <nav aria-label="Site">

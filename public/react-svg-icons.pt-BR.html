@@ -117,16 +117,19 @@
       que já faz essa conversão e entrega o código pronto para salvar num arquivo
       (adicionei as quebras de linha aqui para facilitar a leitura):
     </p>
-    <pre><code>export function HouseIcon(props) {
-      return (
-        &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
-          strokeLinejoin="round" {...props}&gt;
-          &lt;path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/&gt;
-          &lt;path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/&gt;
-        &lt;/svg&gt;
-      );
-    }</code></pre>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">JSX</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copiar código" title="Copiar código"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="HouseIcon.jsx" aria-label="Baixar HouseIcon.jsx" title="Baixar HouseIcon.jsx"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-jsx"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">HouseIcon</span>(<span class="hljs-params">props</span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://www.w3.org/2000/svg&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;24&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;24&quot;</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">&quot;0 0 24 24&quot;</span>
+      <span class="hljs-attr">fill</span>=<span class="hljs-string">&quot;none&quot;</span> <span class="hljs-attr">stroke</span>=<span class="hljs-string">&quot;currentColor&quot;</span> <span class="hljs-attr">strokeWidth</span>=<span class="hljs-string">&quot;2&quot;</span> <span class="hljs-attr">strokeLinecap</span>=<span class="hljs-string">&quot;round&quot;</span>
+      <span class="hljs-attr">strokeLinejoin</span>=<span class="hljs-string">&quot;round&quot;</span> {<span class="hljs-attr">...props</span>}&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">d</span>=<span class="hljs-string">&quot;M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8&quot;</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">path</span> <span class="hljs-attr">d</span>=<span class="hljs-string">&quot;M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z&quot;</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span></span>
+  );
+}</code></pre>
+</div>
     <p>
       Como o <code>{...props}</code> vem por último, qualquer coisa que você passar
       sobrescreve o padrão: <code>&lt;HouseIcon width={20} height={20} /&gt;</code> entrega
@@ -159,17 +162,23 @@
       Na maioria das vezes, o ícone está ao lado de uma palavra que já explica o que ele
       faz. Nesse caso, ele é pura decoração e o leitor de tela deve ignorá-lo:
     </p>
-    <pre><code>&lt;button type="button"&gt;
-      &lt;TrashIcon aria-hidden="true" /&gt; Excluir
-    &lt;/button&gt;</code></pre>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">JSX</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copiar código" title="Copiar código"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="exemplo.jsx" aria-label="Baixar exemplo.jsx" title="Baixar exemplo.jsx"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-jsx">&lt;button type=<span class="hljs-string">&quot;button&quot;</span>&gt;
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">TrashIcon</span> <span class="hljs-attr">aria-hidden</span>=<span class="hljs-string">&quot;true&quot;</span> /&gt;</span></span> <span class="hljs-title class_">Excluir</span>
+&lt;/button&gt;</code></pre>
+</div>
     <p>
       Quando o ícone aparece sozinho — numa barra de ferramentas, por exemplo —, o nome
       acessível vai no botão, não no desenho. O ícone continua escondido, e o botão é
       anunciado simplesmente como "Excluir":
     </p>
-    <pre><code>&lt;button type="button" aria-label="Excluir"&gt;
-      &lt;TrashIcon aria-hidden="true" /&gt;
-    &lt;/button&gt;</code></pre>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">JSX</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copiar código" title="Copiar código"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="exemplo.jsx" aria-label="Baixar exemplo.jsx" title="Baixar exemplo.jsx"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-jsx">&lt;button type=<span class="hljs-string">&quot;button&quot;</span> aria-label=<span class="hljs-string">&quot;Excluir&quot;</span>&gt;
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">TrashIcon</span> <span class="hljs-attr">aria-hidden</span>=<span class="hljs-string">&quot;true&quot;</span> /&gt;</span></span>
+&lt;/button&gt;</code></pre>
+</div>
     <p>
       Alguns pacotes já cuidam de parte disso por você. O Lucide adiciona
       <code>aria-hidden="true"</code> automaticamente (a menos que você passe um
@@ -298,6 +307,8 @@
       que você precisa em <a href="./?lang=pt-BR&amp;set=all">todos os conjuntos de uma
       vez</a> e copiá-lo como componente React.
     </p>
+    <p class="codigo__aviso" role="status" aria-live="polite" data-copiado="Código copiado" data-erro="Não deu para copiar: selecione o código e use Ctrl+C"></p>
+    <script src="js/views/codigo.js" defer></script>
   </main>
   <footer class="site-footer">
     <nav aria-label="Site">

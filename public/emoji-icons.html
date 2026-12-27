@@ -2149,8 +2149,11 @@
       affects code: such an emoji counts as several characters in a JavaScript string,
       so cutting text with <code>slice</code> can break it.
     </p>
-    <pre><code>"👩‍💻".length                   // 5
-    [...new Intl.Segmenter().segment("👩‍💻")].length  // 1</code></pre>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">JavaScript</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copy code" title="Copy code"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="example.js" aria-label="Download example.js" title="Download example.js"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-js"><span class="hljs-string">&quot;👩‍💻&quot;</span>.<span class="hljs-property">length</span>                   <span class="hljs-comment">// 5</span>
+[...<span class="hljs-keyword">new</span> <span class="hljs-title class_">Intl</span>.<span class="hljs-title class_">Segmenter</span>().<span class="hljs-title function_">segment</span>(<span class="hljs-string">&quot;👩‍💻&quot;</span>)].<span class="hljs-property">length</span>  <span class="hljs-comment">// 1</span></code></pre>
+</div>
 
     <h2>Emojis in code and databases</h2>
     <p>
@@ -2159,11 +2162,14 @@
       emojis take two. Cutting a summary in the middle of an emoji leaves a broken
       character at the end. To cut safely, count what people see:
     </p>
-    <pre><code>const cut = (text, max) =&gt; {
-      const parts = [...new Intl.Segmenter().segment(text)];
-      return parts.length &lt;= max ? text : parts.slice(0, max).map((p) =&gt; p.segment).join("") + "…";
-    };
-    cut("Good day 👩‍💻🎉", 10);  // "Good day 👩‍💻…"</code></pre>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">JavaScript</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copy code" title="Copy code"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="example.js" aria-label="Download example.js" title="Download example.js"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">cut</span> = (<span class="hljs-params">text, max</span>) =&gt; {
+  <span class="hljs-keyword">const</span> parts = [...<span class="hljs-keyword">new</span> <span class="hljs-title class_">Intl</span>.<span class="hljs-title class_">Segmenter</span>().<span class="hljs-title function_">segment</span>(text)];
+  <span class="hljs-keyword">return</span> parts.<span class="hljs-property">length</span> &lt;= max ? text : parts.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, max).<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">p</span>) =&gt;</span> p.<span class="hljs-property">segment</span>).<span class="hljs-title function_">join</span>(<span class="hljs-string">&quot;&quot;</span>) + <span class="hljs-string">&quot;…&quot;</span>;
+};
+<span class="hljs-title function_">cut</span>(<span class="hljs-string">&quot;Good day 👩‍💻🎉&quot;</span>, <span class="hljs-number">10</span>);  <span class="hljs-comment">// &quot;Good day 👩‍💻…&quot;</span></code></pre>
+</div>
     <p>
       The second is finding emojis with a regular expression. <code>\p{Emoji}</code>
       looks like the obvious choice, but it also matches the digits 0 to 9, because they
@@ -2189,7 +2195,10 @@
       full. Use them sparingly and don't let one replace a word that carries meaning. If
       an emoji is only decoration, hide it from them:
     </p>
-    <pre><code>&lt;span aria-hidden="true"&gt;🎉&lt;/span&gt; Payment confirmed</code></pre>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">HTML</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copy code" title="Copy code"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="example.html" aria-label="Download example.html" title="Download example.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">aria-hidden</span>=<span class="hljs-string">&quot;true&quot;</span>&gt;</span>🎉<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span> Payment confirmed</code></pre>
+</div>
 
     <h2>Emoji or SVG icon?</h2>
     <ul>
@@ -2223,6 +2232,8 @@
       different matter: each company's emoji art belongs to it under its own terms, so
       check them before using a picture of an emoji, for example in a logo or a product.
     </p>
+    <p class="codigo__aviso" role="status" aria-live="polite" data-copiado="Code copied" data-erro="Couldn't copy: select the code and press Ctrl+C"></p>
+    <script src="js/views/codigo.js" defer></script>
   </main>
   <footer class="site-footer">
     <nav aria-label="Site">

@@ -101,7 +101,7 @@
 
 <h2>Using it in a project</h2>
 <p>A logo link with an accessible name, following the text color:</p>
-<pre><code>&lt;a href="https://github.com/your-name" aria-label="GitHub"&gt;
+<pre><code class="language-html">&lt;a href="https://github.com/your-name" aria-label="GitHub"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
        fill="currentColor"&gt;…&lt;/svg&gt;
 &lt;/a&gt;</code></pre>
@@ -109,9 +109,8 @@
   In JavaScript, the <code>simple-icons</code> package has every logo with its
   data, and Simple Icons also serves logos by name from its own CDN:
 </p>
-<pre><code>npm install simple-icons
-
-import { siGithub } from "simple-icons";
+<pre><code class="language-bash">npm install simple-icons</code></pre>
+<pre><code class="language-js">import { siGithub } from "simple-icons";
 
 siGithub.title; // "GitHub"
 siGithub.hex;   // brand color, without the #

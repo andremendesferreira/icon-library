@@ -39,3 +39,17 @@ test("a borda forte dos controles passa de 3:1 nos dois temas", () => {
   for (const fundo of ["#ffffff", valor("cor-fundo")]) assert.ok(contraste(claro, fundo) >= 3, `claro em ${fundo}`);
   for (const fundo of [valor("dk-surface"), valor("dk-bg")]) assert.ok(contraste(escuro, fundo) >= 3, `escuro em ${fundo}`);
 });
+
+// Cores do código (blocos das páginas de texto): cada uma passa de 4,5:1
+// sobre o fundo do bloco, no tema claro e no escuro
+test("as cores do código passam de 4,5:1 nos dois temas", () => {
+  const nomes = ["texto", "palavra", "string", "tag", "atributo", "comentario", "numero", "funcao"];
+  const valores = (nome) => [...css.matchAll(new RegExp(`--cod-${nome}:\\s*(#[0-9a-f]{6})`, "gi"))].map((m) => m[1]);
+  const [fundoClaro, fundoEscuro] = valores("fundo");
+  assert.ok(fundoClaro && fundoEscuro, "fundo do bloco nos dois temas");
+  for (const nome of nomes) {
+    const [claro, escuro] = valores(nome);
+    assert.ok(contraste(claro, fundoClaro) >= 4.5, `${nome} no tema claro`);
+    assert.ok(contraste(escuro, fundoEscuro) >= 4.5, `${nome} no tema escuro`);
+  }
+});

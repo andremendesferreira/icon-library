@@ -55,13 +55,12 @@
 
 <h2>Usando num projeto</h2>
 <p>Para poucos ícones, o SVG copiado basta. Todos os pesos usam <code>currentColor</code>, então seguem a cor do texto:</p>
-<pre><code>&lt;a href="/" aria-label="Início"&gt;
+<pre><code class="language-html">&lt;a href="/" aria-label="Início"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 256 256" width="24" height="24" fill="currentColor"&gt;…&lt;/svg&gt;
 &lt;/a&gt;</code></pre>
 <p>No React, um componente por ícone, com o peso como propriedade:</p>
-<pre><code>npm install @phosphor-icons/react
-
-import { House } from "@phosphor-icons/react";
+<pre><code class="language-bash">npm install @phosphor-icons/react</code></pre>
+<pre><code class="language-jsx">import { House } from "@phosphor-icons/react";
 
 &lt;House size={24} weight="duotone" /&gt;</code></pre>
 <p>Cor, tamanho, acessibilidade e quanto cada pacote acrescenta ao bundle, medido: <a href="react-svg-icons.pt-BR.html">Como usar ícones SVG no React</a>.</p>

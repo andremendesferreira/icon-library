@@ -6491,3 +6491,161 @@ html.volta .summary {
   outline: 2px solid var(--il-action);
   outline-offset: 2px;
 }
+
+/* Blocos de código das páginas de texto (scripts/build-pages.mjs): barra com
+   a linguagem e os botões de copiar e baixar (js/views/codigo.js), código
+   colorido na geração (highlight.js). Cada cor passa de 4,5:1 sobre o fundo
+   do bloco nos dois temas (tests/contrast.test.mjs). */
+:root {
+  --cod-fundo: #f4f6f9;
+  --cod-texto: #1f2a37;
+  --cod-palavra: #8a2bb9;
+  --cod-string: #17723a;
+  --cod-tag: #1558c8;
+  --cod-atributo: #9a4a00;
+  --cod-comentario: #5a6b7b;
+  --cod-numero: #b3261e;
+  --cod-funcao: #0b6576;
+}
+[data-theme="dark"] {
+  --cod-fundo: #1f2a3e;
+  --cod-texto: #d7deea;
+  --cod-palavra: #d2a8ff;
+  --cod-string: #8fd6a0;
+  --cod-tag: #7fb0ff;
+  --cod-atributo: #ffb86b;
+  --cod-comentario: #9aa8bd;
+  --cod-numero: #ff9e8a;
+  --cod-funcao: #6fd3e0;
+}
+.codigo {
+  margin: 14px 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cod-fundo);
+  overflow: hidden;
+}
+.codigo__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 6px 4px 16px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.codigo__lingua {
+  font-size: var(--fs-texto);
+  font-weight: 600;
+  color: var(--il-muted);
+}
+.codigo__acoes {
+  display: flex;
+  gap: 4px;
+}
+.codigo__acoes[hidden] {
+  display: none;
+}
+.codigo__botao {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--cod-texto);
+  cursor: pointer;
+}
+.codigo__botao:hover {
+  border-color: var(--cor-borda-forte);
+  background: var(--cor-superficie);
+}
+.codigo__botao:focus-visible {
+  outline: 3px solid var(--il-action);
+  outline-offset: 2px;
+}
+/* Copiado: o ícone de copiar dá lugar ao check por um instante */
+.codigo__botao svg + svg,
+.codigo__botao--feito svg:first-child {
+  display: none;
+}
+.codigo__botao--feito svg + svg {
+  display: block;
+  color: var(--cod-string);
+}
+.page .codigo pre {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 0;
+  background: none;
+  overflow-x: auto;
+  color: var(--cod-texto);
+  line-height: 1.55;
+}
+/* Linhas longas (caminhos de SVG) rolam para o lado, sem quebrar o código */
+.page .codigo pre code {
+  white-space: pre;
+  overflow-wrap: normal;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+[data-theme="dark"] .page .codigo pre {
+  background: none;
+}
+.hljs-keyword,
+.hljs-literal,
+.hljs-built_in,
+.hljs-selector-tag {
+  color: var(--cod-palavra);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-template-string {
+  color: var(--cod-string);
+}
+.hljs-tag,
+.hljs-name {
+  color: var(--cod-tag);
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-property {
+  color: var(--cod-atributo);
+}
+.hljs-comment,
+.hljs-meta {
+  color: var(--cod-comentario);
+  font-style: italic;
+}
+.hljs-number {
+  color: var(--cod-numero);
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_ {
+  color: var(--cod-funcao);
+}
+.hljs-tag .hljs-string {
+  color: var(--cod-string);
+}
+/* Aviso de "copiado": uma pílula presa ao pé da tela, só com texto */
+.codigo__aviso {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: 50;
+  margin: 0;
+  transform: translateX(-50%);
+  font-weight: 600;
+  color: var(--il-blue-dark);
+  background: var(--cor-superficie);
+  border-radius: 999px;
+}
+.codigo__aviso:not(:empty) {
+  padding: 6px 14px;
+  border: 1px solid var(--cor-borda-forte);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}

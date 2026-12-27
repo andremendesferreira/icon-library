@@ -18,6 +18,20 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+// Cores do código: highlight.js roda aqui, na geração, e a página recebe o
+// HTML já colorido (nenhum script a mais para quem visita)
+import hljs from "highlight.js/lib/core";
+import hljsXml from "highlight.js/lib/languages/xml";
+import hljsJs from "highlight.js/lib/languages/javascript";
+import hljsBash from "highlight.js/lib/languages/bash";
+import hljsCss from "highlight.js/lib/languages/css";
+import hljsJson from "highlight.js/lib/languages/json";
+
+hljs.registerLanguage("xml", hljsXml);
+hljs.registerLanguage("javascript", hljsJs);
+hljs.registerLanguage("bash", hljsBash);
+hljs.registerLanguage("css", hljsCss);
+hljs.registerLanguage("json", hljsJson);
 
 const SITE = "https://iconlibrary.io";
 // Imagem de compartilhamento (Facebook, LinkedIn, WhatsApp, X): 1200 × 630,
@@ -276,6 +290,65 @@ const EDITOR_NO_GUIA = {
   "pt-BR": "Para mudar qualquer um destes ícones, ou desenhar o seu, use o {link}editor de SVG online{/link}.",
 };
 
+// Blocos de código: em pages/ cada um é <pre><code class="language-x">, com
+// data-arquivo="Nome.ext" opcional (o nome do arquivo baixado). Aqui ganham as
+// cores, o nome da linguagem e os botões de copiar e baixar, que
+// js/views/codigo.js liga (sem JavaScript eles ficam escondidos).
+const LINGUAGENS = {
+  html: { gramatica: "xml", rotulo: "HTML", extensao: "html" },
+  svg: { gramatica: "xml", rotulo: "SVG", extensao: "svg" },
+  jsx: { gramatica: "javascript", rotulo: "JSX", extensao: "jsx" },
+  js: { gramatica: "javascript", rotulo: "JavaScript", extensao: "js" },
+  bash: { gramatica: "bash", rotulo: "Terminal", extensao: "sh" },
+  css: { gramatica: "css", rotulo: "CSS", extensao: "css" },
+  json: { gramatica: "json", rotulo: "JSON", extensao: "json" },
+};
+const CODIGO_TEXTOS = {
+  en: { copiar: "Copy code", baixar: "Download {arquivo}", copiado: "Code copied", erro: "Couldn't copy: select the code and press Ctrl+C", exemplo: "example" },
+  "pt-BR": { copiar: "Copiar código", baixar: "Baixar {arquivo}", copiado: "Código copiado", erro: "Não deu para copiar: selecione o código e use Ctrl+C", exemplo: "exemplo" },
+};
+// Ícones dos botões (Lucide, ISC)
+const ICONE_COPIAR = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const ICONE_BAIXAR = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
+const ICONE_FEITO = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const desescapar = (texto) =>
+  texto.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+
+function blocoDeCodigo(chave, arquivoPedido, codigoHtml, idioma, onde) {
+  const linguagem = LINGUAGENS[chave];
+  if (!linguagem) throw new Error(`${onde}: linguagem "${chave}" desconhecida (use ${Object.keys(LINGUAGENS).join(", ")})`);
+  const textos = CODIGO_TEXTOS[idioma] ?? CODIGO_TEXTOS.en;
+  const nome = arquivoPedido ?? `${textos.exemplo}.${linguagem.extensao}`;
+  if (!/^[\w.-]+$/.test(nome)) throw new Error(`${onde}: data-arquivo "${nome}" inválido`);
+  const cores = hljs.highlight(desescapar(codigoHtml), { language: linguagem.gramatica }).value;
+  const baixar = textos.baixar.replace("{arquivo}", nome);
+  return `<div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">${linguagem.rotulo}</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="${escapar(textos.copiar)}" title="${escapar(textos.copiar)}">${ICONE_COPIAR}${ICONE_FEITO}</button><button type="button" class="codigo__botao" data-baixar="${nome}" aria-label="${escapar(baixar)}" title="${escapar(baixar)}">${ICONE_BAIXAR}</button></span></div>
+<pre><code class="hljs language-${chave}">${cores}</code></pre>
+</div>`;
+}
+
+// Troca cada bloco por uma marca antes da indentação do <main> (que poria
+// espaços dentro do <pre>) e devolve os blocos prontos para pôr de volta
+function separarCodigo(texto, idioma, onde) {
+  const blocos = [];
+  const semCodigo = texto.replace(
+    /<pre><code(?: class="language-([\w-]+)")?(?: data-arquivo="([^"]+)")?>([\s\S]*?)<\/code><\/pre>/g,
+    (_, chave, arquivoPedido, codigo) => {
+      if (!chave) throw new Error(`${onde}: bloco <pre><code> sem class="language-…"`);
+      blocos.push(blocoDeCodigo(chave, arquivoPedido, codigo, idioma, onde));
+      return `<!--codigo:${blocos.length - 1}-->`;
+    },
+  );
+  if (/<pre[\s>]/.test(semCodigo)) throw new Error(`${onde}: <pre> fora do formato <pre><code class="language-…">`);
+  if (blocos.length) {
+    const textos = CODIGO_TEXTOS[idioma] ?? CODIGO_TEXTOS.en;
+    blocos.aviso = `<p class="codigo__aviso" role="status" aria-live="polite" data-copiado="${escapar(textos.copiado)}" data-erro="${escapar(textos.erro)}"></p>
+<script src="js/views/codigo.js" defer></script>`;
+  }
+  return { semCodigo, blocos };
+}
+
 function montar(pagina, idioma) {
   const fonte = readFileSync(new URL(`pages/${pagina}/${idioma}.html`, raiz), "utf8").replace(/\r\n/g, "\n");
   const cabecalho = /^<!--\s*(\{.*?\})\s*-->\n/s.exec(fonte);
@@ -288,10 +361,13 @@ function montar(pagina, idioma) {
     throw new Error(`pages/${pagina}/${idioma}.html: artigo sem "date" (AAAA-MM-DD) no comentário JSON`);
   const imagem = `${SITE}/${image ?? IMAGEM_SITE}`;
   const icones = idioma === "en" ? "./" : `./?lang=${idioma}`;
+  const { semCodigo, blocos } = separarCodigo(
+    fonte.slice(cabecalho[0].length).trimEnd(),
+    idioma,
+    `pages/${pagina}/${idioma}.html`,
+  );
   // <!--cafe--> no texto vira o botão do café
-  const conteudo = fonte
-    .slice(cabecalho[0].length)
-    .trimEnd()
+  const conteudo = (blocos.aviso ? `${semCodigo}\n${blocos.aviso}` : semCodigo)
     .replace(
       "<!--cafe-->",
       `<p class="page__coffee"><a class="site-footer__coffee" href="${icones}#coffee">☕ ${escapar(t(idioma, "coffee.button"))}</a></p>`,
@@ -305,7 +381,8 @@ function montar(pagina, idioma) {
     .replace(/<!--ferramenta:(\w+)-->/, (_, chave) => ferramenta(chave, idioma, pagina))
     .split("\n")
     .map((linha) => (linha ? `    ${linha}` : ""))
-    .join("\n");
+    .join("\n")
+    .replace(/<!--codigo:(\d+)-->/g, (_, i) => blocos[i]);
   const endereco = `${SITE}/${arquivo(pagina, idioma)}`;
   // Breadcrumb: Icon Library › página, na tela e para os buscadores
   const atual = nomeCurto(pagina, idioma, title);

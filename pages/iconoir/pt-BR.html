@@ -46,15 +46,14 @@
 
 <h2>Usando num projeto</h2>
 <p>O SVG copiado funciona em qualquer página e segue a cor do texto:</p>
-<pre><code>&lt;a href="/configuracoes"&gt;
+<pre><code class="language-html">&lt;a href="/configuracoes"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
        stroke="currentColor" stroke-width="1.5"&gt;…&lt;/svg&gt;
   Configurações
 &lt;/a&gt;</code></pre>
 <p>No React existe um pacote oficial, com cada ícone como componente:</p>
-<pre><code>npm install iconoir-react
-
-import { Bell } from "iconoir-react";
+<pre><code class="language-bash">npm install iconoir-react</code></pre>
+<pre><code class="language-jsx">import { Bell } from "iconoir-react";
 
 &lt;Bell width={24} height={24} strokeWidth={1.5} aria-hidden="true" /&gt;</code></pre>
 <p>

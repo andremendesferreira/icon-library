@@ -48,14 +48,13 @@
 
 <h2>Using it in a project</h2>
 <p>For one or two icons, pasting the SVG is enough and adds no dependency:</p>
-<pre><code>&lt;button aria-label="Settings"&gt;
+<pre><code class="language-html">&lt;button aria-label="Settings"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
        stroke="currentColor" stroke-width="2"&gt;…&lt;/svg&gt;
 &lt;/button&gt;</code></pre>
 <p>In React, the official package exports each icon as a component whose name starts with <code>Icon</code>:</p>
-<pre><code>npm install @tabler/icons-react
-
-import { IconSettings } from "@tabler/icons-react";
+<pre><code class="language-bash">npm install @tabler/icons-react</code></pre>
+<pre><code class="language-jsx">import { IconSettings } from "@tabler/icons-react";
 
 &lt;IconSettings size={20} stroke={1.5} /&gt;</code></pre>
 <p>Color, size, accessibility and how much each package adds to the bundle, measured: <a href="react-svg-icons.html">How to use SVG icons in React</a>.</p>

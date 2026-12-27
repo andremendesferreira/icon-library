@@ -182,15 +182,23 @@
 
     <h2>Usando num projeto</h2>
     <p>Para poucos ícones, o SVG copiado basta. Todos os pesos usam <code>currentColor</code>, então seguem a cor do texto:</p>
-    <pre><code>&lt;a href="/" aria-label="Início"&gt;
-      &lt;svg aria-hidden="true" viewBox="0 0 256 256" width="24" height="24" fill="currentColor"&gt;…&lt;/svg&gt;
-    &lt;/a&gt;</code></pre>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">HTML</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copiar código" title="Copiar código"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="exemplo.html" aria-label="Baixar exemplo.html" title="Baixar exemplo.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Início&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">svg</span> <span class="hljs-attr">aria-hidden</span>=<span class="hljs-string">&quot;true&quot;</span> <span class="hljs-attr">viewBox</span>=<span class="hljs-string">&quot;0 0 256 256&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;24&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;24&quot;</span> <span class="hljs-attr">fill</span>=<span class="hljs-string">&quot;currentColor&quot;</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">svg</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></code></pre>
+</div>
     <p>No React, um componente por ícone, com o peso como propriedade:</p>
-    <pre><code>npm install @phosphor-icons/react
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">Terminal</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copiar código" title="Copiar código"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="exemplo.sh" aria-label="Baixar exemplo.sh" title="Baixar exemplo.sh"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-bash">npm install @phosphor-icons/react</code></pre>
+</div>
+    <div class="codigo">
+<div class="codigo__barra"><span class="codigo__lingua">JSX</span><span class="codigo__acoes" hidden><button type="button" class="codigo__botao" data-copiar aria-label="Copiar código" title="Copiar código"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="codigo__botao" data-baixar="exemplo.jsx" aria-label="Baixar exemplo.jsx" title="Baixar exemplo.jsx"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></span></div>
+<pre><code class="hljs language-jsx"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">House</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@phosphor-icons/react&quot;</span>;
 
-    import { House } from "@phosphor-icons/react";
-
-    &lt;House size={24} weight="duotone" /&gt;</code></pre>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">House</span> <span class="hljs-attr">size</span>=<span class="hljs-string">{24}</span> <span class="hljs-attr">weight</span>=<span class="hljs-string">&quot;duotone&quot;</span> /&gt;</span></span></code></pre>
+</div>
     <p>Cor, tamanho, acessibilidade e quanto cada pacote acrescenta ao bundle, medido: <a href="react-svg-icons.pt-BR.html">Como usar ícones SVG no React</a>.</p>
     <p>
       Há também pacotes para Vue, Svelte e Flutter, e um pacote web com fontes de
@@ -231,6 +239,8 @@
       Para combinar um ícone do Phosphor com outro, ou mudar a forma dele, abra-o
       com o lápis no <a href="svg-editor.pt-BR.html">editor de SVG online</a>.
     </p>
+    <p class="codigo__aviso" role="status" aria-live="polite" data-copiado="Código copiado" data-erro="Não deu para copiar: selecione o código e use Ctrl+C"></p>
+    <script src="js/views/codigo.js" defer></script>
   </main>
   <footer class="site-footer">
     <nav aria-label="Site">

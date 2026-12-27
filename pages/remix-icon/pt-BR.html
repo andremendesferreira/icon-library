@@ -56,14 +56,13 @@
 
 <h2>Usando num projeto</h2>
 <p>O SVG copiado funciona em qualquer página e segue a cor do texto:</p>
-<pre><code>&lt;button aria-label="Notificações"&gt;
+<pre><code class="language-html">&lt;button aria-label="Notificações"&gt;
   &lt;svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"
        fill="currentColor"&gt;…&lt;/svg&gt;
 &lt;/button&gt;</code></pre>
 <p>No React, o pacote oficial tem um componente por ícone:</p>
-<pre><code>npm install @remixicon/react
-
-import { RiNotificationLine, RiNotificationFill } from "@remixicon/react";
+<pre><code class="language-bash">npm install @remixicon/react</code></pre>
+<pre><code class="language-jsx">import { RiNotificationLine, RiNotificationFill } from "@remixicon/react";
 
 &lt;RiNotificationLine size={24} aria-hidden="true" /&gt;</code></pre>
 <p>

@@ -109,7 +109,7 @@
   código: um emoji assim conta como vários caracteres numa string do JavaScript, então
   cortar o texto com <code>slice</code> pode quebrá-lo.
 </p>
-<pre><code>"👩‍💻".length                   // 5
+<pre><code class="language-js">"👩‍💻".length                   // 5
 [...new Intl.Segmenter().segment("👩‍💻")].length  // 1</code></pre>
 
 <h2>Emojis no código e no banco de dados</h2>
@@ -119,7 +119,7 @@
   maioria dos emojis ocupa duas. Cortar um resumo no meio de um emoji deixa um
   caractere quebrado no fim. Para cortar sem quebrar, conte o que a pessoa vê:
 </p>
-<pre><code>const cortar = (texto, max) =&gt; {
+<pre><code class="language-js">const cortar = (texto, max) =&gt; {
   const partes = [...new Intl.Segmenter().segment(texto)];
   return partes.length &lt;= max ? texto : partes.slice(0, max).map((p) =&gt; p.segment).join("") + "…";
 };
@@ -148,7 +148,7 @@ cortar("Bom dia 👩‍💻🎉", 9);  // "Bom dia 👩‍💻…"</code></pre>
   alta por inteiro. Use com moderação e não troque por emoji uma palavra que carrega
   significado. Se for só decoração, esconda dos leitores:
 </p>
-<pre><code>&lt;span aria-hidden="true"&gt;🎉&lt;/span&gt; Pagamento confirmado</code></pre>
+<pre><code class="language-html">&lt;span aria-hidden="true"&gt;🎉&lt;/span&gt; Pagamento confirmado</code></pre>
 
 <h2>Emoji ou ícone SVG?</h2>
 <ul>

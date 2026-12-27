@@ -38,6 +38,7 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "highlight.js": "11.13.0",
     "paper": "0.12.18"
   }
 }

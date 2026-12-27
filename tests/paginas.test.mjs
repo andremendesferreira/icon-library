@@ -53,3 +53,31 @@ test("prévia de compartilhamento grande (1200 × 630) e artigos com JSON-LD Art
     assert.ok(artigo?.headline && /^\d{4}-\d{2}-\d{2}$/.test(artigo.datePublished), f);
   }
 });
+
+// Blocos de código: linguagem na barra, botões de copiar e baixar (escondidos
+// até codigo.js ligá-los), cores geradas e nenhum espaço a mais dentro do <pre>
+test("blocos de código com linguagem, cores e botões de copiar e baixar", () => {
+  let total = 0;
+  for (const f of geradas) {
+    const html = ler(f);
+    const blocos = [...html.matchAll(/<div class="codigo">\n<div class="codigo__barra">([\s\S]*?)<\/div>\n<pre><code class="hljs language-([\w-]+)">([\s\S]*?)<\/code><\/pre>/g)];
+    assert.equal(blocos.length, (html.match(/<pre[\s>]/g) ?? []).length, `${f}: todo <pre> é um bloco de código`);
+    if (!blocos.length) continue;
+    total += blocos.length;
+    assert.match(html, /<script src="js\/views\/codigo\.js" defer><\/script>/, `${f}: carrega codigo.js`);
+    assert.match(html, /<p class="codigo__aviso" role="status"/, `${f}: aviso para leitores de tela`);
+    for (const [, barra, linguagem, codigo] of blocos) {
+      assert.match(barra, /<span class="codigo__lingua">[^<]+<\/span>/, `${f}: nome da linguagem`);
+      assert.match(barra, /<span class="codigo__acoes" hidden>/, `${f}: botões escondidos sem JavaScript`);
+      assert.match(barra, /data-copiar aria-label="[^"]+"/, `${f}: botão de copiar`);
+      assert.match(barra, /data-baixar="[\w.-]+\.\w+" aria-label="[^"]+"/, `${f}: botão de baixar com nome de arquivo`);
+      // Uma linha de terminal (npm install …) não tem o que colorir
+      if (linguagem !== "bash") assert.match(codigo, /class="hljs-/, `${f}: código colorido`);
+    }
+  }
+  assert.ok(total >= 30, `só ${total} blocos de código`);
+  // A indentação do <main> não entra no código
+  const artigo = ler("react-svg-icons.html");
+  assert.match(artigo, /HouseIcon<\/span>\(<span class="hljs-params">props<\/span>\) \{\n {2}<span class="hljs-keyword">return<\/span>/);
+  assert.match(artigo, /data-baixar="HouseIcon\.jsx"/);
+});

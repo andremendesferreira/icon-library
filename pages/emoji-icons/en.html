@@ -103,7 +103,7 @@
   affects code: such an emoji counts as several characters in a JavaScript string,
   so cutting text with <code>slice</code> can break it.
 </p>
-<pre><code>"👩‍💻".length                   // 5
+<pre><code class="language-js">"👩‍💻".length                   // 5
 [...new Intl.Segmenter().segment("👩‍💻")].length  // 1</code></pre>
 
 <h2>Emojis in code and databases</h2>
@@ -113,7 +113,7 @@
   emojis take two. Cutting a summary in the middle of an emoji leaves a broken
   character at the end. To cut safely, count what people see:
 </p>
-<pre><code>const cut = (text, max) =&gt; {
+<pre><code class="language-js">const cut = (text, max) =&gt; {
   const parts = [...new Intl.Segmenter().segment(text)];
   return parts.length &lt;= max ? text : parts.slice(0, max).map((p) =&gt; p.segment).join("") + "…";
 };
@@ -143,7 +143,7 @@ cut("Good day 👩‍💻🎉", 10);  // "Good day 👩‍💻…"</code></pre>
   full. Use them sparingly and don't let one replace a word that carries meaning. If
   an emoji is only decoration, hide it from them:
 </p>
-<pre><code>&lt;span aria-hidden="true"&gt;🎉&lt;/span&gt; Payment confirmed</code></pre>
+<pre><code class="language-html">&lt;span aria-hidden="true"&gt;🎉&lt;/span&gt; Payment confirmed</code></pre>
 
 <h2>Emoji or SVG icon?</h2>
 <ul>
