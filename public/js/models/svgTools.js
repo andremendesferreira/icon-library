@@ -79,6 +79,8 @@ export function nomeDeComponente(nome) {
 // e data-*, que o JSX aceita como estão) e as props vão para o <svg>
 export function paraReact(svg, nome) {
   const jsx = svg
+    // Comentários (<!-- -->) não existem no JSX e quebrariam o build
+    .replace(/<!--[\s\S]*?-->/g, "")
     // CSS da animação como texto: as chaves dele virariam expressões do JSX
     .replace(/<style>([\s\S]*?)<\/style>/, (_, css) => `<style>{\`${css}\`}</style>`)
     .replace(/\s([a-z]+(?:-[a-z]+)+)=/g, (trecho, atributo) =>

@@ -1,0 +1,209 @@
+<!-- {"title":"How to Use SVG Icons in React: JSX and Packages | Icon Library","description":"Pasting SVG into JSX, writing your own component or installing lucide-react, Tabler, Phosphor or Heroicons: color, size, accessibility and bundle size.","date":"2026-12-27","image":"img/articles/react-svg-icons-card.png"} -->
+<h1 class="page__title">How to use SVG icons in React</h1>
+<p class="page__meta">By André M. Ferreira and Opus 5.5 · December 27, 2026</p>
+<p class="page__lead">
+  There are three ways to put an icon in a React app: paste the SVG into the JSX,
+  turn it into a small component of your own, or install the official package of an
+  icon set. All three work. The choice depends on how many icons you use, whether
+  they come from one set or several, and how much you want to control from props.
+</p>
+
+<h2>In short</h2>
+<ul>
+  <li><strong>A handful of icons, or icons from different sets:</strong> copy the SVG and make it a component. No dependency, and you only ship what you use.</li>
+  <li><strong>Many icons from one set:</strong> install its package (<code>lucide-react</code>, <code>@tabler/icons-react</code>, <code>@phosphor-icons/react</code>, <code>@heroicons/react</code>) and import each icon by name.</li>
+  <li><strong>In every case:</strong> keep <code>currentColor</code> so the icon follows the text color, size it with the text, and hide decorative icons from screen readers.</li>
+</ul>
+
+<h2>Pasting SVG into JSX</h2>
+<p>
+  An SVG is almost valid JSX already, but a few things have to change. Attributes
+  with a hyphen become camelCase (<code>stroke-width</code> becomes
+  <code>strokeWidth</code>, <code>stroke-linecap</code> becomes
+  <code>strokeLinecap</code>), except the ones that start with <code>aria-</code> or
+  <code>data-</code>, and <code>class</code> becomes <code>className</code>. Left as
+  they are, these only fill the console with warnings.
+</p>
+<p>Three other things break the build outright:</p>
+<ul>
+  <li>Comments (<code>&lt;!-- --&gt;</code>) are not allowed in JSX.</li>
+  <li>A <code>style="…"</code> attribute has to become an object (<code>style={{ opacity: 0.5 }}</code>).</li>
+  <li>The old <code>xlink:href</code> becomes plain <code>href</code>.</li>
+</ul>
+<p>Icons exported from older editors often bring all three at once.</p>
+<p>
+  Wrapping it in a component that spreads its props onto the <code>&lt;svg&gt;</code>
+  lets you pass a class, a size or an <code>aria-label</code> from outside, as you
+  would with a package. In Icon Library, the card's ⋯ menu has
+  <strong>Copy as React component</strong>, which does the conversion and gives you
+  this, ready to save as a file (line breaks added here):
+</p>
+<pre><code>export function HouseIcon(props) {
+  return (
+    &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+      strokeLinejoin="round" {...props}&gt;
+      &lt;path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/&gt;
+      &lt;path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/&gt;
+    &lt;/svg&gt;
+  );
+}</code></pre>
+<p>
+  Because <code>{...props}</code> comes last, anything you pass wins over the
+  defaults: <code>&lt;HouseIcon width={20} height={20} /&gt;</code> gives a 20 px
+  icon.
+</p>
+
+<h2>Color and size</h2>
+<p>
+  The most useful detail of a good icon is <code>stroke="currentColor"</code> (or
+  <code>fill="currentColor"</code> for filled icons). It means "use the text color",
+  so the icon turns red inside a red link, white on a dark button and follows the dark
+  theme with no extra code. If an icon you copied has a fixed color such as
+  <code>#000</code>, replace it with <code>currentColor</code> before anything else.
+  In Icon Library, line and filled icons are copied with <code>currentColor</code>
+  unless you pick a color on the page; color emoji such as Fluent Emoji keep their own
+  colors.
+</p>
+<p>
+  For size, the simplest rule is to tie the icon to the font: with
+  <code>width="1em"</code> and <code>height="1em"</code>, it grows with the text next
+  to it. In Tailwind, classes such as <code>size-5</code> or <code>h-5 w-5</code> do
+  the same job. Avoid scaling only one dimension: the <code>viewBox</code> keeps the
+  proportions, but the empty space around the icon would no longer line up with the
+  text.
+</p>
+
+<h2>Accessibility</h2>
+<p>
+  Most icons sit next to a word that already says what they mean. In that case they
+  are decoration, and the screen reader should skip them:
+</p>
+<pre><code>&lt;button type="button"&gt;
+  &lt;TrashIcon aria-hidden="true" /&gt; Delete
+&lt;/button&gt;</code></pre>
+<p>
+  When the icon is alone, as in a toolbar, the name goes on the button, not on the
+  drawing. The icon stays hidden, and the button is announced as "Delete":
+</p>
+<pre><code>&lt;button type="button" aria-label="Delete"&gt;
+  &lt;TrashIcon aria-hidden="true" /&gt;
+&lt;/button&gt;</code></pre>
+<p>
+  Some packages do part of this for you. Lucide adds
+  <code>aria-hidden="true"</code> by itself unless you pass an
+  <code>aria-label</code> or a <code>title</code>, and Heroicons adds it to every icon.
+  Tabler and Phosphor do not, so the attribute is up to you. A <code>title</code> on
+  the icon is not a substitute for a label on the button: screen readers don't
+  announce it consistently, and touch screens never show it as a tooltip.
+</p>
+
+<h2>The official packages</h2>
+<p>
+  Each large set publishes its icons as React components. They look alike but differ
+  in props and defaults, which matters when you switch from one to another:
+</p>
+<ul>
+  <li>
+    <strong>Lucide</strong> (<code>lucide-react</code>, ISC):
+    <code>import { House } from "lucide-react"</code>. Props <code>size</code>
+    (24 by default), <code>color</code>, <code>strokeWidth</code> (2) and
+    <code>absoluteStrokeWidth</code>, which keeps the line at the same thickness when
+    the icon gets bigger or smaller. <code>LucideProvider</code> sets the defaults for
+    a whole part of the app.
+  </li>
+  <li>
+    <strong>Tabler Icons</strong> (<code>@tabler/icons-react</code>, MIT):
+    <code>import { IconHome } from "@tabler/icons-react"</code>. Every name starts
+    with <code>Icon</code>. Props <code>size</code> (24), <code>stroke</code> (2,
+    not <code>strokeWidth</code>), <code>color</code> and <code>title</code>; filled
+    versions end in <code>Filled</code>.
+  </li>
+  <li>
+    <strong>Phosphor</strong> (<code>@phosphor-icons/react</code>, MIT):
+    <code>import { House } from "@phosphor-icons/react"</code>. The
+    <code>weight</code> prop picks one of six styles (<code>thin</code>,
+    <code>light</code>, <code>regular</code>, <code>bold</code>, <code>fill</code>,
+    <code>duotone</code>); there are also <code>size</code>, <code>color</code>,
+    <code>mirrored</code> and <code>alt</code>. Unlike the others, its default size
+    is <code>1em</code>, so it follows the font, not 24 px. <code>IconContext</code>
+    sets the defaults, and in React Server Components the icons come from
+    <code>@phosphor-icons/react/ssr</code>, because the context only exists on the
+    client.
+  </li>
+  <li>
+    <strong>Heroicons</strong> (<code>@heroicons/react</code>, MIT): the style is in
+    the import path, <code>@heroicons/react/24/outline</code>,
+    <code>24/solid</code>, <code>20/solid</code> or <code>16/solid</code>, and names
+    end in <code>Icon</code> (<code>HomeIcon</code>). There is no size prop: it was
+    made for Tailwind, so you size it with a class, such as
+    <code>className="size-6"</code>. Without one, the icon has no width or height and
+    stretches to fill its container. It is also always hidden from screen readers,
+    even with <code>title</code>; to have it announced, pass
+    <code>aria-hidden={false}</code> along with the title.
+  </li>
+</ul>
+
+<h2>Package or copy?</h2>
+<p>
+  The usual fear with packages is bundle size, and with modern tools it is mostly
+  unfounded. Named imports such as <code>import { House } from "lucide-react"</code>
+  are tree-shaken: the production build of Vite, webpack or Next.js keeps only the
+  icons you import, not the thousands in the package.
+</p>
+<p>
+  To see how much each one really adds, I built the same page in Vite 7 with React 19: a button, then the same
+  ten icons (house, search, settings, user, bell, trash, pencil, plus, x, check) from
+  each package, and finally the ten Lucide icons copied as components. These are the
+  extra kilobytes of JavaScript after gzip, compared with the page without icons:
+</p>
+<ul>
+  <li><strong>10 copied components:</strong> +0.7&nbsp;KB</li>
+  <li><strong>@tabler/icons-react 3.62:</strong> +1.3&nbsp;KB</li>
+  <li><strong>@heroicons/react 2.2:</strong> +1.6&nbsp;KB</li>
+  <li><strong>lucide-react 1.96:</strong> +2.4&nbsp;KB</li>
+  <li><strong>@phosphor-icons/react 2.1:</strong> +7.8&nbsp;KB, because each icon component carries the drawings of all six weights, even if you use one</li>
+  <li><strong>lucide-react with <code>import * as Icons</code>,</strong> to pick an icon by name at runtime: +216&nbsp;KB, the whole set</li>
+</ul>
+<p>
+  For ten icons, any package costs less than a small image. What really hurts is the
+  last line: never import everything at once to choose an icon by name.
+</p>
+<p>
+  Where packages can also hurt is during development, when some setups load the whole package on
+  every start; Next.js handles this with its <code>optimizePackageImports</code>
+  setting, which already includes <code>lucide-react</code>,
+  <code>@tabler/icons-react</code> and <code>@heroicons/react</code>, but not
+  Phosphor, which you add to the list yourself.
+</p>
+<p>
+  Copying wins when you use few icons, when you mix sets, or when you changed an icon
+  and want to keep your version. The cost is that updates are yours: if the set
+  redraws an icon, you copy it again. A package wins when you use dozens of icons from
+  the same set and want to change size or stroke for all of them in one place.
+</p>
+
+<h2>Mixing sets without making a mess</h2>
+<p>
+  Mixing sets is common, because no set has everything, and it is the easiest way to
+  get an interface that looks a little off. Lucide and Tabler use a 2-unit line on a
+  24-unit grid, Heroicons outline uses 1.5, and Phosphor draws on a 256-unit grid
+  with its own weights. Side by side, the difference shows.
+</p>
+<p>
+  Choose one main set and,
+  when you borrow an icon from another, match the stroke before copying: in Icon
+  Library the stroke control changes the icon before it goes to the clipboard, and the
+  editor can adjust it further.
+</p>
+
+<h2>Where to start</h2>
+<p>
+  If you don't have a set yet, <a href="lucide-icons.html">Lucide</a> is the safe
+  default for React: it is consistent, well maintained, and its package has
+  <code>LucideProvider</code> and <code>absoluteStrokeWidth</code>. <a href="tabler-icons.html">Tabler Icons</a> has more icons,
+  <a href="phosphor-icons.html">Phosphor</a> has the six weights and
+  <a href="heroicons.html">Heroicons</a> fits a Tailwind project. To compare them
+  before deciding, search for the icon you need in
+  <a href="./?set=all">all sets at once</a> and copy it as a React component.
+</p>

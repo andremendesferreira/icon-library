@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from "node:fs";
 
 const pasta = new URL("../public/", import.meta.url);
 const geradas = readdirSync(pasta).filter((f) =>
-  /^(guide|about|privacy|license|lucide-icons|tabler-icons|phosphor-icons|heroicons|iconoir|remix-icon|simple-icons|fluent-emoji|animated-icons|feather-icons|bootstrap-icons|emoji-icons|lgpd-icon|local-llm-coding|svg-editor)(\.[\w-]+)?\.html$/.test(f),
+  /^(guide|about|privacy|license|lucide-icons|tabler-icons|phosphor-icons|heroicons|iconoir|remix-icon|simple-icons|fluent-emoji|animated-icons|feather-icons|bootstrap-icons|emoji-icons|lgpd-icon|local-llm-coding|react-svg-icons|svg-editor)(\.[\w-]+)?\.html$/.test(f),
 );
 const ler = (f) => readFileSync(new URL(f, pasta), "utf8");
 
@@ -45,7 +45,7 @@ test("prévia de compartilhamento grande (1200 × 630) e artigos com JSON-LD Art
     const imagem = /<meta property="og:image" content="https:\/\/iconlibrary\.io\/([^"]+)"/.exec(html)[1];
     assert.ok(readdirSync(new URL(imagem.replace(/[^/]+$/, ""), pasta)).includes(imagem.split("/").pop()), `${f}: falta ${imagem}`);
   }
-  for (const f of todas.filter((g) => /^(lgpd-icon|local-llm-coding)(\.pt-BR)?\.html$/.test(g))) {
+  for (const f of todas.filter((g) => /^(lgpd-icon|local-llm-coding|react-svg-icons)(\.pt-BR)?\.html$/.test(g))) {
     const html = ler(f);
     assert.match(html, /<meta property="og:type" content="article" \/>/, f);
     const ld = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1]));

@@ -60,6 +60,13 @@ test("paraReact: atributos em camelCase e props no <svg>", () => {
   assert.doesNotMatch(react, /fill-rule/);
 });
 
+test("paraReact: comentários saem, porque quebrariam o JSX", () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><!-- Lucide · ISC --><path d="M3 3h18"/></svg>';
+  const react = paraReact(svg, "linha");
+  assert.doesNotMatch(react, /<!--/);
+  assert.match(react, /<svg [^>]*\{\.\.\.props\}><path d="M3 3h18"\/><\/svg>/);
+});
+
 test("nomeDeArquivo: minúsculas e hífens", () => {
   assert.equal(nomeDeArquivo("Arrow Up / Right"), "arrow-up-right");
   assert.equal(nomeDeArquivo("???"), "icon");

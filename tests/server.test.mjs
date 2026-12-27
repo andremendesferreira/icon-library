@@ -124,7 +124,7 @@ test("robots.txt e sitemap.xml com o endereço do site", async () => {
     assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, (sitemap.match(/<loc>/g) || []).length);
     // Home em 8 idiomas, guia/sobre/privacidade/licenças em 8, guias dos
     // conjuntos (12) e o artigo em inglês e português
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 1 + 7 + 32 + 24 + 2 + 2 + 2 + 2);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 1 + 7 + 32 + 24 + 2 + 2 + 2 + 2 + 2);
   } finally {
     delete process.env.SITE_URL;
   }

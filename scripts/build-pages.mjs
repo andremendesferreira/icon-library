@@ -42,7 +42,7 @@ const CONJUNTOS = ["lucide-icons", "tabler-icons", "phosphor-icons", "heroicons"
 const IDIOMAS_CONJUNTOS = ["en", "pt-BR"];
 const NOME_CONJUNTO = { "lucide-icons": "Lucide", "tabler-icons": "Tabler Icons", "phosphor-icons": "Phosphor", heroicons: "Heroicons", iconoir: "Iconoir", "remix-icon": "Remix Icon", "simple-icons": "Simple Icons", "fluent-emoji": "Fluent Emoji", "animated-icons": "Line MD + SVG Spinners", "feather-icons": "Feather", "bootstrap-icons": "Bootstrap Icons", "emoji-icons": "Emoji" };
 // Artigos: textos com a experiência do autor, nos mesmos idiomas dos guias
-const ARTIGOS = ["lgpd-icon", "local-llm-coding"];
+const ARTIGOS = ["lgpd-icon", "local-llm-coding", "react-svg-icons"];
 // A página que reúne os artigos (tipo blog), nos mesmos idiomas deles
 const INDICE_ARTIGOS = "articles";
 // Páginas das ferramentas do site (o editor de SVG), para quem chega pela

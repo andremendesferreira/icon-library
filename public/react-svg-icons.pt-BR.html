@@ -1,0 +1,317 @@
+<!doctype html>
+<!-- Gerado por scripts/build-pages.mjs a partir de pages/react-svg-icons/pt-BR.html — edite lá e rode npm run pages -->
+<html
+  lang="pt-BR"
+  data-page="react-svg-icons"
+  data-languages="en,pt-BR"
+  data-label-to-dark="Mudar para o tema escuro"
+  data-label-to-light="Mudar para o tema claro"
+>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="google-adsense-account" content="ca-pub-1124520097523749" />
+  <meta name="description" content="Colar o SVG no JSX, criar seu próprio componente ou instalar lucide-react, Tabler, Phosphor ou Heroicons: cor, tamanho, acessibilidade e tamanho do bundle." />
+  <title>Como usar ícones SVG no React: JSX e pacotes | Icon Library</title>
+  <meta name="theme-color" content="#f5f7fb" />
+  <link rel="canonical" href="https://iconlibrary.io/react-svg-icons.pt-BR.html" />
+  <link rel="alternate" hreflang="en" href="https://iconlibrary.io/react-svg-icons.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://iconlibrary.io/react-svg-icons.pt-BR.html" />
+  <link rel="alternate" hreflang="x-default" href="https://iconlibrary.io/react-svg-icons.html" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-27" />
+  <meta property="og:site_name" content="Icon Library" />
+  <meta property="og:url" content="https://iconlibrary.io/react-svg-icons.pt-BR.html" />
+  <meta property="og:title" content="Como usar ícones SVG no React: JSX e pacotes | Icon Library" />
+  <meta property="og:description" content="Colar o SVG no JSX, criar seu próprio componente ou instalar lucide-react, Tabler, Phosphor ou Heroicons: cor, tamanho, acessibilidade e tamanho do bundle." />
+  <meta property="og:image" content="https://iconlibrary.io/img/articles/react-svg-icons-card.pt-BR.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Como usar ícones SVG no React: JSX e pacotes" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/icon-library.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Icon Library","item":"https://iconlibrary.io/?lang=pt-BR"},{"@type":"ListItem","position":2,"name":"Como usar ícones SVG no React: JSX e pacotes","item":"https://iconlibrary.io/react-svg-icons.pt-BR.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Como usar ícones SVG no React: JSX e pacotes","description":"Colar o SVG no JSX, criar seu próprio componente ou instalar lucide-react, Tabler, Phosphor ou Heroicons: cor, tamanho, acessibilidade e tamanho do bundle.","datePublished":"2026-12-27","inLanguage":"pt-BR","image":"https://iconlibrary.io/img/articles/react-svg-icons-card.pt-BR.png","mainEntityOfPage":"https://iconlibrary.io/react-svg-icons.pt-BR.html","author":{"@type":"Person","name":"André M. Ferreira"},"publisher":{"@type":"Organization","name":"Icon Library","url":"https://iconlibrary.io/"}}</script>
+  <script src="js/i18n/detect.js"></script>
+  <script src="js/views/theme.js"></script>
+  <script src="js/views/clarity.js" async></script>
+  <script src="js/views/pageSearch.js" defer></script>
+  <script src="js/views/profundidade.js" defer></script>
+</head>
+<body>
+  <!-- O mesmo cabeçalho da home: logo, Guia, Sobre, Artigos, café, idioma, tema -->
+  <header class="topo topo--fixo">
+    <a class="topo__marca" href="./?lang=pt-BR" aria-label="Icon Library" title="Icon Library">
+      <span class="topo__selo" aria-hidden="true"><img src="img/logo-180.webp" srcset="img/logo-180.webp 1x, img/logo-360.webp 2x" width="48" height="48" alt="Icon Library" class="topo__logo" /><span class="topo__brilho"></span></span>
+      <span class="topo__nome">Icon Library</span>
+    </a>
+    <nav class="topo__nav" aria-label="Site">
+        <a class="topo__link" href="guide.pt-BR.html">Guia</a>
+        <a class="topo__link" href="about.pt-BR.html">Sobre</a>
+        <a class="topo__link" href="articles.pt-BR.html">Artigos</a>
+      <a class="coffee-button" href="./?lang=pt-BR#coffee"><span aria-hidden="true">☕</span><span class="coffee-button__text">Me pague um café</span></a>
+      <label class="lang-select">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>
+        <select id="lang-select" aria-label="Idioma"></select>
+      </label>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Tema escuro" aria-pressed="false">
+        <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+        <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4" /></svg>
+      </button>
+    </nav>
+  </header>
+  <main class="page">
+    <div class="page__top">
+      <form class="page__busca" action="./" role="search">
+        <input type="hidden" name="lang" value="pt-BR" />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+        <input type="search" id="page-search" name="q" required aria-keyshortcuts="/" placeholder="Buscar ícones…" aria-label="Buscar ícones pelo nome ou palavra-chave (tecla /)" />
+      </form>
+    </div>
+    <nav class="page__trilha" aria-label="Você está aqui">
+      <ol>
+        <li><a href="./?lang=pt-BR">Icon Library</a></li>
+        <li aria-current="page">Como usar ícones SVG no React: JSX e pacotes</li>
+      </ol>
+    </nav>
+    <h1 class="page__title">Como usar ícones SVG no React</h1>
+    <p class="page__meta">Por André M. Ferreira e Opus 5.5 · 27 de dezembro de 2026</p>
+    <p class="page__lead">
+      Existem três jeitos de colocar um ícone num app React: colar o SVG direto no JSX,
+      transformá-lo num pequeno componente seu ou instalar o pacote oficial de uma
+      biblioteca de ícones. Os três funcionam muito bem. A escolha depende de quantos
+      ícones você vai usar, se eles vêm de um único conjunto ou de vários, e do quanto
+      você quer controlá-los pelas props.
+    </p>
+
+    <h2>Resumo rápido</h2>
+    <ul>
+      <li><strong>Poucos ícones, ou ícones de conjuntos diferentes:</strong> copie o SVG e crie um componente. Zero dependências extras, e só vai para o app o que você realmente usa.</li>
+      <li><strong>Muitos ícones do mesmo conjunto:</strong> instale o pacote oficial (<code>lucide-react</code>, <code>@tabler/icons-react</code>, <code>@phosphor-icons/react</code>, <code>@heroicons/react</code>) e importe cada ícone pelo nome.</li>
+      <li><strong>Em qualquer caso:</strong> mantenha o <code>currentColor</code> para o ícone acompanhar a cor do texto, escale o tamanho junto com a fonte e esconda os ícones decorativos dos leitores de tela.</li>
+    </ul>
+
+    <h2>Colando o SVG no JSX</h2>
+    <p>
+      Um SVG já é quase um JSX válido, mas alguns detalhes precisam de ajuste. Atributos
+      com hífen viram camelCase (<code>stroke-width</code> vira <code>strokeWidth</code>,
+      <code>stroke-linecap</code> vira <code>strokeLinecap</code>) — com exceção dos que
+      começam com <code>aria-</code> ou <code>data-</code> —, e <code>class</code> vira
+      <code>className</code>. Se você esquecer isso, o console vai encher de avisos.
+    </p>
+    <p>Além disso, três coisas quebram o build de vez:</p>
+    <ul>
+      <li>Comentários (<code>&lt;!-- --&gt;</code>) não são aceitos no JSX.</li>
+      <li>Um atributo <code>style="…"</code> precisa virar objeto (<code>style={{ opacity: 0.5 }}</code>).</li>
+      <li>O antigo <code>xlink:href</code> virou apenas <code>href</code>.</li>
+    </ul>
+    <p>Ícones exportados de editores mais antigos costumam trazer os três problemas juntos.</p>
+    <p>
+      Quando você embrulha o SVG num componente que repassa as props para a tag
+      <code>&lt;svg&gt;</code>, ganha liberdade para passar uma classe, um tamanho ou um
+      <code>aria-label</code> de fora, exatamente como faria com um pacote. No Icon
+      Library, o menu ⋯ do card tem a opção <strong>Copiar como componente React</strong>,
+      que já faz essa conversão e entrega o código pronto para salvar num arquivo
+      (adicionei as quebras de linha aqui para facilitar a leitura):
+    </p>
+    <pre><code>export function HouseIcon(props) {
+      return (
+        &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+          strokeLinejoin="round" {...props}&gt;
+          &lt;path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/&gt;
+          &lt;path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/&gt;
+        &lt;/svg&gt;
+      );
+    }</code></pre>
+    <p>
+      Como o <code>{...props}</code> vem por último, qualquer coisa que você passar
+      sobrescreve o padrão: <code>&lt;HouseIcon width={20} height={20} /&gt;</code> entrega
+      um ícone de 20 px.
+    </p>
+
+    <h2>Cor e tamanho</h2>
+    <p>
+      O detalhe mais útil de um bom ícone é o <code>stroke="currentColor"</code> (ou
+      <code>fill="currentColor"</code> nos preenchidos). Na prática, ele diz ao navegador
+      "use a cor do texto". Assim, o ícone fica vermelho dentro de um link vermelho, branco
+      num botão escuro e se adapta ao modo escuro sem você escrever uma linha de CSS a
+      mais. Se o ícone que você copiou vier com uma cor fixa, como <code>#000</code>, troque
+      por <code>currentColor</code> antes de qualquer coisa. No Icon Library, os ícones de
+      linha e os preenchidos já são copiados com <code>currentColor</code> (a menos que você
+      escolha outra cor na página). Já emojis coloridos, como os do Fluent Emoji, mantêm as
+      cores originais.
+    </p>
+    <p>
+      Para o tamanho, a regra mais simples é amarrar o ícone à fonte: com
+      <code>width="1em"</code> e <code>height="1em"</code>, ele cresce e diminui junto com
+      o texto ao lado. No Tailwind, classes como <code>size-5</code> ou <code>h-5 w-5</code>
+      cumprem o mesmo papel. Só evite mudar apenas uma das medidas: o <code>viewBox</code>
+      até mantém a proporção do desenho, mas a sobra em volta do ícone acaba desalinhando o
+      conjunto com o texto.
+    </p>
+
+    <h2>Acessibilidade</h2>
+    <p>
+      Na maioria das vezes, o ícone está ao lado de uma palavra que já explica o que ele
+      faz. Nesse caso, ele é pura decoração e o leitor de tela deve ignorá-lo:
+    </p>
+    <pre><code>&lt;button type="button"&gt;
+      &lt;TrashIcon aria-hidden="true" /&gt; Excluir
+    &lt;/button&gt;</code></pre>
+    <p>
+      Quando o ícone aparece sozinho — numa barra de ferramentas, por exemplo —, o nome
+      acessível vai no botão, não no desenho. O ícone continua escondido, e o botão é
+      anunciado simplesmente como "Excluir":
+    </p>
+    <pre><code>&lt;button type="button" aria-label="Excluir"&gt;
+      &lt;TrashIcon aria-hidden="true" /&gt;
+    &lt;/button&gt;</code></pre>
+    <p>
+      Alguns pacotes já cuidam de parte disso por você. O Lucide adiciona
+      <code>aria-hidden="true"</code> automaticamente (a menos que você passe um
+      <code>aria-label</code> ou <code>title</code>), e o Heroicons coloca em todos os
+      ícones. Já o Tabler e o Phosphor não fazem isso, então o atributo fica por sua conta.
+      E um aviso importante: colocar um <code>title</code> no ícone não substitui o nome no
+      botão — leitores de tela não anunciam isso de forma consistente, e telas de toque
+      nunca mostram o tooltip.
+    </p>
+
+    <h2>Os pacotes oficiais</h2>
+    <p>
+      Cada grande biblioteca publica seus ícones como componentes React. Eles são parecidos
+      na ideia, mas mudam nas props e nos padrões — o que faz bastante diferença na hora de
+      migrar de um para outro:
+    </p>
+    <ul>
+      <li>
+        <strong>Lucide</strong> (<code>lucide-react</code>, ISC):
+        <code>import { House } from "lucide-react"</code>. Aceita <code>size</code> (24 por
+        padrão), <code>color</code>, <code>strokeWidth</code> (2) e
+        <code>absoluteStrokeWidth</code>, que mantém a linha com a mesma espessura visual
+        mesmo quando o ícone aumenta ou diminui. O <code>LucideProvider</code> define os
+        padrões para um trecho inteiro do app.
+      </li>
+      <li>
+        <strong>Tabler Icons</strong> (<code>@tabler/icons-react</code>, MIT):
+        <code>import { IconHome } from "@tabler/icons-react"</code>. Todo nome começa com
+        <code>Icon</code>. As props são <code>size</code> (24), <code>stroke</code> (2, e não
+        <code>strokeWidth</code>), <code>color</code> e <code>title</code>. As versões
+        preenchidas terminam em <code>Filled</code>.
+      </li>
+      <li>
+        <strong>Phosphor</strong> (<code>@phosphor-icons/react</code>, MIT):
+        <code>import { House } from "@phosphor-icons/react"</code>. A prop
+        <code>weight</code> escolhe entre seis estilos (<code>thin</code>,
+        <code>light</code>, <code>regular</code>, <code>bold</code>, <code>fill</code>,
+        <code>duotone</code>); também existem <code>size</code>, <code>color</code>,
+        <code>mirrored</code> e <code>alt</code>. Diferente dos outros, o tamanho padrão é
+        <code>1em</code> — ou seja, ele acompanha a fonte em vez de travar em 24 px. O
+        <code>IconContext</code> define os padrões e, em React Server Components, você deve
+        importar de <code>@phosphor-icons/react/ssr</code>, já que o contexto só existe no
+        navegador.
+      </li>
+      <li>
+        <strong>Heroicons</strong> (<code>@heroicons/react</code>, MIT): o estilo vai direto
+        no caminho do import (<code>@heroicons/react/24/outline</code>,
+        <code>24/solid</code>, <code>20/solid</code> ou <code>16/solid</code>), e os nomes
+        terminam em <code>Icon</code> (<code>HomeIcon</code>). Não há prop de tamanho: como
+        foi feito pensando no Tailwind, você dimensiona com uma classe como
+        <code>className="size-6"</code>. Sem ela, o ícone fica sem largura nem altura e
+        estica até ocupar todo o espaço disponível. Ele também vem sempre escondido dos
+        leitores de tela, mesmo com <code>title</code>; se precisar que seja anunciado, passe
+        <code>aria-hidden={false}</code> junto com o título.
+      </li>
+    </ul>
+
+    <h2>Pacote ou cópia?</h2>
+    <p>
+      O receio mais comum com pacotes é o tamanho do bundle, mas com as ferramentas atuais
+      isso quase não se justifica. Imports nomeados como
+      <code>import { House } from "lucide-react"</code> passam pelo tree shaking: o build
+      de produção do Vite, do webpack ou do Next.js leva apenas os ícones que você
+      importou, e não os milhares da biblioteca.
+    </p>
+    <p>
+      Para ver quanto cada opção acrescenta na prática, montei a mesma página no Vite 7
+      com React 19: um botão e os mesmos dez ícones (casa, busca, configurações, usuário,
+      sino, lixeira, lápis, mais, x, check) em cada pacote, além dos dez ícones do Lucide
+      copiados como componentes. Veja os quilobytes extras de JavaScript (depois do gzip)
+      em relação à página sem ícones:
+    </p>
+    <ul>
+      <li><strong>10 componentes copiados:</strong> +0,7&nbsp;KB</li>
+      <li><strong>@tabler/icons-react 3.62:</strong> +1,3&nbsp;KB</li>
+      <li><strong>@heroicons/react 2.2:</strong> +1,6&nbsp;KB</li>
+      <li><strong>lucide-react 1.96:</strong> +2,4&nbsp;KB</li>
+      <li><strong>@phosphor-icons/react 2.1:</strong> +7,8&nbsp;KB (cada componente carrega o desenho dos seis pesos, mesmo que você use apenas um)</li>
+      <li><strong>lucide-react com <code>import * as Icons</code></strong> (para escolher o ícone pelo nome em tempo de execução): +216&nbsp;KB, o conjunto inteiro</li>
+    </ul>
+    <p>
+      Para dez ícones, qualquer pacote custa menos que uma imagem pequena. O que pesa de
+      verdade é a última linha: evite importar tudo de uma vez só para escolher o ícone
+      dinamicamente pelo nome.
+    </p>
+    <p>
+      Onde os pacotes ainda podem atrapalhar um pouco é no ambiente de desenvolvimento, já
+      que algumas configurações carregam o pacote inteiro a cada inicialização. O Next.js
+      resolve isso com a opção <code>optimizePackageImports</code>, que já vem com
+      <code>lucide-react</code>, <code>@tabler/icons-react</code> e
+      <code>@heroicons/react</code> pré-configurados — só o Phosphor você precisa
+      adicionar manualmente à lista.
+    </p>
+    <p>
+      Resumindo o dilema: a cópia ganha quando você usa poucos ícones, mistura conjuntos
+      diferentes ou alterou um desenho e quer manter a sua versão (o preço é que, se o
+      ícone for redesenhado no futuro, você precisa copiar de novo). O pacote ganha quando
+      você usa dezenas de ícones da mesma família e quer ajustar o tamanho ou o traço de
+      todos num único lugar.
+    </p>
+
+    <h2>Misturando conjuntos sem bagunçar o visual</h2>
+    <p>
+      Misturar bibliotecas é super comum — afinal, nenhuma tem tudo —, mas é o jeito mais
+      fácil de deixar a interface com aquela sensação sutil de que "tem algo estranho". O
+      Lucide e o Tabler usam linha de 2 unidades numa grade de 24; o Heroicons de contorno
+      usa 1,5; e o Phosphor desenha numa grade de 256 com pesos próprios. Colocados lado a
+      lado, a diferença salta aos olhos.
+    </p>
+    <p>
+      O segredo é escolher um conjunto principal e, sempre que pegar um ícone emprestado de
+      outro, ajustar o traço antes de copiar. No Icon Library, o controle de espessura já
+      altera o ícone antes de mandá-lo para a área de transferência, e o editor ajuda a
+      acertar o resto.
+    </p>
+
+    <h2>Por onde começar</h2>
+    <p>
+      Se você ainda não escolheu uma biblioteca, o
+      <a href="lucide-icons.pt-BR.html">Lucide</a> é a aposta mais segura para React: é
+      consistente, bem mantido e traz facilidades como <code>LucideProvider</code> e
+      <code>absoluteStrokeWidth</code>. O <a href="tabler-icons.pt-BR.html">Tabler Icons</a>
+      brilha pela quantidade de ícones, o <a href="phosphor-icons.pt-BR.html">Phosphor</a>
+      pelos seis pesos e o <a href="heroicons.pt-BR.html">Heroicons</a> pela sintonia
+      natural com o Tailwind. Para comparar antes de bater o martelo, vale procurar o ícone
+      que você precisa em <a href="./?lang=pt-BR&amp;set=all">todos os conjuntos de uma
+      vez</a> e copiá-lo como componente React.
+    </p>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Site">
+      <a href="./?lang=pt-BR">Ícones</a>
+      <a href="privacy.pt-BR.html">Privacidade</a>
+      <a href="license.pt-BR.html">Licenças</a>
+      <a href="llms.txt">IA e API</a>
+      <span class="site-footer__quebra"></span>
+      <a href="./?lang=pt-BR#report"><svg class="site-footer__icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4.355.522a.5.5 0 0 1 .623.333l.291.956A5 5 0 0 1 8 1c1.007 0 1.946.298 2.731.811l.29-.956a.5.5 0 1 1 .957.29l-.41 1.352A5 5 0 0 1 13 6h.5a.5.5 0 0 0 .5-.5V5a.5.5 0 0 1 1 0v.5A1.5 1.5 0 0 1 13.5 7H13v1h1.5a.5.5 0 0 1 0 1H13v1h.5a1.5 1.5 0 0 1 1.5 1.5v.5a.5.5 0 1 1-1 0v-.5a.5.5 0 0 0-.5-.5H13a5 5 0 0 1-10 0h-.5a.5.5 0 0 0-.5.5v.5a.5.5 0 1 1-1 0v-.5A1.5 1.5 0 0 1 2.5 10H3V9H1.5a.5.5 0 0 1 0-1H3V7h-.5A1.5 1.5 0 0 1 1 5.5V5a.5.5 0 0 1 1 0v.5a.5.5 0 0 0 .5.5H3c0-1.364.547-2.601 1.432-3.503l-.41-1.352a.5.5 0 0 1 .333-.623M4 7v4a4 4 0 0 0 3.5 3.97V7zm4.5 0v7.97A4 4 0 0 0 12 11V7zM12 6a4 4 0 0 0-1.334-2.982A3.98 3.98 0 0 0 8 2a3.98 3.98 0 0 0-2.667 1.018A4 4 0 0 0 4 6z"/></svg>Reportar bug</a>
+      <a href="https://github.com/andremendesferreira/icon-library/discussions" target="_blank" rel="noopener"><svg class="site-footer__icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1"/></svg>Sugerir melhoria</a>
+      <a href="https://t.me/iconlibraryio" target="_blank" rel="noopener"><svg class="site-footer__icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.287 5.906q-1.168.486-4.666 2.01-.567.225-.595.442c-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294q.39.01.868-.32 3.269-2.206 3.374-2.23c.05-.012.12-.026.166.016s.042.12.037.141c-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8 8 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629q.14.092.27.187c.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.4 1.4 0 0 0-.013-.315.34.34 0 0 0-.114-.217.53.53 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09"/></svg>Canal no Telegram</a>
+      <a href="https://github.com/andremendesferreira/icon-library" target="_blank" rel="noopener"><svg class="site-footer__icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>Código aberto no GitHub</a>
+    </nav>
+    <p class="site-footer__owner">© 2026 André M. Ferreira<span class="site-footer__version"><!--version--></span></p>
+  </footer>
+</body>
+</html>
